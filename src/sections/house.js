@@ -36,7 +36,8 @@ export function createHouse({ stage, layout, overlay, peek }) {
       if (p.part !== floor) continue
       stage.project(p.at[0], p.at[1] + lift(p.part), p.at[2], p.p)
       p.el.style.transform = `translate(${p.p.x.toFixed(1)}px,${p.p.y.toFixed(1)}px)`
-      p.el.classList.toggle('flip', p.p.x > layout.W - 215); p.el.classList.toggle('near', !!p.main && !picked)
+      p.el.classList.toggle('flip', p.p.x > layout.W - 215); if (layout.phone || layout.short) p.el.style.setProperty('--dx', (Math.min(layout.W - 76, Math.max(76, p.p.x)) - p.p.x).toFixed(0) + 'px')
+      p.el.classList.toggle('near', !!p.main && !picked)
     }
     const vis = t > 0.012
     if (!vis) { if (last > 0) { thread.setAttribute('d', ''); glow.setAttribute('d', '') } last = t; return }

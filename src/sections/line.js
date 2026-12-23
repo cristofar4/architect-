@@ -7,7 +7,7 @@ export function createLine({ layout, reduce }) {
   const over = svg.cloneNode(); over.id = 'pencil'; main.append(over); svg.innerHTML = '<g class="wall-parts"></g>'   // the wall runs behind the photographs, the pencil in front of them
   over.innerHTML = '<g class="pencil"><path class="p-body" d="M7-9L41-43l8 8L15-1z"/><path class="p-shade" d="M11-5L45-39l4 4L15-1z"/><path class="p-wood" d="M0 0L7-9l8 8z"/><path class="p-tip" d="M0 0l3-3.900 3.400 3.400z"/><path class="p-band" d="M41-43l3-3 8 8-3 3z"/><path class="p-rub" d="M44-46l4-4a3.600 3.600 0 0 1 5 0l3 3a3.600 3.600 0 0 1 0 5l-4 4z"/></g>'
   const parts = svg.firstChild, pencil = over.firstChild
-  let pieces = [], total = 0, s = 0, goal = 0, top = 0, doorAt = 0, spin = 0, seen = false, doorT = 0, doorH = 0
+  let pieces = [], total = 0, s = 0, goal = 0, top = 0, doorAt = 0, spin = 0, lean = 1, seen = false, doorT = 0, doorH = 0
   const self = { onDoor: null, done: false }
 
   /* a list of corners becomes straight runs and quarter turns, each its own path so only the moving one repaints */
@@ -65,7 +65,8 @@ export function createLine({ layout, reduce }) {
     if (v > 0.05) { s += v; draw() }
     const active = goal - s > 6, p = pieces.find((q) => s < q.from + q.len - 0.5) || pieces[pieces.length - 1], [px, py] = p.at(clamp((s - p.from) / p.len)), T = performance.now() / 1000
     spin += ((active ? 1 : 0) - spin) * Math.min(1, dt * 8)
-    pencil.setAttribute('transform', `translate(${px.toFixed(1)} ${py.toFixed(1)}) rotate(${(Math.sin(T * 21) * 7 * spin + Math.sin(T * 1.6) * 2).toFixed(2)}) scale(${layout.phone ? 0.8 : 1.12})`)
+    lean += ((px > layout.W - 64 ? -1 : 1) - lean) * Math.min(1, dt * 7); const z = layout.phone ? 0.8 : 1.12   // near the right edge the pencil turns over so it stays on the page
+    pencil.setAttribute('transform', `translate(${px.toFixed(1)} ${py.toFixed(1)}) rotate(${(Math.sin(T * 21) * 7 * spin + Math.sin(T * 1.6) * 2).toFixed(2)}) scale(${(z * lean).toFixed(3)} ${z})`)
     if (!self.done && s > pieces[doorAt].from + (total - pieces[doorAt].from) * 0.82) { self.done = true; self.onDoor?.() }
   }
   return Object.assign(self, { build, update })

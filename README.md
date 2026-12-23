@@ -70,6 +70,13 @@ python export.py 2048 ../../public/model
 python cast.py ../../public/model
 ```
 
+The lamps and Gable's film, also from `tools/blender` (the film takes about 40 minutes on an ordinary computer and needs `ffmpeg`):
+
+```bash
+python lamps.py out/lamps dome && python lamps.py out/lamps cone && python lamps.py out/lamps globe && python grade.py
+python film.py 640 16 120 0 120 out/film && sh encode.sh "out/film/%03d.png" 30
+```
+
 ## Credits
 
 House, mascot and lamps: modelled for this project.

@@ -47,9 +47,9 @@ export function createWork(ctx) {
 
   let size = { w: 600, h: 400, cy: 400 }
   function resize() {
-    const { W, H, phone, short } = layout
-    if (phone) { const top = 66, avail = H - top - 250; const w = Math.min(W - 56, 520), h = Math.min(avail, w * 1.16); size = { w, h, cy: top + avail / 2, phone: true } }
-    else { const top = short ? 66 : 96, avail = H - top - (short ? 88 : 178), h = Math.min(avail, (W * 0.54) / 1.5); size = { w: h * 1.5, h, cy: top + avail / 2 } }
+    const { W, H, phone, short, sat } = layout
+    if (phone) { const top = 66 + sat, avail = H - top - 250; const w = Math.min(W - 56, 520), h = Math.min(avail, w * 1.16); size = { w, h, cy: top + avail / 2, phone: true } }
+    else { const top = (short ? 66 : 96) + sat, avail = H - top - (short ? 88 : 178), h = Math.min(avail, (W * 0.54) / 1.5); size = { w: h * 1.5, h, cy: top + avail / 2 } }
   }
   const dims = (p) => { const a = p.w / p.h; return size.phone ? [size.w, size.h] : a < 1 ? [size.h * 0.8, size.h] : [size.h * 1.5, size.h] }
 

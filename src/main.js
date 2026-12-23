@@ -22,11 +22,12 @@ root.classList.toggle('touch', touch); root.classList.toggle('calm', reduce)
 if ('scrollRestoration' in history) history.scrollRestoration = 'manual'
 
 // --- layout -------------------------------------------------------------------------------------------------------------
-const layout = { W: innerWidth, H: innerHeight, CH: innerHeight, phone: false, short: false, m: 14, r: 28 }
+const layout = { W: innerWidth, H: innerHeight, CH: innerHeight, phone: false, short: false, m: 14, r: 28, sat: 0, sal: 0 }
 function measure() {
   layout.W = root.clientWidth; layout.H = innerHeight; layout.CH = Math.max(canvas.clientHeight, innerHeight)
   layout.short = matchMedia('(min-width:560px) and (max-height:500px)').matches   // a phone held sideways: the wide layout, made small
   layout.phone = !layout.short && matchMedia('(max-width:900px),(orientation:portrait) and (max-width:1024px)').matches
+  const cs = getComputedStyle(root), px = (n) => parseFloat(cs.getPropertyValue(n)) || 0; layout.sat = px('--sat'); layout.sal = px('--sal')   // room taken by a camera cut-out or an app's own bar
   const small = layout.phone || layout.short; layout.m = small ? 8 : 14; layout.r = small ? 22 : 28
 }
 measure()
@@ -37,7 +38,7 @@ try { stage = createStage(canvas, { tier }) } catch (e) { root.classList.add('fl
 
 overlay.innerHTML = '<defs><clipPath id="win"><path clip-rule="evenodd"/></clipPath></defs>'
 const win = overlay.querySelector('#win path')
-const plan = createPlan($('#plan')), carver = createCarver(S, layout, reduce), director = createDirector(layout)
+const plan = createPlan($('#plan'), reduce), carver = createCarver(S, layout, reduce), director = createDirector(layout)
 splitWords(document, '.step h2,.step h3,.step .big,.studio-copy h2,.process h3')
 $$('h1 .line').forEach((l, i) => { const w = document.createElement('span'); w.className = 'wi'; w.textContent = l.textContent; const o = document.createElement('span'); o.className = 'w'; o.style.setProperty('--w', i * 1.6); o.style.setProperty('--d', '.05s'); o.append(w); l.replaceChildren(o) })
 $$('.step,.hero-side').forEach((s) => [...s.children].forEach((c, i) => c.style.setProperty('--i', i)))
@@ -82,8 +83,8 @@ studio.line.onDoor = contact.ready
 
 // --- colours follow the hour --------------------------------------------------------------------------------------------------
 const hex = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16) / 255), DAY = hex('#e6e3ef'), WARM = hex('#f4e1d9'), DARK = hex('#17122c')
-const tone = { k: 0 }
-let light = sky(7.5), dark = false, lastBg = ''
+const tone = { k: 1 }
+let light = sky(5.7), dark = true, lastBg = ''   // the page opens before sunrise, so it starts dark
 function theme() {
   const want = dark ? light.alt < 1 : light.alt < -3.4
   if (want !== dark) { dark = want; root.classList.toggle('dark', dark); gsap.to(tone, { k: dark ? 1 : 0, duration: reduce ? 0 : 0.7, ease: 'power1.inOut', overwrite: true }) }
@@ -210,11 +211,11 @@ function tick(time, deltaMs) {
   windowShape(iris)
   if (iris > 0.12) S.dim *= 1 - iris
   text(y); carver.update(dt)
-  if (layout.phone && C.arc < 0.02 && C.dim < 0.02) { const top = 60, bottom = carver.floor; S.ry = top / layout.CH; S.rh = Math.max(120, bottom - top - 8) / layout.CH }   // on a phone the house fills whatever the words leave free
+  if (layout.phone && C.arc < 0.02 && C.dim < 0.02) { const top = 60 + layout.sat, bottom = carver.floor; S.ry = top / layout.CH; S.rh = Math.max(120, bottom - top - 8) / layout.CH }   // on a phone the house fills whatever the words leave free
   updateLens(dt, director.progress('home', y))
-  plan.goTo(director.room(y)); plan.update(dt, light); cord.update(dt, clamp(vel / 900, -1, 1) * -1)
+  plan.goTo(director.room(y)); plan.update(dt, light); cord.update(dt, reduce ? 0 : clamp(vel / 900, -1, 1) * -1)
   work.update(dt, C.cards, y); studio.update(dt, y); contact.update(dt, y)
-  if (!stage) { const v = C.dim > 0.5 ? 'night' : C.open > 0.5 ? 'open' : 'day'; if (v !== still.dataset.v) still.dataset.v = v; still.style.opacity = S.fade ? 1 - clamp(iris * 1.4) : 0 }
+  if (!stage) { const v = C.dim > 0.1 ? 'night' : C.open > 0.5 ? 'open' : 'day'; if (v !== still.dataset.v) still.dataset.v = v; still.style.opacity = S.fade ? 1 - clamp(iris * 1.4) : 0 }
   const blank = S.fade === 0
   if (blank !== tick.blank) { tick.blank = blank; canvas.style.visibility = blank ? 'hidden' : ''; root.classList.toggle('solid', blank) }
   if (stage) { if (!blank) stage.render(dt); if (C.thread > 0.004 || C.arc > 0.01) win.setAttribute('d', carver.outline()); house.update(C.thread) }
@@ -227,14 +228,14 @@ function tick(time, deltaMs) {
 }
 
 // --- sizes ---------------------------------------------------------------------------------------------------------------------------
-let cast = null, lastW = 0, lastKind = null
+let cast = null, lastW = 0, lastSal = 0, lastKind = null
 function resize(force) {
   const oldCH = layout.CH, oldW = layout.W
   measure()
   const { W, H, CH, phone, short } = layout, kind = phone ? 'phone' : short ? 'short' : 'wide'
-  if (force === true || W !== lastW || kind !== lastKind) {
-    lastW = W
-    plan.build(phone ? W - 16 : short ? clamp(W - 340, 300, 560) : Math.min(740, W - 430), phone, short)
+  if (force === true || W !== lastW || layout.sal !== lastSal || kind !== lastKind) {
+    lastW = W; lastSal = layout.sal
+    plan.build(phone ? W - 16 : short ? clamp(W - 340 - layout.sal * 2, 300, 560) : Math.min(740, W - 430), phone, short)
     fixLines(document, '.step h2,.studio-copy h2')
     if (kind !== lastKind) { lastKind = kind; cast?.arrange(); cord.setLength({ phone: 44, short: 30, wide: 60 }[kind]) }
   }

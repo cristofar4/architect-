@@ -13,7 +13,7 @@ const FURNITURE = [
   (x, r, H) => `<path d="M${r - 15} ${H - 28}h9v21h-9zM${r - 15} ${H - 23}h9M${r - 15} ${H - 18}h9M${r - 15} ${H - 13}h9"/><path d="M${x + 7} 6h14v7h-14z"/>`,
 ]
 
-export function createPlan(el) {
+export function createPlan(el, calm) {
   const W3 = 'http://www.w3.org/2000/svg'
   let W = 0, H = 0, rooms = [], doors = [], phone = false, drawn = 0, svg, ref = {}
   const st = { x: 0, target: 0, dir: 1, turn: 0, phase: 0, speed: 0, active: -1, hover: -1, idle: 0, inside: 0 }
@@ -82,18 +82,18 @@ export function createPlan(el) {
   function update(dt, light) {
     if (!rooms.length) return
     const tx = st.inside ? st.target : -26, px = st.x
-    st.x += (tx - st.x) * (1 - Math.exp(-dt * 6.5))
+    st.x += (tx - st.x) * (calm ? 1 : 1 - Math.exp(-dt * 6.5))
     const v = (st.x - px) / Math.max(dt, 0.001)
     st.speed += (Math.abs(v) - st.speed) * Math.min(1, dt * 10)
     if (Math.abs(v) > 4) { st.dir = Math.sign(v); st.idle = 0 } else st.idle += dt
     const want = st.dir > 0 ? 0 : 180
-    st.turn += (want - st.turn) * (1 - Math.exp(-dt * 9))
+    st.turn += (want - st.turn) * (calm ? 1 : 1 - Math.exp(-dt * 9))
     st.phase += Math.min(Math.abs(st.x - px), 9) * 0.3
-    const s = Math.min(1, st.speed / 40), stride = Math.sin(st.phase) * 4.2 * s, sway = Math.sin(st.phase) * 5 * s
-    const nod = st.idle > 0.4 ? 1 - 0.07 * Math.max(0, Math.sin(performance.now() / 190)) : 1
+    const s = calm ? 0 : Math.min(1, st.speed / 40), stride = Math.sin(st.phase) * 4.2 * s, sway = Math.sin(st.phase) * 5 * s
+    const nod = st.idle > 0.4 && !calm ? 1 - 0.07 * Math.max(0, Math.sin(performance.now() / 190)) : 1
     ref.walker.setAttribute('transform', `translate(${f1(st.x)} ${f1(st.y + Math.sin(st.phase * 0.5) * 0.8 * s)}) scale(${phone ? 0.92 : 1.08})`)
     ref.turn.setAttribute('transform', `rotate(${f1(st.turn + sway)})`)
-    ref.head.setAttribute('transform', `scale(${nod.toFixed(3)} 1) rotate(${f1(-sway * 0.7 + (st.idle > 3 ? Math.sin(performance.now() / 900) * 16 : 0))})`)
+    ref.head.setAttribute('transform', `scale(${nod.toFixed(3)} 1) rotate(${f1(-sway * 0.7 + (st.idle > 3 && !calm ? Math.sin(performance.now() / 900) * 16 : 0))})`)
     ref.feet[0].setAttribute('transform', `translate(${f1(stride)} 0)`); ref.feet[1].setAttribute('transform', `translate(${f1(-stride)} 0)`)
     if (light) { const k = 5 * clamp(1.5 - light.alt / 45, 0.3, 1.4); ref.shade.setAttribute('transform', `translate(${f1(-light.dir[0] * k)} ${f1(-light.dir[2] * k)})`); ref.shade.setAttribute('opacity', (0.22 * clamp(light.alt / 6, 0, 1)).toFixed(2)) }
     // who is where

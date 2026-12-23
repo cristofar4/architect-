@@ -5,7 +5,7 @@ export function createStudio(ctx) {
   const hole = document.querySelector('.porthole'), video = document.getElementById('gable'), line = createLine(ctx), shots = [...document.querySelectorAll('.process .shutter img')], copy = document.querySelector('.studio-copy')
   let wanted = !ctx.reduce, near = false, rx = 0, ry = 0, tx = 0, ty = 0, pop = 0, pv = 0
   const say = () => { hole.setAttribute('aria-label', wanted ? 'Pause Gable' : 'Play Gable'); hole.classList.toggle('paused', !wanted) }
-  const sync = () => { if (near && wanted) { video.preload = 'auto'; video.play().catch(() => { wanted = false; say() }) } else video.pause() }
+  const sync = () => { if (near && wanted) { video.preload = 'auto'; video.play().catch((e) => { if (e.name === 'NotAllowedError') { wanted = false; say() } }) } else video.pause() }
   say()
   new IntersectionObserver((e) => { near = e[0].isIntersecting; sync() }, { rootMargin: '30% 0px' }).observe(hole)
   hole.addEventListener('click', () => { wanted = !wanted; pv += 9; say(); sync() })

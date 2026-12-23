@@ -2,7 +2,7 @@
 const KEEP = ['A tree', 'A slope', 'An old wall', 'A view', 'Water', 'Bad weather', 'Nothing yet'], TO = 'hello@storey.example'
 export function createContact({ reduce, layout }) {
   const sec = document.getElementById('contact'), wrap = sec.querySelector('.door-wrap'), door = document.getElementById('door'), form = document.getElementById('form'), note = form.querySelector('.form-note'), peep = sec.querySelector('.peep'), chips = form.querySelector('.chips')
-  chips.insertAdjacentHTML('beforeend', KEEP.map((k, i) => `<label style="--i:${i}"><input type="checkbox" name="keep" value="${k}"><span>${k}</span></label>`).join(''))
+  chips.insertAdjacentHTML('beforeend', KEEP.map((k, i) => `<label style="--i:${i}"><input type="checkbox" id="keep-${i}" name="keep" value="${k}"><span>${k}</span></label>`).join(''))
   let open = false, x = 0, y = 0, tx = 0, ty = 0
   function knock() { // three knocks, made of filtered noise
     navigator.vibrate?.([16, 110, 16, 110, 24])

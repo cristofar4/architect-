@@ -40,6 +40,6 @@ export function fixLines(root, sel = 'h2') {
     let top = null
     for (const w of words) { const t = w.offsetTop; if (top === null || Math.abs(t - top) > 6) { lines.push([]); top = t } lines[lines.length - 1].push(w) }
     h.classList.remove('measure')
-    h.replaceChildren(...lines.map((l) => { const s = document.createElement('span'); s.className = 'ln'; s.append(...l.flatMap((w, i) => (i ? [' ', w] : [w]))); return s }))
+    h.replaceChildren(...lines.flatMap((l, n) => { const s = document.createElement('span'); s.className = 'ln'; s.append(...l.flatMap((w, i) => (i ? [' ', w] : [w]))); return n ? [' ', s] : [s] }))
   }
 }
