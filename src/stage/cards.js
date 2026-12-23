@@ -1,5 +1,6 @@
 /* Photo cards that start as leaves. Drawn straight on to the finished picture, one unit is one css pixel. */
 import * as THREE from 'three'
+import { grab } from './model.js'
 const VS = /* glsl */ `
 in vec3 position; in vec2 uv; uniform vec2 uSize; uniform float uCurl, uTwist, uWave, uT; out vec2 vUv; out vec3 vN, vP;
 vec3 bend(vec2 q){
@@ -38,13 +39,14 @@ export function createCards(stage, list) {
   })
   async function load(i, url) {
     const c = cards[i]; if (!c || c.loaded) return
-    c.loaded = true
+    c.loaded = true; c.url = url
     try {
-      const b = await createImageBitmap(await (await fetch(url)).blob(), { imageOrientation: 'flipY', premultiplyAlpha: 'none', colorSpaceConversion: 'default' })
+      const b = await createImageBitmap(await (await grab(url)).blob(), { imageOrientation: 'flipY', premultiplyAlpha: 'none', colorSpaceConversion: 'default' })
       const t = new THREE.Texture(b); t.generateMipmaps = true; t.minFilter = THREE.LinearMipmapLinearFilter; t.anisotropy = 4; t.needsUpdate = true; t.onUpdate = () => { b.close?.(); t.onUpdate = null }
       stage.renderer.initTexture(t); c.u.uMap.value = t; c.ready = true
     } catch { c.loaded = false }
   }
+  stage.renderer.domElement.addEventListener('webglcontextrestored', () => cards.forEach((c, i) => { if (c.url) { c.loaded = c.ready = false; load(i, c.url) } }))
   stage.overlays.push({ visible: () => on, render(renderer, W, H) {
     const d = H / 2 / Math.tan((16 * Math.PI) / 180); cam.aspect = W / H; cam.position.set(W / 2, -H / 2, d); cam.near = 20; cam.far = d + 5000; cam.updateProjectionMatrix(); renderer.render(scene, cam)
   } })

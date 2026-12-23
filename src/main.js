@@ -33,8 +33,10 @@ function measure() {
 measure()
 
 const mem = navigator.deviceMemory || 8, tier = touch || layout.phone ? (mem <= 3 ? 'low' : 'mid') : mem <= 4 ? 'mid' : 'high'
-let stage = null
-try { stage = createStage(canvas, { tier }) } catch (e) { root.classList.add('flat') }
+let stage = null, plain = false
+try { plain = sessionStorage.getItem('storey-plain') === '1'; sessionStorage.removeItem('storey-plain') } catch { /* private mode */ }
+try { if (!plain) stage = createStage(canvas, { tier }) } catch { /* no webgl here */ }
+if (!stage) root.classList.add('flat')
 
 overlay.innerHTML = '<defs><clipPath id="win"><path clip-rule="evenodd"/></clipPath></defs>'
 const win = overlay.querySelector('#win path')
@@ -262,10 +264,13 @@ async function start() {
   if (stage) {
     try {
       const base = new URL('./model/', document.baseURI).href
-      const [model, c] = await Promise.all([stage.load(base, { size: tier === 'high' ? '' : '-s', onProgress: (v) => ref(0.25 + v * 0.75) }), loadCast(stage, base + 'cast.bin', layout)])
+      const [model, c] = await Promise.all([stage.load(base, { size: tier === 'high' ? '' : '-s', onProgress: (v) => ref(0.25 + v * 0.75) }), loadCast(stage, base + 'cast.json', layout)])
       cast = c; house.init(model); stage.dirty()
       $('#home .pin').addEventListener('click', (e) => { const g = cast.where(); if (Math.hypot(e.clientX - g.x, e.clientY - g.y) < 44) cast.kick() })
-    } catch (e) { console.error(e); stage = null; ctx.stage = null }
+    } catch (e) { // the model did not arrive: start again with pictures instead
+      console.error(e)
+      try { sessionStorage.setItem('storey-plain', '1'); location.reload(); return } catch { stage = null; ctx.stage = null }
+    }
   }
   if (!stage) { root.classList.add('flat'); canvas.style.display = 'none' }
   ref(1); open(); work.preload?.(); setTimeout(() => lightSec.preload(), 2500)

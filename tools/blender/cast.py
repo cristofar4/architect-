@@ -1,5 +1,5 @@
-"""cast.py <out>: the big letters and Gable -> cast.bin"""
-import sys, json, gzip, struct, os; sys.path.insert(0, '.')
+"""cast.py <out>: the big letters and Gable -> cast.json"""
+import sys, json, gzip, base64, struct, os; sys.path.insert(0, '.')
 import numpy as np, gable
 from geo import *
 from fontTools.ttLib import TTFont; from fontTools.varLib.instancer import instantiateVariableFont; from fontTools.pens.recordingPen import DecomposingRecordingPen
@@ -39,4 +39,4 @@ for n, (V, N, C, Mi, F, ex) in groups.items():
     V = np.stack([V[:, 0], V[:, 2], -V[:, 1]], 1); N = np.stack([N[:, 0], N[:, 2], -N[:, 1]], 1); lo, hi = V.min(0) - 1e-4, V.max(0) + 1e-4
     c = np.clip(np.c_[np.sqrt(np.clip(C[:, :3], 0, 1)), np.where(Mi == LAMP, 0, 1)] * 255, 0, 255).round().astype(np.uint8)
     head[n] = dict(lo=lo.round(5).tolist(), hi=hi.round(5).tolist(), pos=put(np.round((V - lo) / (hi - lo) * 65535).astype(np.uint16)), nor=put(np.round(N * 127).astype(np.int8)), col=put(c), idx=put(F.astype(np.uint16).ravel()), **ex); print(n, len(V), len(F), ex)
-j = json.dumps(head, separators=(',', ':')).encode(); j += b' ' * (-len(j) % 4); open(f'{out}/cast.bin', 'wb').write(gzip.compress(struct.pack('<I', len(j)) + j + bytes(blob), 9, mtime=0)); print('cast.bin', os.path.getsize(f'{out}/cast.bin') // 1024, 'KB')
+j = json.dumps(head, separators=(',', ':')).encode(); j += b' ' * (-len(j) % 4); json.dump({'gzip': base64.b64encode(gzip.compress(struct.pack('<I', len(j)) + j + bytes(blob), 9, mtime=0)).decode()}, open(f'{out}/cast.json', 'w'), separators=(',', ':')); print('cast.json', os.path.getsize(f'{out}/cast.json') // 1024, 'KB')

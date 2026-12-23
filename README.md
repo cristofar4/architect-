@@ -51,7 +51,7 @@ The contact form opens a draft in the visitor's mail app. It does not send or st
 | `src/carve.js` | Cuts the text blocks out of the picture |
 | `src/stage/` | The 3D house, its light, the photo cards |
 | `src/sections/` | House, work, light, studio, contact, and the pencil line |
-| `public/model/` | The house and its baked light, about 1.4 MB together. Phones load smaller pictures |
+| `public/model/` | The house and its baked light, about 1.6 MB together. Phones load smaller pictures |
 | `tools/blender/` | Python scripts that model, light and export the house, the mascot film and the lamps |
 
 Built with [Vite](https://vite.dev), [three.js](https://threejs.org), [GSAP](https://gsap.com) and [Lenis](https://lenis.dev).

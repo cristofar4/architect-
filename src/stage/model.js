@@ -1,7 +1,21 @@
-/* Unpacks house.bin (geometry, baked light, drafting lines, leaves) into GPU buffers. */
+/* Unpacks house.json (geometry, baked light, drafting lines, leaves) into GPU buffers. */
 import * as THREE from 'three'
 
 const TYPES = { int8: Int8Array, uint8: Uint8Array, int16: Int16Array, uint16: Uint16Array }
+
+/* mobile connections drop requests: ask again before giving up */
+export async function grab(url, tries = 3) {
+  for (let i = 1; ; i++) {
+    try {
+      const res = await fetch(url)
+      if (!res.ok) throw new Error(`${url} ${res.status}`)
+      return res
+    } catch (e) {
+      if (i === tries) throw e
+      await new Promise((ok) => setTimeout(ok, 600 * i))
+    }
+  }
+}
 
 async function gunzip(buf) {
   if ('DecompressionStream' in window) {
@@ -10,7 +24,7 @@ async function gunzip(buf) {
     } catch { /* fall through to the script version */ }
   }
   const { gunzipSync } = await import('fflate')
-  return gunzipSync(new Uint8Array(buf)).buffer
+  return gunzipSync(buf).buffer
 }
 
 /* numbers were stored as differences, one component after another: add them back up and interleave */
@@ -31,9 +45,9 @@ function weave(src, comps, stride, extra, k = 1) {
 }
 
 export async function unpack(url) {
-  const res = await fetch(url)
-  if (!res.ok) throw new Error(`${url} ${res.status}`)
-  const raw = await gunzip(await res.arrayBuffer())
+  const text = atob((await (await grab(url)).json()).gzip), bytes = new Uint8Array(text.length)
+  for (let i = 0; i < text.length; i++) bytes[i] = text.charCodeAt(i)
+  const raw = await gunzip(bytes)
   const len = new DataView(raw).getUint32(0, true)
   const head = JSON.parse(new TextDecoder().decode(new Uint8Array(raw, 4, len)))
   return { head, get: ([o, n, t]) => new TYPES[t](raw, 4 + len + o, n) }
@@ -90,7 +104,7 @@ export async function loadModel(url) {
 
 /* light maps are greyscale: keep only one channel on the GPU, a quarter of the memory */
 export async function loadLight(url) {
-  const bmp = await createImageBitmap(await (await fetch(url)).blob(), { colorSpaceConversion: 'none', premultiplyAlpha: 'none' })
+  const bmp = await createImageBitmap(await (await grab(url)).blob(), { colorSpaceConversion: 'none', premultiplyAlpha: 'none' })
   const t = new THREE.Texture(bmp)
   t.format = THREE.RedFormat
   t.flipY = false

@@ -89,7 +89,7 @@ export function createStage(canvas, { tier = 'high' } = {}) {
     let done = 0
     const names = ['site', 'ground', 'first', 'second', 'roof'], total = 1 + names.length * 3 - 2
     const tick = (v) => { done++; onProgress?.(done / total); return v }
-    const [m, ...maps] = await Promise.all([loadModel(`${base}house.bin`).then(tick), ...names.map(async (n) => {
+    const [m, ...maps] = await Promise.all([loadModel(`${base}house.json`).then(tick), ...names.map(async (n) => {
       const day = loadLight(`${base}${n}-day${size}.webp`).then(tick)
       const open = n === 'roof' ? day : loadLight(`${base}${n}-open.webp`).then(tick)
       const lamp = n === 'roof' ? null : loadLight(`${base}${n}-lamp.webp`).then(tick)
@@ -130,7 +130,19 @@ export function createStage(canvas, { tier = 'high' } = {}) {
     casters.push([house, ld])
     ready = true
     shadowDirty = true
+    canvas.addEventListener('webglcontextrestored', () => relight(base, size).catch(() => {}))
     return m
+  }
+
+  /* a phone may take the graphics memory back while the page is in the background: fetch the light again and redraw the shadows */
+  async function relight(base, size) {
+    shadowDirty = true
+    await Promise.all(Object.entries(parts).map(async ([n, e]) => {
+      const day = loadLight(`${base}${n}-day${size}.webp`)
+      e.u.uDay.value = await day
+      if (n === 'roof') { e.u.uOpenT.value = e.u.uDay.value; return }
+      ;[e.u.uOpenT.value, e.u.uLampT.value] = await Promise.all([loadLight(`${base}${n}-open.webp`), loadLight(`${base}${n}-lamp.webp`)])
+    }))
   }
 
   // --- shadow pass --------------------------------------------------------------------------------------------------

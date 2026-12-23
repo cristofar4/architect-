@@ -1,5 +1,5 @@
-"""export.py <res> <outdir>: geometry + baked light -> house.bin (gzip) + one small image per part and layer"""
-import sys, json, gzip, os, pickle, struct
+"""export.py <res> <outdir>: geometry + baked light -> house.json (gzip in base64) + one small image per part and layer"""
+import sys, json, gzip, base64, os, pickle, struct
 import numpy as np
 from PIL import Image, ImageDraw
 from scipy import ndimage
@@ -98,7 +98,7 @@ R = [('living', 'ground', G[0], rect(-9, -9, 9, .48), (-4.75, -3.55, 1.2)), ('ha
 head['rooms'] = {n: dict(part=p, area=round(g.intersection(b).area, 1), at=three(np.array([a[0], a[1], a[2] + dict(ground=0, first=3.1, second=6.2)[p]])).round(3).tolist()) for n, p, g, b, a in R}
 head['floors'] = {n: round(g.area, 1) for n, g in zip(('ground', 'first', 'second'), G)}
 j = json.dumps(head, separators=(',', ':')).encode(); j += b' ' * (-len(j) % 4); raw = struct.pack('<I', len(j)) + j + bytes(blob)
-open(f'{out}/house.bin', 'wb').write(gzip.compress(raw, 9, mtime=0)); print('house.bin', len(raw) // 1024, 'KB raw ->', os.path.getsize(f'{out}/house.bin') // 1024, 'KB')
+json.dump({'gzip': base64.b64encode(gzip.compress(raw, 9, mtime=0)).decode()}, open(f'{out}/house.json', 'w'), separators=(',', ':')); print('house.json', len(raw) // 1024, 'KB raw ->', os.path.getsize(f'{out}/house.json') // 1024, 'KB')
 for k in PARTS:
     if 'map' in D['parts'][k]:
         for l in ('day', 'open', 'lamp'):
