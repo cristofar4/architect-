@@ -73,10 +73,10 @@ const peek = {
 function pullCord() {
   night.on = !night.on
   $('#cord').setAttribute('aria-pressed', night.on); $('#cord').setAttribute('aria-label', night.on ? 'Turn the lamps off' : 'Turn the lamps on')
-  overlay.classList.toggle('cord-on', night.on)
+  root.classList.toggle('cord-on', night.on)
   if (night.on) { if (night.k >= 1) night.k = 0; gsap.to(night, { k: 1, duration: reduce ? 0.01 : 2.1, ease: 'power2.inOut', overwrite: true }) } else gsap.to(night, { k: 2, duration: reduce ? 0.01 : 2.3, ease: 'power2.inOut', overwrite: true, onComplete: () => { night.k = 0 } })
 }
-const cord = createCord({ button: $('#cord'), overlay, onPull: pullCord, reduce })
+const cord = createCord({ button: $('#cord'), onPull: pullCord, reduce })
 
 // --- sections -------------------------------------------------------------------------------------------------------------
 const ctx = { stage, layout, overlay, peek, carver, reduce, touch, go, director, lenis, sun, S, get light() { return light } }

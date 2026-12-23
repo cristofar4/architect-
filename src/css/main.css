@@ -37,7 +37,7 @@ button{cursor:pointer;background:none;border:0;padding:0}
 #stage,#still{position:fixed;left:0;top:0;width:100vw;height:100lvh;z-index:0;display:block}
 #stage{pointer-events:none}
 #still{display:none;background-size:cover;background-position:center}
-#overlay{position:fixed;inset:0;width:100%;height:100%;z-index:2;pointer-events:none;overflow:visible}
+#overlay,#cord-art{position:fixed;inset:0;width:100%;height:100%;z-index:2;pointer-events:none;overflow:visible}#cord-art{z-index:19}
 main{position:relative;z-index:3}
 
 /* ---------- top: logo, floor plan, clock ---------- */
@@ -306,7 +306,7 @@ footer{max-width:1240px;margin:16vh auto 0;display:flex;justify-content:space-be
   .porthole{width:min(84vw,460px)}
   .process{display:grid;grid-template-columns:minmax(0,1fr);gap:64px}
   .process li:nth-child(n){grid-column:1;margin-top:0}.process li:nth-child(even){padding-left:14vw}.process li:nth-child(odd){padding-right:8vw}
-  #contact{padding:16svh 18px 120px}.porch-copy{order:-1}.porch{gap:44px}
+  #contact{padding:max(16svh,134px) 18px 120px}.porch-copy{order:-1}.porch{gap:44px}
   .porch-copy h2{font-size:min(20.2vw,160px)}.porch-copy{padding-right:12px}
   .door-wrap{min-height:600px}.two{grid-template-columns:1fr}
   .behind{padding:74px 20px 26px}

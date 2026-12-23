@@ -1,10 +1,11 @@
-/* A lamp cord hangs from the clock. Pull it and the lamps come on. */
+/* A lamp cord hangs from the clock, in front of everything. Pull it and the lamps come on. */
 const N = 7
-export function createCord({ button, overlay, onPull, reduce }) {
+export function createCord({ button, onPull, reduce }) {
   const NS = 'http://www.w3.org/2000/svg'
-  const g = document.createElementNS(NS, 'g')
+  const art = document.createElementNS(NS, 'svg'), g = document.createElementNS(NS, 'g')
+  art.id = 'cord-art'; art.setAttribute('aria-hidden', 'true')
   g.innerHTML = '<path class="cord-line"/><g class="cord-end"><path class="cord-knob" d="M-3 0h6l3.500 11a6.500 6.500 0 1 1-13 0z"/></g>'
-  overlay.append(g)
+  art.append(g); document.body.append(art)
   const line = g.querySelector('.cord-line'), end = g.querySelector('.cord-end')
   const grab = document.createElement('i')
   Object.assign(grab.style, { position: 'fixed', left: 0, top: 0, width: '52px', height: '60px', margin: '-18px 0 0 -26px', zIndex: 21, cursor: 'grab', touchAction: 'none', pointerEvents: 'auto' })
