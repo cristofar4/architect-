@@ -9,7 +9,7 @@ export function createLight(ctx) {
   const { stage, overlay, layout, sun, S, reduce } = ctx
   const handle = document.getElementById('sun'), range = document.getElementById('sun-hour'), read = document.getElementById('sun-read'), seasons = document.querySelector('.seasons'), box = document.querySelector('.lamps'), words = box.querySelector('.lamp-text')
   sun.decl = SEASONS.spring; sun.k = 0
-  const st = { touched: false, t: 0, on: false, text: '', span: daylight(SEASONS.spring) }
+  const st = { touched: false, t: 0, on: false, text: '', span: daylight(SEASONS.spring), since: 0 }
 
   // ---- the path ----
   const g = el('g', 'sunpath', overlay); g.setAttribute('clip-path', 'url(#win)')
@@ -52,7 +52,7 @@ export function createLight(ctx) {
 
   function tell(light) {
     const a = Math.round(light.alt), m = TREE / Math.tan((Math.max(light.alt, 0.5) * Math.PI) / 180)
-    const t = a < 1 ? 'The sun is on the horizon.' : a < 5 ? `The sun is <b>${a}° up</b>. The shadow of the tree runs off the edge of the site.` : `The sun is <b>${a}° up</b>. A ten metre tree throws a shadow <b>${m < 10 ? m.toFixed(1) : Math.round(m)} m</b> long.`
+    const t = a < 1 ? 'The sun is on the horizon.' : a < 5 ? `The sun is <b>${a}° up</b>. The shadow of the tree runs off the edge of the site.` : `The sun is <b>${a}° up</b>. A ten metre tree throws a shadow <b>${m < 10 ? m.toFixed(1) : Math.round(m)}&nbsp;m</b> long.`
     if (t !== st.text) { st.text = t; read.innerHTML = t }
   }
 
@@ -71,7 +71,7 @@ export function createLight(ctx) {
   const mixSpan = (d) => daylight(d)
 
   // ---- lamps ----
-  const WIDE = [['globe', 0.1, 0.62, 0.15], ['dome', 0.285, 0.27, 0.185], ['cone', 0.5, 0.215, 0.17], ['globe', 0.7, 0.29, 0.115], ['dome', 0.895, 0.56, 0.165]], TALL = [['dome', 0.2, 0.245, 0.4], ['cone', 0.55, 0.16, 0.34], ['globe', 0.84, 0.3, 0.27]]
+  const WIDE = [['globe', 0.095, 0.4, 0.145], ['dome', 0.29, 0.105, 0.17], ['cone', 0.505, 0.06, 0.165], ['globe', 0.7, 0.155, 0.105], ['dome', 0.9, 0.33, 0.155]], TALL = [['dome', 0.21, 0.19, 0.4], ['cone', 0.58, 0.075, 0.36], ['globe', 0.84, 0.25, 0.25]]
   let lamps = [], built = '', live = false, mx = -9999, my = -9999, lx = 0
   addEventListener('pointermove', (e) => {
     if (live && e.pointerType !== 'touch') for (const l of lamps) if (Math.abs(e.clientX - l.px) < l.s * 0.5 && Math.abs(e.clientY - l.py) < l.s * 0.5) l.w -= clamp((e.clientX - lx) * 0.012, -0.5, 0.5)
@@ -83,20 +83,20 @@ export function createLight(ctx) {
     lamps = (layout.phone ? TALL : WIDE).map(([kind, x, y, s], i) => {
       const b = document.createElement('button'); b.type = 'button'; b.className = 'lamp ' + kind; b.setAttribute('aria-pressed', 'true'); b.setAttribute('aria-label', `${{ dome: 'Red', cone: 'Violet', globe: 'Glass' }[kind]} lamp ${i + 1}`)
       b.innerHTML = `<i class="wire"></i><span class="shade"><i class="halo"></i><img class="off" src="./lamps/${kind}-off.webp" alt="" width="512" height="512"><img class="lit" src="./lamps/${kind}-on.webp" alt="" width="512" height="512"></span>`
-      const l = { el: b, wire: b.firstChild, shade: b.lastChild, x, y, sf: s, len: -400, v: 0, a: 0, w: 0, lit: true, k: 0, i }
+      const l = { el: b, wire: b.firstChild, shade: b.lastChild, cap: kind === 'globe' ? 0.14 : 0.325, x, y, sf: s, len: -400, v: 0, a: 0, w: 0, lit: true, k: 0, i }
       b.addEventListener('click', () => { l.lit = !l.lit; b.setAttribute('aria-pressed', l.lit); l.v += 420; l.w += i % 2 ? 0.7 : -0.7 })
       box.append(b); return l
     })
   }
   const ceiling = (x) => { let y = S.wy; for (const n of S.notches) if (n && n.y < 0 && x > n.x - 8 && x < n.x + n.w + 8) y = Math.max(y, n.y + n.h); return y }
   function hang(dt, on, vel) {
-    const { W, H, phone } = layout, step = Math.min(dt, 0.033)
-    if (on !== live) { live = on; if (on) { build(); lamps.forEach((l, i) => { l.wait = i * 0.13; l.a = (i % 2 ? 1 : -1) * (0.34 + 0.1 * (i % 3)); l.w = 0 }) } box.classList.toggle('down', on); lamps.forEach((l) => { l.el.tabIndex = on ? 0 : -1 }) }
+    const { W, H, phone, short } = layout, step = Math.min(dt, 0.033)
+    if (on !== live) { live = on; if (on) { st.since = st.t; build(); lamps.forEach((l, i) => { l.wait = i * 0.13; l.a = (i % 2 ? 1 : -1) * (0.2 + 0.07 * (i % 3)); l.w = 0 }) } box.classList.toggle('down', on); lamps.forEach((l) => { l.el.tabIndex = on ? 0 : -1 }) }
     if (!lamps.length || (!on && lamps.every((l) => l.len < -l.s))) { box.style.visibility = 'hidden'; return }
     box.style.visibility = 'visible'
     const r = words.getBoundingClientRect(); let bg = ''
     for (const l of lamps) {
-      const s = (l.s = phone ? clamp(l.sf * W, 90, 230) : clamp(l.sf * W, 130, 330)), top = ceiling(l.x * W), goal = on && (l.wait -= step) < 0 ? l.y * H - top : -s * 1.4
+      const s = (l.s = phone ? clamp(l.sf * W, 90, 230) : clamp(l.sf * Math.min(W, H * 1.6), 74, 330)), top = ceiling(l.x * W), goal = on && (l.wait -= step) < 0 ? (short ? 18 + l.y * H * 0.9 : l.y * H) - top : -s * 1.4
       if (reduce) { l.len = goal; l.a = l.w = 0 } else {
         l.v += ((goal - l.len) * (on ? 46 : 60) - l.v * (on ? 7.4 : 14)) * step; l.len += l.v * step
         const L = Math.max(140, l.len + s * 0.4); l.w += (-(2500 / L) * Math.sin(l.a) - 0.5 * l.w + vel * 1.1 + Math.sin(st.t * 0.9 + l.i * 1.7) * 0.05) * step; l.a += l.w * step
@@ -105,10 +105,12 @@ export function createLight(ctx) {
       const flick = l.k > 0.05 && l.k < 0.9 ? 0.75 + 0.25 * Math.sin(st.t * 70 + l.i) : 1, k = l.k * flick, d = l.len + s * 0.5
       l.px = l.x * W - Math.sin(l.a) * d; l.py = top + Math.cos(l.a) * d
       l.el.style.transform = `translate(${(l.x * W).toFixed(1)}px,${top.toFixed(1)}px) rotate(${l.a.toFixed(4)}rad)`
-      l.el.style.setProperty('--s', s.toFixed(0) + 'px'); l.wire.style.transform = `scaleY(${Math.max(0, (l.len + s * 0.12) / 1000).toFixed(4)})`; l.shade.style.transform = `translate(-50%,${l.len.toFixed(1)}px)`; l.shade.style.setProperty('--k', k.toFixed(3))
-      const q = phone ? H * 0.36 : Math.max(W * 0.3, H * 0.44)
+      l.el.style.setProperty('--s', s.toFixed(0) + 'px'); l.wire.style.transform = `scaleY(${Math.max(0, (l.len + s * l.cap) / 1000).toFixed(4)})`; l.shade.style.transform = `translate(-50%,${l.len.toFixed(1)}px)`; l.shade.style.setProperty('--k', k.toFixed(3))
+      const q = phone ? H * 0.46 : Math.max(W * 0.3, H * 0.44)
       bg += `radial-gradient(circle ${q.toFixed(0)}px at ${(l.px - r.left).toFixed(0)}px ${(l.py - r.top).toFixed(0)}px,rgb(255 236 204/${k.toFixed(3)}) 0,rgb(255 196 128/${(k * 0.92).toFixed(3)}) 42%,rgb(255 140 96/${(k * 0.42).toFixed(3)}) 72%,transparent),`
     }
+    const roof = stage ? stage.project(0, 7, 0, {}) : { x: W / 2, y: H * 0.8 }, up = on ? clamp((st.t - st.since) / 1.6) : 0   // the house lights the words from below
+    bg += `radial-gradient(ellipse ${(W * (phone ? 0.62 : 0.34)).toFixed(0)}px ${(H * 0.3).toFixed(0)}px at ${(roof.x - r.left).toFixed(0)}px ${(roof.y - r.top).toFixed(0)}px,rgb(255 176 112/${(up * 0.95).toFixed(3)}),rgb(255 140 96/${(up * 0.5).toFixed(3)}) 55%,transparent),`
     const c = on && !layout.phone && mx > -999 ? 0.9 : 0
     words.style.backgroundImage = bg + `radial-gradient(circle 190px at ${(mx - r.left).toFixed(0)}px ${(my - r.top).toFixed(0)}px,rgb(255 214 150/${c}),transparent)`
   }

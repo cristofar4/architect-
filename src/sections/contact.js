@@ -15,7 +15,7 @@ export function createContact({ reduce, layout }) {
   door.addEventListener('click', () => {
     if (open) return
     open = true; sec.classList.add('knock'); knock()
-    setTimeout(() => { sec.classList.remove('knock'); sec.classList.add('open'); door.setAttribute('aria-expanded', 'true'); door.tabIndex = -1; setTimeout(() => form.elements.keep[0].focus({ preventScroll: true }), reduce ? 0 : 620); if (layout.phone) wrap.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' }) }, reduce ? 0 : 860)
+    setTimeout(() => { sec.classList.remove('knock'); sec.classList.add('open'); door.setAttribute('aria-expanded', 'true'); door.tabIndex = -1; sec.querySelector('.greet-a').setAttribute('aria-hidden', 'true'); sec.querySelector('.greet-b').removeAttribute('aria-hidden'); setTimeout(() => form.elements.keep[0].focus({ preventScroll: true }), reduce ? 0 : 620); if (layout.phone || layout.short) wrap.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' }) }, reduce ? 0 : 860)
   })
   addEventListener('pointermove', (e) => { const r = peep.getBoundingClientRect(); if (r.bottom < 0 || r.top > layout.H) return; const dx = e.clientX - r.left - 32, dy = e.clientY - r.top - 32, l = Math.hypot(dx, dy) || 1, k = Math.min(1, l / 220); tx = (dx / l) * 9 * k; ty = (dy / l) * 8 * k }, { passive: true })
 

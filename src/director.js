@@ -10,14 +10,14 @@ export function createDirector(layout) {
   let keys = [], end = 1
 
   function build() {
-    const { W, H, CH, phone } = layout, y0 = window.scrollY
+    const { H, CH, phone, short } = layout, y0 = window.scrollY
     for (const id of ids) { const s = sec[id], r = s.el.getBoundingClientRect(); s.top = r.top + y0; s.h = r.height; s.len = Math.max(1, r.height - H) }
     end = document.documentElement.scrollHeight - H
     keys = []
     let last = { ...BASE }
     const at = (id, p, o) => { last = { ...last, ...o }; keys.push({ y: sec[id].top + p * sec[id].len, s: { ...last } }) }
     // a region is given in fractions of the visible window and stored in fractions of the canvas
-    const R = (x, y, w, h) => ({ rx: x, ry: (y * H) / CH, rw: w, rh: (h * H) / CH })
+    const s = short ? 0.05 : 0, R = (x, y, w, h) => ({ rx: x, ry: ((y + s) * H) / CH, rw: w, rh: ((h - s) * H) / CH })   // on a low screen the navbar takes a bigger share
     const f = (wide, tall) => (phone ? tall : wide)
     const side = f(R(0.31, 0.09, 0.68, 0.88), R(0.02, 0.075, 0.96, 0.46))
 
@@ -44,10 +44,10 @@ export function createDirector(layout) {
     at('work', 1, { ty: 26, el: 8, hour: 17.2, blow: 0.95, cards: 1.03 })
     at('light', 0.05, { ...f(R(0.31, 0.13, 0.67, 0.82), R(0.02, 0.09, 0.96, 0.46)), ty: 3.4, sw: 42, sh: 31, el: 26, az: 168, blow: 0, hour: 17.3, tilt: 0.35, focus: 0.5, arc: 1, cards: 1.08 })
     at('light', 0.48, { hour: 18.5, az: 176, tilt: 0.35 })
-    at('light', 0.56, { ...f(R(0.1, 0.3, 0.8, 0.68), R(0, 0.42, 1, 0.46)), hour: 19.7, arc: 0, sw: 44, sh: 27, ty: 2.4, el: 20, az: 158, tilt: 0.6, focus: 0.34 })
-    at('light', 0.63, { hour: 20.9, dim: 1, tilt: 1 })
-    at('light', 0.94, { hour: 21.9, az: 146, dim: 1 })
-    at('light', 1, { hour: 22.1, dim: 0.6, iris: 0.25 })
+    at('light', 0.56, { ...f(R(0.1, 0.4, 0.8, 0.58), R(0, 0.5, 1, 0.42)), hour: 19.7, arc: 0, sw: f(42, 38), sh: f(27, 24), ty: 3.6, el: 18, az: 158, tilt: 0.3, focus: 0.7 })
+    at('light', 0.63, { ...f(R(0.1, 0.6, 0.8, 0.42), R(0, 0.56, 1, 0.38)), hour: 20.9, dim: 0.2 })
+    at('light', 0.94, { hour: 21.9, az: 146 })
+    at('light', 1, { hour: 22.1, iris: 0.25 })
     keys.push({ y: sec.light.top + sec.light.len + H * 0.62, s: { ...last, iris: 1, hour: 22.4, sw: 14, sh: 9, ty: 5 } })
     last = { ...keys[keys.length - 1].s }
     keys.push({ y: sec.contact.top - H * 0.3, s: { ...last, hour: 23 } })
@@ -70,6 +70,6 @@ export function createDirector(layout) {
     return 0
   }
   /* where a link to a section should land */
-  const landing = (id) => { const s = sec[id], p = { home: 0, house: 0.09, work: 0.05, light: 0.16 }[id]; return p === undefined ? s.top + (id === 'contact' ? layout.H * (layout.phone ? 0.08 : 0.14) : layout.H * 0.06) : s.top + p * s.len }
+  const landing = (id) => { const s = sec[id], p = { home: 0, house: 0.09, work: 0.05, light: 0.16 }[id]; return p === undefined ? s.top + (id === 'contact' ? (layout.short ? 122 : layout.H * (layout.phone ? -0.03 : 0.14)) : layout.H * 0.06) : s.top + p * s.len }
   return { build, sample, progress, room, landing, sec, BASE, get keys() { return keys }, get end() { return end } }
 }

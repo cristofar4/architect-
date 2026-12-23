@@ -31,11 +31,12 @@ export function createHouse({ stage, layout, overlay, peek }) {
   const pt = {}, bez = (a, b, c, d, t) => 0.5 * (2 * b + (c - a) * t + (2 * a - 5 * b + 4 * c - d) * t * t + (3 * b - a - 3 * c + d) * t * t * t)
   let last = -1
   function update(t) {
+    const picked = pins.some((p) => p.part === floor && (p.el.classList.contains('pick') || p.el.matches(':hover,:focus-visible')))
     for (const p of pins) {
       if (p.part !== floor) continue
       stage.project(p.at[0], p.at[1] + lift(p.part), p.at[2], p.p)
       p.el.style.transform = `translate(${p.p.x.toFixed(1)}px,${p.p.y.toFixed(1)}px)`
-      p.el.classList.toggle('flip', p.p.x > layout.W - 215); p.el.classList.toggle('near', !!p.main)
+      p.el.classList.toggle('flip', p.p.x > layout.W - 215); p.el.classList.toggle('near', !!p.main && !picked)
     }
     const vis = t > 0.012
     if (!vis) { if (last > 0) { thread.setAttribute('d', ''); glow.setAttribute('d', '') } last = t; return }

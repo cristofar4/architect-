@@ -22,11 +22,12 @@ root.classList.toggle('touch', touch); root.classList.toggle('calm', reduce)
 if ('scrollRestoration' in history) history.scrollRestoration = 'manual'
 
 // --- layout -------------------------------------------------------------------------------------------------------------
-const layout = { W: innerWidth, H: innerHeight, CH: innerHeight, phone: false, m: 14, r: 28 }
+const layout = { W: innerWidth, H: innerHeight, CH: innerHeight, phone: false, short: false, m: 14, r: 28 }
 function measure() {
   layout.W = root.clientWidth; layout.H = innerHeight; layout.CH = Math.max(canvas.clientHeight, innerHeight)
-  layout.phone = matchMedia('(max-width:900px),(orientation:portrait) and (max-width:1024px)').matches
-  layout.m = layout.phone ? 8 : 14; layout.r = layout.phone ? 22 : 28
+  layout.short = matchMedia('(min-width:560px) and (max-height:500px)').matches   // a phone held sideways: the wide layout, made small
+  layout.phone = !layout.short && matchMedia('(max-width:900px),(orientation:portrait) and (max-width:1024px)').matches
+  const small = layout.phone || layout.short; layout.m = small ? 8 : 14; layout.r = small ? 22 : 28
 }
 measure()
 
@@ -36,8 +37,8 @@ try { stage = createStage(canvas, { tier }) } catch (e) { root.classList.add('fl
 
 overlay.innerHTML = '<defs><clipPath id="win"><path clip-rule="evenodd"/></clipPath></defs>'
 const win = overlay.querySelector('#win path')
-const plan = createPlan($('#plan')), carver = createCarver(S, layout), director = createDirector(layout)
-splitWords(document, '.step h2,.step h3,.step .big,.studio-copy h2,.process h3,.porch-copy h2')
+const plan = createPlan($('#plan')), carver = createCarver(S, layout, reduce), director = createDirector(layout)
+splitWords(document, '.step h2,.step h3,.step .big,.studio-copy h2,.process h3')
 $$('h1 .line').forEach((l, i) => { const w = document.createElement('span'); w.className = 'wi'; w.textContent = l.textContent; const o = document.createElement('span'); o.className = 'w'; o.style.setProperty('--w', i * 1.6); o.style.setProperty('--d', '.05s'); o.append(w); l.replaceChildren(o) })
 $$('.step,.hero-side').forEach((s) => [...s.children].forEach((c, i) => c.style.setProperty('--i', i)))
 
@@ -99,7 +100,7 @@ function windowShape(iris) {
   const w = mix(W - m * 2, d, e), h = mix(H - m * 2, d, e), x = mix(W / 2, cx, e), y = mix(H / 2, cy, e)
   S.wx = x - w / 2; S.wy = y - h / 2; S.ww = w; S.wh = h
   S.r0 = S.r1 = S.r2 = S.r3 = Math.min(mix(r, Math.min(w, h) / 2, sstep(0, 0.6, a)), Math.min(w, h) / 2)
-  S.fish = sstep(0.35, 1, a) * 0.95; S.notchR = layout.phone ? 17 : 22
+  S.fish = sstep(0.35, 1, a) * 0.95; S.notchR = layout.phone || layout.short ? 17 : 22
   S.fade = iris > 0.997 ? 0 : 1
 }
 
@@ -114,11 +115,14 @@ document.addEventListener('pointerleave', () => { lens.on = false })
 grip.addEventListener('pointerdown', (e) => { if (e.pointerType === 'mouse') return; lens.drag = true; lens.auto = false; grip.setPointerCapture(e.pointerId); grip.classList.add('used') })
 grip.addEventListener('pointermove', (e) => { if (lens.drag) { lens.tx = e.clientX; lens.ty = e.clientY - 34 } })
 for (const n of ['pointerup', 'pointercancel']) grip.addEventListener(n, () => { lens.drag = false; lens.t = 0 })
+grip.addEventListener('focus', () => { if (!grip.matches(':focus-visible')) return; const c = stage?.model ? stage.project(-3.6, 3.6, 3.2, {}) : { x: layout.W / 2, y: layout.H / 2 }; Object.assign(lens, { auto: false, on: true, keys: true, tx: c.x, ty: c.y }) })
+grip.addEventListener('blur', () => { if (lens.keys) Object.assign(lens, { keys: false, on: false, auto: true }) })
+grip.addEventListener('keydown', (e) => { const d = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key]; if (!d) return; e.preventDefault(); lens.tx = clamp(lens.tx + d[0] * 34, 40, layout.W - 40); lens.ty = clamp(lens.ty + d[1] * 34, 70, layout.H - 60) })
 function updateLens(dt, p) {
-  const { W, H, phone } = layout, active = intro.done && p < (phone ? 0.42 : 0.5) && p > -0.1, R = phone ? 60 : clamp(W * 0.082, 84, 132)
+  const { W, H, phone, short } = layout, active = intro.done && p < (phone ? 0.42 : 0.5) && p > -0.1, R = phone ? 60 : short ? 50 : clamp(W * 0.082, 84, 132)
   lens.t += dt
   const c = active && stage && stage.model ? stage.project(-3.6, 3.6, 3.2, {}) : { x: W / 2, y: H / 2 }
-  if (lens.auto || (touch && !lens.drag && lens.t > 2.4)) { lens.tx = c.x + Math.sin(lens.t * 0.55) * R * (phone ? 0.5 : 1.7) + (phone ? 0 : R * 1.6); if (!phone) lens.tx = Math.min(lens.tx, heroSide.offsetLeft - R - 34); lens.ty = c.y + Math.sin(lens.t * 0.8 + 1) * R * 0.35 }
+  if (lens.auto || (touch && !lens.drag && !lens.keys && lens.t > 2.4)) { lens.tx = c.x + Math.sin(lens.t * 0.55) * R * (phone ? 0.5 : 1.7) + (phone ? 0 : R * 1.6); if (!phone) lens.tx = Math.min(lens.tx, heroSide.offsetLeft - R - 34); lens.ty = c.y + Math.sin(lens.t * 0.8 + 1) * R * 0.35; if (phone) lens.ty = Math.min(lens.ty, carver.floor - R - 48) }
   const show = active && (lens.auto || lens.on || touch) && !night.held
   const ease = 1 - Math.exp(-dt * (lens.drag || !lens.auto ? 13 : 5))
   if (lens.k < 0.02 && show) { lens.x = lens.tx; lens.y = lens.ty }
@@ -223,17 +227,16 @@ function tick(time, deltaMs) {
 }
 
 // --- sizes ---------------------------------------------------------------------------------------------------------------------------
-let cast = null, lastW = 0, lastPhone = null
+let cast = null, lastW = 0, lastKind = null
 function resize(force) {
   const oldCH = layout.CH, oldW = layout.W
   measure()
-  const { W, H, CH, phone } = layout
-  if (force === true || W !== lastW || phone !== lastPhone) {
+  const { W, H, CH, phone, short } = layout, kind = phone ? 'phone' : short ? 'short' : 'wide'
+  if (force === true || W !== lastW || kind !== lastKind) {
     lastW = W
-    const pw = phone ? W - 16 : Math.min(740, W - 430)
-    plan.build(pw, phone)
+    plan.build(phone ? W - 16 : short ? clamp(W - 340, 300, 560) : Math.min(740, W - 430), phone, short)
     fixLines(document, '.step h2,.studio-copy h2')
-    if (phone !== lastPhone) { lastPhone = phone; cast?.arrange(); cord.setLength(phone ? 44 : 60) }
+    if (kind !== lastKind) { lastKind = kind; cast?.arrange(); cord.setLength({ phone: 44, short: 30, wide: 60 }[kind]) }
   }
   if (phone) root.style.setProperty('--hero-b', Math.round($('.hero-side').offsetHeight + $('h1').offsetHeight + 86 + 22) + 'px')
   if (stage && (force === true || CH !== oldCH || W !== oldW)) {

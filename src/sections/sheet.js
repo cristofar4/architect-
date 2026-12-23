@@ -17,7 +17,7 @@ export function createSheet(ctx, { rectOf, hide }) {
       <div class="sheet-body"><div class="stay">${sign(p.sign)}<dl><dt>What stayed</dt><dd>${p.stayed}</dd><dt>What we drew</dt><dd>${p.kind}</dd></dl></div><div class="sheet-text">${p.text.map((t) => `<p>${t}</p>`).join('')}</div></div>
       ${p.pair ? `<figure class="pair rise" style="--x:50%"><div class="pair-box">${picture(p.pair[0], p.pair[2], p.pair[3], p.pair[4])}<div class="pair-top">${picture(p.pair[1], p.pair[2], p.pair[3], '')}</div><i class="pair-line"></i><input type="range" min="0" max="100" value="50" step="0.5" aria-label="Drag from day to night"></div><figcaption>Drag across to bring the evening in.</figcaption></figure>` : ''}
       ${p.shots.length ? `<div class="shots">${p.shots.map(([f, sw, sh, alt, k]) => `<figure class="shutter ${k}">${picture(f, sw, sh, alt)}</figure>`).join('')}</div>` : ''}
-      <a class="next" href="#project-${n.id}"><span class="next-label">Next house</span><span class="next-name">${n.name}</span>${sign(n.sign)}</a></div>`
+      <a class="next" href="#project-${n.id}"><span class="next-label">Next house</span> <span class="next-name">${n.name}</span>${sign(n.sign)}</a></div>`
     splitWords(box, 'h2')
     const r = box.querySelector('.pair input')
     if (r) { const f = box.querySelector('.pair'); r.addEventListener('input', () => { f.style.setProperty('--x', r.value + '%'); f.classList.add('used') }) }

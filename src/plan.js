@@ -26,8 +26,8 @@ export function createPlan(el) {
     a.addEventListener('blur', () => { st.hover = -1 })
   })
 
-  function build(width, isPhone) {
-    phone = isPhone; W = Math.round(width); H = phone ? 58 : 62
+  function build(width, isPhone, isShort) {
+    phone = isPhone || isShort; W = Math.round(width); H = isShort ? 50 : phone ? 58 : 62
     el.style.setProperty('--plan-w', W + 'px'); el.style.setProperty('--plan-h', H + 'px')
     const pad = 2, inner = W - pad * 2, sum = ROOMS.reduce((a, r) => a + r[2], 0)
     let x = pad

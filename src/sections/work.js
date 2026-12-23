@@ -47,9 +47,9 @@ export function createWork(ctx) {
 
   let size = { w: 600, h: 400, cy: 400 }
   function resize() {
-    const { W, H, phone } = layout
+    const { W, H, phone, short } = layout
     if (phone) { const top = 66, avail = H - top - 250; const w = Math.min(W - 56, 520), h = Math.min(avail, w * 1.16); size = { w, h, cy: top + avail / 2, phone: true } }
-    else { const top = 96, avail = H - top - 178, h = Math.min(avail, (W * 0.54) / 1.5); size = { w: h * 1.5, h, cy: top + avail / 2 } }
+    else { const top = short ? 66 : 96, avail = H - top - (short ? 88 : 178), h = Math.min(avail, (W * 0.54) / 1.5); size = { w: h * 1.5, h, cy: top + avail / 2 } }
   }
   const dims = (p) => { const a = p.w / p.h; return size.phone ? [size.w, size.h] : a < 1 ? [size.h * 0.8, size.h] : [size.h * 1.5, size.h] }
 
@@ -59,7 +59,7 @@ export function createWork(ctx) {
     if (!gl) return
     const live = c > 0.032 && c < 1.076
     if (live !== state.live) { state.live = live; gl.on = live; list.classList.toggle('live', live) }
-    const shown = c > IN - 0.012 && c < 1.004 && !sheet.opened
+    const shown = c > IN - 0.034 && c < 1.004 && !sheet.opened
     if (shown !== state.shown) { state.shown = shown; cap.classList.toggle('on', shown); carver.set(cap, shown); if (!shown) links.forEach((a) => a.classList.remove('hit')) }
     if (!live) return
     const { W, H } = layout, raw = clamp((c - IN) / (OUT - IN)) * (N - 1), f = raw - Math.floor(raw), q = Math.floor(raw) + ss(0.2, 0.8, f)

@@ -37,7 +37,7 @@ export function createLine({ layout, reduce }) {
       P.push([edgeR, hole.b + 40], [edgeR, a.b + g], [edgeL + 6, a.b + g], [edgeL + 6, b.b + g], [edgeR, b.b + g], [edgeR, c.b + g], [edgeL + 6, c.b + g], [edgeL + 6, d.b + g], [W / 2, d.b + g], [W / 2, copy.t - 26], [edgeR, copy.t - 26], [edgeR, copy.b + g * 0.55], [edgeL, copy.b + g * 0.55], [edgeL, door.b + out])
     } else {
       const mid = (a.r + b.l) / 2, mid2 = (c.r + d.l) / 2
-      P.push([mid, a.t - g], [mid, a.b + g * 0.6], [edgeL, a.b + g * 0.6], [edgeL, c.b + g], [mid2, c.b + g], [mid2, d.b + g], [edgeR, d.b + g], [edgeR, d.b + g * 3.4], [door.l - 70, d.b + g * 3.4], [door.l - 70, door.b + out])
+      P.push([mid, a.t - g], [mid, a.b + g * 0.6], [edgeL, a.b + g * 0.6], [edgeL, c.b + g], [mid2, c.b + g], [mid2, d.b + g], [edgeR, d.b + g], [edgeR, d.b + g * 2.1], [door.l - 70, d.b + g * 2.1], [door.l - 70, door.b + out])
     }
     doorT = door.t; doorH = door.b - door.t
     const x0 = door.l - out, x1 = door.r + out, R = (x1 - x0) / 2, yb = door.b + out, yc = door.t - out + R
