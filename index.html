@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Storey architecture studio</title>
+<meta name="claude:search" content="Website for Storey, a sample architecture studio. One 3D house opens floor by floor as you scroll from morning to night, with a floor plan for a navbar, a sun you can drag, a project gallery with real photographs, and a contact form behind a front door.">
+<meta name="description" content="Storey designs houses around what is already on the land: a tree, a slope, the way the sun crosses it.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#e6e3ef">
+<meta property="og:title" content="Storey architecture studio">
+<meta property="og:description" content="Houses designed around what is already on the land.">
+<meta property="og:image" content="./social.jpg">
+<link rel="icon" type="image/png" href="./icon.png">
+<link rel="preload" href="/src/assets/fonts/anybody.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/src/assets/fonts/onest.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/src/css/main.css">
+</head>
+<body>
+<a class="skip" href="#house">Skip the introduction</a>
+
+<canvas id="stage" aria-hidden="true"></canvas>
+<div id="still" aria-hidden="true"></div>
+<svg id="overlay" aria-hidden="true"></svg>
+
+<header id="top">
+  <a class="logo" href="#home" data-carve="tl" aria-label="Storey, back to the start">
+    <svg class="mark" viewBox="0 0 40 40" aria-hidden="true"><path class="mark-plan" d="M3 3H37V20A17 17 0 0 0 20 37H3Z"/><circle class="mark-tree" cx="31.5" cy="31.5" r="5.5"/></svg>
+    <span class="word" data-word="Storey">Storey</span>
+  </a>
+  <nav id="plan" data-carve="t" aria-label="Main"></nav>
+  <button id="cord" type="button" data-carve="tr" aria-pressed="false" aria-label="Turn the lamps on">
+    <span class="clock" aria-hidden="true"><b>07</b><i>:</i><b>40</b></span>
+  </button>
+</header>
+
+<main id="main">
+
+<!-- ------------------------------------------------------------------ home -->
+<section id="home" class="scene" style="--len:1.9" aria-label="Home">
+  <div class="pin">
+    <div class="hero-copy">
+      <h1><span class="line" data-carve="bl">The tree was</span> <span class="line" data-carve="bl">here first.</span></h1>
+    </div>
+    <div class="hero-side" data-carve="br">
+      <p>Storey designs houses around what’s already on the land: a tree, a slope, the way the sun crosses it.</p>
+      <div class="row"><a class="btn" href="#contact"><span>Start a project</span></a><a class="btn quiet" href="#work"><span>See the houses</span></a></div>
+    </div>
+    <button class="lens-grip" type="button" aria-label="Look inside the house"><span>Look inside</span></button>
+  </div>
+</section>
+
+<!-- ----------------------------------------------------------------- house -->
+<section id="house" class="scene" style="--len:5.2" aria-label="The house">
+  <div class="pin">
+    <div class="step" data-on="0.02 0.2" data-carve="l">
+      <h2>A square plan with one bite taken out of it.</h2>
+      <p>The bite is the tree’s. Every room is then placed by the hour it gets its light, so the morning climbs through the house as you do.</p>
+    </div>
+    <article class="step floor" data-on="0.24 0.46" data-floor="ground" data-carve="l">
+      <h3>Ground floor</h3>
+      <p class="big"><b data-area="ground">112</b> m² for mornings</p>
+      <p>The breakfast table stands against the east glass and has the sun soon after it rises.</p>
+      <figure class="shutter"><img src="./photos/euc-kitchen-s.webp" width="800" height="533" alt="White kitchen with an oak island, four stools and three black pendant lamps" loading="lazy"><figcaption>Built: the kitchen at <a href="#project-eucalyptus">Eucalyptus House</a></figcaption></figure>
+    </article>
+    <article class="step floor" data-on="0.5 0.7" data-floor="first" data-carve="l">
+      <h3>First floor</h3>
+      <p class="big"><b data-area="first">115</b> m² for work</p>
+      <p>Books on one side, the drawing studio on the other. Timber slats follow the curve and take the edge off noon.</p>
+      <figure class="shutter"><img src="./photos/slat-stair-s.webp" width="800" height="533" alt="Open stair beside tall glazing that looks out to a pool terrace" loading="lazy"><figcaption>Built: the stair at <a href="#project-screen">Screen House</a></figcaption></figure>
+    </article>
+    <article class="step floor" data-on="0.74 0.95" data-floor="second" data-carve="l">
+      <h3>Second floor</h3>
+      <p class="big"><b data-area="second">66</b> m² for sleep</p>
+      <p>Bedrooms step back from the edge. What’s left over is terrace, with a table long enough for everyone you’d invite.</p>
+      <figure class="shutter"><img src="./photos/euc-evening-s.webp" width="800" height="533" alt="Living room opening on to a timber deck with a dining table at dusk" loading="lazy"><figcaption>Built: the deck at <a href="#project-eucalyptus">Eucalyptus House</a></figcaption></figure>
+    </article>
+    <div id="pins"></div>
+  </div>
+</section>
+
+<!-- ------------------------------------------------------------------ work -->
+<section id="work" class="scene" style="--len:8" aria-label="Work">
+  <div class="pin">
+    <div class="step work-head" data-on="0.0 0.115" data-carve="bl">
+      <h2>Every house gave way to something.</h2>
+      <p>Each project starts with one thing we agree not to move.</p>
+    </div>
+    <ol id="projects" aria-label="Projects"></ol>
+    <div class="caption" data-carve="b" aria-live="polite"></div>
+  </div>
+</section>
+
+<!-- ----------------------------------------------------------------- light -->
+<section id="light" class="scene" style="--len:4.2" aria-label="Light">
+  <div class="pin">
+    <div class="step sun-panel" data-on="0.05 0.5" data-carve="l">
+      <h2>Move the sun.</h2>
+      <p>Drag it along its path. The shadows are worked out for a site at 41° north.</p>
+      <div class="seasons" role="radiogroup" aria-label="Season"></div>
+      <label class="sun-range"><span class="vh">Time of day</span><input type="range" id="sun-hour" min="5.6" max="20.4" step="0.05" value="16.6"></label>
+      <p class="sun-read" id="sun-read"></p>
+    </div>
+    <button id="sun" type="button" tabindex="-1" aria-hidden="true"></button>
+    <div class="lamps" data-on="0.6 0.97">
+      <p class="lamp-text"><span>After dark</span> <span>the house</span> <span>is the lamp.</span></p>
+    </div>
+  </div>
+</section>
+
+<!-- ---------------------------------------------------------------- studio -->
+<section id="studio" aria-label="Studio">
+  <div class="studio-head">
+    <button class="porthole" type="button"><video id="gable" muted loop playsinline preload="none" width="720" height="720" poster="./film/gable.webp" aria-hidden="true"><source src="./film/gable.webm" type="video/webm"><source src="./film/gable.mp4" type="video/mp4"></video></button>
+    <div class="studio-copy">
+      <h2>This is Gable. He keeps the drawings.</h2>
+      <p>He has a roof for a head, two windows for eyes and one opinion, which is that the tree stays. The rest of the studio is people, and we work like this.</p>
+    </div>
+  </div>
+  <ol class="process">
+    <li><figure class="shutter"><img src="./photos/seat-window-s.webp" width="800" height="667" alt="Deep window seat looking out over a green valley" loading="lazy"></figure><h3>Sit there first</h3><p>We visit at breakfast, at noon and after dark before anyone draws a line.</p></li>
+    <li><figure class="shutter"><img src="./photos/proc-draft-s.webp" width="800" height="450" alt="Hand drafting a floor plan in pencil beside a roll of paper" loading="lazy"></figure><h3>Draw round it</h3><p>The thing that stays goes on the paper first. Walls have to find their way around it.</p></li>
+    <li><figure class="shutter"><img src="./photos/proc-frame-s.webp" width="800" height="534" alt="Carpenter standing on a timber wall frame against a blue sky" loading="lazy"></figure><h3>Build it twice</h3><p>Once in card, so you can lift the floors off and look inside. Once in timber, with you in it.</p></li>
+    <li><figure class="shutter"><img src="./photos/proc-lamps-s.webp" width="800" height="1200" alt="Five brass pendant lamps hanging at different heights" loading="lazy"></figure><h3>Stay for the lamps</h3><p>We hang them after sunset, because that’s when you find out where they belong.</p></li>
+  </ol>
+</section>
+
+<!-- --------------------------------------------------------------- contact -->
+<section id="contact" aria-label="Contact">
+  <div class="porch">
+    <div class="door-wrap">
+      <div class="behind">
+        <form id="form" novalidate>
+          <h2>Come in. What’s already there?</h2>
+          <fieldset class="chips"><legend class="vh">What is already on your land?</legend></fieldset>
+          <div class="two">
+            <label>Your name<input name="name" type="text" autocomplete="name" required></label>
+            <label>Email<input name="email" type="email" autocomplete="email" required></label>
+          </div>
+          <label>Tell us about the place<textarea name="about" rows="3"></textarea></label>
+          <button class="btn" type="submit"><span>Write the email</span></button>
+          <p class="form-note" role="status">This opens a draft in your mail app. Nothing is sent from this page.</p>
+        </form>
+      </div>
+      <button id="door" type="button" aria-expanded="false" aria-controls="form"><span class="door-leaf"><span class="peep"></span><span class="knocker"></span><span class="handle"></span></span><span class="door-label">Knock</span></button>
+    </div>
+    <div class="porch-copy">
+      <h2>Knock.</h2>
+      <p>Tell us what’s on your land. We’ll come and look at it before we talk about a house.</p>
+      <address><a class="under" href="mailto:hello@storey.example">hello@storey.example</a><a class="under" href="tel:+15550100">+1 555 0100</a><span>14 Orchard Row, ring twice</span></address>
+    </div>
+  </div>
+  <footer>
+    <p class="again"><a href="#home">Start the day again</a></p>
+    <p>Storey is a sample studio. Names, projects and addresses are placeholders. Photographs from Unsplash.</p>
+  </footer>
+</section>
+</main>
+
+<dialog id="sheet" aria-label="Project"></dialog>
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>
