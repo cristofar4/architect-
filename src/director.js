@@ -69,7 +69,7 @@ export function createDirector(layout) {
     for (let i = 5; i >= 0; i--) if (y >= st[i]) return i + clamp((y - st[i]) / Math.max(1, (i < 5 ? st[i + 1] : Math.max(end, st[i] + 1)) - st[i]), 0, 0.999)
     return 0
   }
-  /* where a link to a section should land */
-  const landing = (id) => { const s = sec[id], p = { home: 0, house: 0.09, work: 0.05, light: 0.16 }[id]; return p === undefined ? s.top + (id === 'contact' ? (layout.short ? 122 : layout.H * (layout.phone ? -0.03 : 0.14)) : layout.H * 0.06) : s.top + p * s.len }
+  /* where a link to a section should land; at the door the wall line has just left the top of the screen */
+  const landing = (id) => { const s = sec[id], p = { home: 0, house: 0.09, work: 0.05, light: 0.16 }[id]; return p === undefined ? s.top + (id === 'contact' ? (layout.phone ? layout.H * -0.03 : 124) : layout.H * 0.06) : s.top + p * s.len }
   return { build, sample, progress, room, landing, sec, BASE, get keys() { return keys }, get end() { return end } }
 }

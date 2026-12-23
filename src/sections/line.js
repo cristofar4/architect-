@@ -29,12 +29,13 @@ export function createLine({ layout, reduce }) {
     const studio = document.getElementById('studio').getBoundingClientRect(), contact = document.getElementById('contact').getBoundingClientRect(), m = main.getBoundingClientRect(), y0 = studio.top
     top = y0 + scrollY; for (const e of [svg, over]) { e.style.top = y0 - m.top + 'px'; e.style.height = contact.bottom - y0 + 'px' }
     const W = layout.W, rel = (q) => { const r = (typeof q === 'string' ? document.querySelector(q) : q).getBoundingClientRect(); return { l: r.left, r: r.right, t: r.top - y0, b: r.bottom - y0, c: (r.left + r.right) / 2 } }
-    const hole = rel('.porthole'), li = [...document.querySelectorAll('.process li')].map((e) => { const r = rel(e), i = rel(e.querySelector('figure')); return { l: i.l, r: i.r, t: i.t, b: rel(e.lastElementChild).b } }), door = rel('.door-wrap'), copy = rel('.porch-copy'), P = []
+    const foot = (e) => { const t = getComputedStyle(e).transform; return rel(e).b - (t === 'none' ? 0 : new DOMMatrixReadOnly(t).m42) + 20 }   // words slide up as they appear: measure where they end up
+    const hole = rel('.porthole'), end = contact.top - y0 + 20, li = [...document.querySelectorAll('.process li')].map((e) => { const r = rel(e), i = rel(e.querySelector('figure')); return { l: i.l, r: i.r, t: i.t, b: foot(e.lastElementChild) } }), door = rel('.door-wrap'), copy = rel('.porch-copy'), P = []
     const phone = layout.phone, g = phone ? 32 : 46, out = phone ? 8 : 15, edgeL = phone ? 9 : Math.max(18, li[0].l - 40), edgeR = phone ? W - 9 : Math.min(W - 18, li[1].r + 40)
     const [a, b, c, d] = li
     P.push([hole.c, hole.b + (phone ? 14 : 18)], [hole.c, phone ? hole.b + 40 : a.t - g])
     if (phone) {
-      P.push([edgeR, hole.b + 40], [edgeR, a.b + g], [edgeL + 6, a.b + g], [edgeL + 6, b.b + g], [edgeR, b.b + g], [edgeR, c.b + g], [edgeL + 6, c.b + g], [edgeL + 6, d.b + g], [W / 2, d.b + g], [W / 2, copy.t - 26], [edgeR, copy.t - 26], [edgeR, copy.b + g * 0.55], [edgeL, copy.b + g * 0.55], [edgeL, door.b + out])
+      P.push([edgeR, hole.b + 40], [edgeR, a.b + g], [edgeL + 6, a.b + g], [edgeL + 6, b.b + g], [edgeR, b.b + g], [edgeR, c.b + g], [edgeL + 6, c.b + g], [edgeL + 6, end + g], [W / 2, end + g], [W / 2, copy.t - 26], [edgeR, copy.t - 26], [edgeR, copy.b + g * 0.55], [edgeL, copy.b + g * 0.55], [edgeL, door.b + out])
     } else {
       const mid = (a.r + b.l) / 2, mid2 = (c.r + d.l) / 2
       P.push([mid, a.t - g], [mid, a.b + g * 0.6], [edgeL, a.b + g * 0.6], [edgeL, c.b + g], [mid2, c.b + g], [mid2, d.b + g], [edgeR, d.b + g], [edgeR, d.b + g * 2.1], [door.l - 70, d.b + g * 2.1], [door.l - 70, door.b + out])
@@ -59,7 +60,7 @@ export function createLine({ layout, reduce }) {
     seen = true
     let g = 0
     for (const p of pieces) { if (p.y <= line) g = p.from + p.len; else { const a = p.at(0)[1], b = p.at(1)[1]; if (b > a && line > a && g >= p.from - 1) g = p.from + p.len * clamp((line - a) / (b - a)); break } }
-    if (y - top + layout.H > doorT + Math.min(layout.H * 0.5, doorH * 0.62)) g = total
+    if (y - top + layout.H > doorT + Math.min(layout.H * (layout.phone ? 0.18 : 0.5), doorH * 0.62)) g = total
     goal = Math.max(goal, g)
     const v = Math.min((goal - s) * (1 - Math.exp(-dt * 4.2)), dt * 5200)
     if (v > 0.05) { s += v; draw() }

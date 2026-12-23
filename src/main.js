@@ -125,7 +125,7 @@ function updateLens(dt, p) {
   const { W, H, phone, short } = layout, active = intro.done && p < (phone ? 0.42 : 0.5) && p > -0.1, R = phone ? 60 : short ? 50 : clamp(W * 0.082, 84, 132)
   lens.t += dt
   const c = active && stage && stage.model ? stage.project(-3.6, 3.6, 3.2, {}) : { x: W / 2, y: H / 2 }
-  if (lens.auto || (touch && !lens.drag && !lens.keys && lens.t > 2.4)) { lens.tx = c.x + Math.sin(lens.t * 0.55) * R * (phone ? 0.5 : 1.7) + (phone ? 0 : R * 1.6); if (!phone) lens.tx = Math.min(lens.tx, heroSide.offsetLeft - R - 34); lens.ty = c.y + Math.sin(lens.t * 0.8 + 1) * R * 0.35; if (phone) lens.ty = Math.min(lens.ty, carver.floor - R - 48) }
+  if (lens.auto || (touch && !lens.drag && !lens.keys && lens.t > 2.4)) { lens.tx = c.x + Math.sin(lens.t * 0.55) * R * (phone ? 0.5 : 1.7) + (phone ? 0 : R * 1.6); if (!phone) lens.tx = Math.min(lens.tx, heroSide.offsetLeft - R - 34); const words = carver.find(heroLines[0]).last, low = phone ? carver.floor : words ? words.top - 10 : H; lens.ty = Math.min(c.y + Math.sin(lens.t * 0.8 + 1) * R * 0.35, low - R - (short ? 12 : 48)) }
   const show = active && (lens.auto || lens.on || touch) && !night.held
   const ease = 1 - Math.exp(-dt * (lens.drag || !lens.auto ? 13 : 5))
   if (lens.k < 0.02 && show) { lens.x = lens.tx; lens.y = lens.ty }
@@ -238,7 +238,7 @@ function resize(force) {
   if (force === true || W !== lastW || layout.sal !== lastSal || kind !== lastKind) {
     lastW = W; lastSal = layout.sal
     plan.build(phone ? W - 16 : short ? clamp(W - 340 - layout.sal * 2, 300, 560) : Math.min(740, W - 430), phone, short)
-    fixLines(document, '.step h2,.studio-copy h2')
+    fixLines(document, '.step h2,.step h3,.step .big,.studio-copy h2,.process h3')
     if (kind !== lastKind) { lastKind = kind; cast?.arrange(); cord.setLength({ phone: 44, short: 30, wide: 60 }[kind]) }
   }
   if (phone) root.style.setProperty('--hero-b', Math.round($('.hero-side').offsetHeight + $('h1').offsetHeight + 86 + 22) + 'px')
