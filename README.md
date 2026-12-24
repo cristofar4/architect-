@@ -66,6 +66,8 @@ People who ask their device for less motion get still views. Browsers without We
 
 The house on the first screen, the plot, the lamps, Gable and his crew were modelled for this page. The scripts are in `tools/blender/` and run with Blender's Python module (`pip install bpy numpy scipy numba shapely pillow xatlas pyoidn fonttools brotli`). Each one explains its options in its first lines. `tools/pictures/` turns the renders in `tools/blender/out/` into the files in `public/`.
 
+To see the 3D house on its own, run `npm run dev` and open `/tools/stage.html`. In the browser console, `draw({ hour: 21, open: 1 })` shows it at any setting. That page is not part of the built site.
+
 ### Files from the first version
 
 The site that came before this page is still in the folder, but nothing uses it: `src/main.js`, `src/director.js`, `src/plan.js`, `src/carve.js`, `src/cord.js`, `src/text.js`, `src/css/`, `src/data/`, `src/sections/`, `src/assets/`, `src/stage/cards.js`, `src/stage/cast.js`, `public/film/` and `public/icon.png`. You can delete them. The old version stays in the Git history.

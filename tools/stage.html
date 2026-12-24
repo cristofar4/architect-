@@ -1,0 +1,11 @@
+<!doctype html><meta charset="utf-8"><title>The 3D house on its own</title>
+<!-- npm run dev, then open /tools/stage.html. In the console, draw({ hour: 21, open: 1 }) shows the house at any setting. Not part of the built site. -->
+<style>body{margin:0;background:#888}canvas{display:block;width:100vw;height:100vh}</style><canvas></canvas>
+<script type="module">
+import { createStage, S } from '/src/stage/stage.js'
+const c = document.querySelector('canvas'), st = createStage(c, { tier: 'mid' }); window.S = S; window.st = st
+st.resize(innerWidth, innerHeight, 1); S.ww = innerWidth; S.wh = innerHeight; S.rim = 0
+await st.load('/model/', { size: '-s' }); window.loaded = 1
+window.draw = (o) => { Object.assign(S, { l1: 0, l2: 0, l3: 0, open: 0, build: 1, draw: 1, line: 0, grow: 1, clay: 0, glow: 1, floor: 1, grid: .4, haze: 0, tilt: 0, expo: 1, skin: 1, foot: [1, 1, 1, 0], ink: null, markOn: 0, hour: 11, decl: 6, wind: 0 }, o); for (let i = 0; i < 2; i++) st.render(0.016) }
+draw()
+</script>
