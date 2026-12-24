@@ -1,161 +1,321 @@
 <!doctype html>
-<html lang="en" class="dark">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <title>Storey architecture studio</title>
-<meta name="description" content="Storey designs houses around what is already on the land: a tree, a slope, the way the sun crosses it.">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#17122c">
-<meta property="og:title" content="Storey architecture studio">
-<meta property="og:description" content="Houses designed around what is already on the land.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Storey designs and builds houses. One architect from the first sketch to the front door key, at a price agreed before we dig.">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:title" content="Storey, houses drawn and built">
+<meta property="og:description" content="One architect from the first sketch to the front door key.">
+<meta property="og:type" content="website">
 <meta property="og:image" content="./social.jpg">
-<link rel="icon" type="image/png" href="./icon.png">
-<link rel="preload" href="/src/assets/fonts/anybody.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/src/assets/fonts/onest.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/src/css/main.css">
+<link rel="icon" href="./icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="./icon-180.png">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="stylesheet" href="/src/page/css/base.css">
+<link rel="stylesheet" href="/src/page/css/nav.css">
+<link rel="stylesheet" href="/src/page/css/hero.css">
+<link rel="stylesheet" href="/src/page/css/houses.css">
+<link rel="stylesheet" href="/src/page/css/evening.css">
+<link rel="stylesheet" href="/src/page/css/plot.css">
+<link rel="stylesheet" href="/src/page/css/inside.css">
+<link rel="stylesheet" href="/src/page/css/light.css">
+<link rel="stylesheet" href="/src/page/css/studio.css">
+<link rel="stylesheet" href="/src/page/css/visit.css">
+<link rel="stylesheet" href="/src/page/css/foot.css">
 </head>
 <body>
-<a class="skip" href="#house">Skip the introduction</a>
+<a class="skip" href="#houses">Skip to the houses</a>
 
-<canvas id="stage" aria-hidden="true"></canvas>
-<div id="still" aria-hidden="true"></div>
-<svg id="overlay" aria-hidden="true"></svg>
-
-<header id="top">
-  <a class="logo" href="#home" data-carve="tl" aria-label="Storey, back to the start">
-    <svg class="mark" viewBox="0 0 40 40" aria-hidden="true"><path class="mark-plan" d="M3 3H37V20A17 17 0 0 0 20 37H3Z"/><circle class="mark-tree" cx="31.5" cy="31.5" r="5.5"/></svg>
-    <span class="word" data-word="Storey">Storey</span>
-  </a>
-  <nav id="plan" data-carve="t" aria-label="Main"></nav>
-  <button id="cord" type="button" data-carve="tr" aria-pressed="false" aria-label="Turn the lamps on">
-    <span class="clock" aria-hidden="true"><b>07</b><i>:</i><b>40</b></span>
-  </button>
+<header id="bar">
+  <a class="brand" href="#home" aria-label="Storey, back to the top"><svg class="mark" viewBox="0 0 34 28" aria-hidden="true"><path d="M13.5 0H34l-5 7.8H8.5zM7.6 10.1h20.5l-5 7.8H2.6zM5.9 20.2h20.5l-5 7.8H.9z"/></svg><span class="word">STOREY.</span></a>
+  <nav id="street" aria-label="Sections">
+    <svg class="line" aria-hidden="true"></svg>
+    <button class="menu" type="button" aria-expanded="false"><span class="knob" data-i="dots"></span><span class="here">Menu</span></button>
+    <div id="rooms"></div>
+  </nav>
+  <div class="finder"><form role="search" action="#"><i data-i="search"></i><input id="find" type="search" name="q" placeholder="Search" aria-label="Search this page" autocomplete="off" enterkeyhint="go"><button>GO</button></form><div class="hits"></div></div>
+  <a class="face" href="#studio" aria-label="Meet the studio"><img src="./hero/face.webp" alt="" width="132" height="132"></a>
 </header>
+<div id="tower" aria-hidden="true"><span class="sunny"></span><ol></ol><div class="street-line"><span>Ground floor</span><a href="mailto:hello@storey.example">hello@storey.example</a></div></div>
 
-<main id="main">
-
-<!-- ------------------------------------------------------------------ home -->
-<section id="home" class="scene" style="--len:1.9" aria-label="Home">
-  <div class="pin">
-    <div class="hero-copy">
-      <h1><span class="line" data-carve="bl">The tree was</span> <span class="line" data-carve="bl">here first.</span></h1>
-    </div>
-    <div class="hero-side" data-carve="br">
-      <p>Storey designs houses around what’s already on the land: a tree, a slope, the way the sun crosses it.</p>
-      <div class="row"><a class="btn" href="#contact"><span>Start a project</span></a><a class="btn quiet" href="#work"><span>See the houses</span></a></div>
-    </div>
-    <button class="lens-grip" type="button" aria-label="X-ray view of the house. Move it with the arrow keys"><span>Look inside</span></button>
-  </div>
-</section>
-
-<!-- ----------------------------------------------------------------- house -->
-<section id="house" class="scene" style="--len:5.2" aria-label="The house">
-  <div class="pin">
-    <div class="step" data-on="0.02 0.2" data-carve="l">
-      <h2>A square plan with one bite taken out of it.</h2>
-      <p>The bite is the tree’s. Every room is then placed by the hour it gets its light, so the morning climbs through the house as you do.</p>
-    </div>
-    <article class="step floor" data-on="0.24 0.46" data-floor="ground" data-carve="l">
-      <h3>Ground floor</h3>
-      <p class="big"><b data-area="ground">112</b> m² for mornings</p>
-      <p>The breakfast table stands against the east glass and has the sun soon after it rises.</p>
-      <figure class="shutter"><img src="./photos/euc-kitchen-s.webp" width="800" height="533" alt="White kitchen with an oak island, four stools and three black pendant lamps" loading="lazy"><figcaption>Built: the kitchen at <a href="#project-eucalyptus">Eucalyptus House</a></figcaption></figure>
-    </article>
-    <article class="step floor" data-on="0.5 0.7" data-floor="first" data-carve="l">
-      <h3>First floor</h3>
-      <p class="big"><b data-area="first">115</b> m² for work</p>
-      <p>Books on one side, the drawing studio on the other. Timber slats follow the curve and take the edge off noon.</p>
-      <figure class="shutter"><img src="./photos/slat-stair-s.webp" width="800" height="533" alt="Open stair beside tall glazing that looks out to a pool terrace" loading="lazy"><figcaption>Built: the stair at <a href="#project-screen">Screen House</a></figcaption></figure>
-    </article>
-    <article class="step floor" data-on="0.74 0.95" data-floor="second" data-carve="l">
-      <h3>Second floor</h3>
-      <p class="big"><b data-area="second">66</b> m² for sleep</p>
-      <p>Bedrooms step back from the edge. What’s left over is terrace, with a table long enough for everyone you’d invite.</p>
-      <figure class="shutter"><img src="./photos/euc-evening-s.webp" width="800" height="533" alt="Living room opening on to a timber deck with a dining table at dusk" loading="lazy"><figcaption>Built: the deck at <a href="#project-eucalyptus">Eucalyptus House</a></figcaption></figure>
-    </article>
-    <div id="pins"></div>
-  </div>
-</section>
-
-<!-- ------------------------------------------------------------------ work -->
-<section id="work" class="scene" style="--len:8" aria-label="Work">
-  <div class="pin">
-    <div class="step work-head" data-on="0.0 0.115" data-carve="bl">
-      <h2>Every house gave way to something.</h2>
-      <p>Each project starts with one thing we agree not to move.</p>
-    </div>
-    <ol id="projects" aria-label="Projects"></ol>
-    <div class="caption" data-carve="b" aria-live="polite"></div>
-  </div>
-</section>
-
-<!-- ----------------------------------------------------------------- light -->
-<section id="light" class="scene" style="--len:4.2" aria-label="Light">
-  <div class="pin">
-    <div class="step sun-panel" data-on="0.05 0.5" data-carve="l">
-      <h2>Move the sun.</h2>
-      <p>Drag it along its path. The shadows are worked out for a site at 41° north.</p>
-      <div class="seasons" role="radiogroup" aria-label="Season"></div>
-      <label class="sun-range"><span class="vh">Time of day</span><input type="range" id="sun-hour" min="5.6" max="20.4" step="0.05" value="16.6"></label>
-      <p class="sun-read" id="sun-read"></p>
-    </div>
-    <button id="sun" type="button" tabindex="-1" aria-hidden="true"></button>
-    <div class="lamps" data-on="0.6 0.97">
-      <p class="lamp-text"><span>After dark</span> <span>the house</span> <span>is the lamp.</span></p>
-    </div>
-  </div>
-</section>
-
-<!-- ---------------------------------------------------------------- studio -->
-<section id="studio" aria-label="Studio">
-  <div class="studio-head">
-    <button class="porthole" type="button"><video id="gable" muted loop playsinline preload="none" width="720" height="720" poster="./film/gable.webp" aria-hidden="true"><source src="./film/gable.webm" type="video/webm"><source src="./film/gable.mp4" type="video/mp4"></video></button>
-    <div class="studio-copy">
-      <h2>This is Gable. He keeps the drawings.</h2>
-      <p>He has a roof for a head, two windows for eyes and one opinion, which is that the tree stays. The rest of the studio is people, and we work like this.</p>
-    </div>
-  </div>
-  <ol class="process">
-    <li><figure class="shutter"><img src="./photos/seat-window-s.webp" width="800" height="667" alt="Deep window seat looking out over a green valley" loading="lazy"></figure><h3>Sit there first</h3><p>We visit at breakfast, at noon and after dark before anyone draws a line.</p></li>
-    <li><figure class="shutter"><img src="./photos/proc-draft-s.webp" width="800" height="450" alt="Hand drafting a floor plan in pencil beside a roll of paper" loading="lazy"></figure><h3>Draw round it</h3><p>The thing that stays goes on the paper first. Walls have to find their way around it.</p></li>
-    <li><figure class="shutter"><img src="./photos/proc-frame-s.webp" width="800" height="534" alt="Carpenter standing on a timber wall frame against a blue sky" loading="lazy"></figure><h3>Build it twice</h3><p>Once in card, so you can lift the floors off and look inside. Once in timber, with you in it.</p></li>
-    <li><figure class="shutter"><img src="./photos/proc-lamps-s.webp" width="800" height="1200" alt="Five brass pendant lamps hanging at different heights" loading="lazy"></figure><h3>Stay for the lamps</h3><p>We hang them after sunset, because that’s when you find out where they belong.</p></li>
-  </ol>
-</section>
-
-<!-- --------------------------------------------------------------- contact -->
-<section id="contact" aria-label="Contact">
-  <div class="porch">
-    <div class="door-wrap">
-      <div class="behind">
-        <form id="form" novalidate>
-          <h2>What’s already there?</h2>
-          <fieldset class="chips"><legend class="vh">What is already on your land?</legend></fieldset>
-          <div class="two">
-            <label>Your name<input id="your-name" name="name" type="text" autocomplete="name" required></label>
-            <label>Email<input id="your-email" name="email" type="email" autocomplete="email" required></label>
-          </div>
-          <label>Tell us about the place<textarea id="your-place" name="about" rows="3"></textarea></label>
-          <button class="btn" type="submit"><span>Write the email</span></button>
-          <p class="form-note" role="status">This opens a draft in your mail app. Nothing is sent from this page.</p>
-        </form>
+<main>
+<div class="lift">
+<section id="home" data-name="Home" aria-label="Storey">
+  <div class="sheet">
+    <div class="hl">
+      <span id="menu-spot"></span>
+      <h1 aria-label="Build your home with confidence"><span class="row" aria-hidden="true"><span class="w">BUILD</span><span class="hang"><b>YOUR</b></span></span><span class="row" aria-hidden="true"><span class="w">HOME WITH</span><span class="duo"><i data-i="home"></i><i><img src="./hero/cabin-dot.webp" alt="" width="128" height="128"></i></span></span><span class="row" aria-hidden="true"><span class="w">CONFIDENCE</span></span></h1>
+      <hr>
+      <p class="lead">• //One architect takes you from the first sketch to the front door key, at a price agreed before we dig.</p>
+      <div class="go-row"><a class="btn" href="#visit" data-i="pencil">Start a house</a><a class="btn line" href="#houses" data-i="eye">Explore</a></div>
+      <div class="reel">
+        <p>See a house go up, from the<br>first roof beam to the<br>front door</p>
+        <div class="show"><figure><img src="./hero/thumb-1.webp" alt="A carpenter cutting roof beams on site" width="520" height="214"></figure><button class="coins" type="button" aria-label="Next picture"><span data-i="right"></span><span></span><span></span></button></div>
       </div>
-      <button id="door" type="button" aria-expanded="false" aria-controls="form"><span class="door-leaf"><span class="peep"></span><span class="knocker"></span><span class="handle"></span></span><span class="door-label">Knock</span></button>
     </div>
-    <div class="porch-copy">
-      <h2 class="greet"><span class="greet-a">Knock.</span><span class="greet-b" aria-hidden="true">Come in.</span></h2>
-      <p>Tell us what’s on your land. We’ll come and look at it before we talk about a house.</p>
-      <address><a class="under" href="mailto:hello@storey.example">hello@storey.example</a><a class="under" href="tel:+15550100">+1 555 0100</a><span>14 Orchard Row, ring twice</span></address>
+
+    <div class="hc">
+      <div class="card">
+        <div class="frame" role="img" aria-label="A three-storey concrete house with a planted wall, made as a model on a stone table">
+          <div class="pic"><img class="still" src="./hero/day.webp" alt="" width="1440" height="1776" fetchpriority="high"><video class="film" muted playsinline preload="auto" width="720" height="888" tabindex="-1" aria-hidden="true"></video><canvas class="sweep" width="816" height="1006" aria-hidden="true"></canvas></div>
+          <div class="shade"></div><div class="slats"></div>
+        </div>
+        <div class="capsule" role="group" aria-label="Pictures"><button type="button" data-view="model" aria-pressed="true" aria-label="The model"><img src="./hero/day-s.webp" alt="" width="210" height="100"></button><button type="button" data-view="clay" aria-pressed="false" aria-label="A clay red building against the sky"><img src="./hero/clay-s.webp" alt="" width="210" height="100"></button><button type="button" data-view="more" aria-label="More houses" data-i="plus"></button></div>
+        <div class="tools"><button type="button" data-tool="houses" aria-label="All houses" data-i="dots"></button><button type="button" data-tool="night" aria-label="Day or night" aria-pressed="false" data-i="half"></button></div>
+        <button type="button" class="pin" data-x=".138" data-y=".208" data-to="#evening"><svg class="neck" viewBox="0 0 36 36" aria-hidden="true"><path d="M12 -12C14 4 20 14 40 14V44H30C14 44 10 34 9 26C7 16 0 14 -14 12Z"/></svg><span class="dot" data-i="go"></span><span class="tag">Planted wall<span class="more">keeps it cool</span></span></button>
+        <button type="button" class="pin flip" data-x=".862" data-y=".512" data-to="#inside"><svg class="neck" viewBox="0 0 36 36" aria-hidden="true"><path d="M12 -12C14 4 20 14 40 14V44H30C14 44 10 34 9 26C7 16 0 14 -14 12Z"/></svg><span class="dot" data-i="go"></span><span class="tag">Cast on site<span class="more">one pour a floor</span></span></button>
+        <button type="button" class="pin low" data-x=".138" data-y=".828" data-to="#houses"><svg class="neck" viewBox="0 0 36 36" aria-hidden="true"><path d="M12 -12C14 4 20 14 40 14V44H30C14 44 10 34 9 26C7 16 0 14 -14 12Z"/></svg><span class="dot" data-i="go"></span><span class="tag">Local stone<span class="more">from up the road</span></span></button>
+        <div class="frost"><strong class="clock">24h</strong><span class="when">of light tried on every model. Drag the picture.</span><button type="button" aria-pressed="false"><span>Evening</span></button></div>
+        <div class="promise"><p>Every house starts as a model you can walk around.</p><ul><li style="--w:66%"><a href="#inside">Drawings<i data-i="go"></i></a></li><li style="--w:88%"><a href="#visit">Agreed price<i data-i="go"></i></a></li><li style="--w:97%"><a href="#studio">One architect<i data-i="go"></i></a></li></ul></div>
+      </div>
+      <div class="strip"><b>9 storeys</b><span>from roof to street</span><svg class="mark" viewBox="0 0 34 28" aria-hidden="true"><path d="M13.5 0H34l-5 7.8H8.5zM7.6 10.1h20.5l-5 7.8H2.6zM5.9 20.2h20.5l-5 7.8H.9z"/></svg><span>Drawn and built by one team</span></div>
+    </div>
+
+    <div class="hr">
+      <ul class="steps">
+        <li class="on"><button type="button" aria-expanded="true"><span class="name">First sketch</span><time>week 1 to 3</time><span class="add" data-i="plus"></span></button><div class="fold"><div><p>We walk the plot with you and draw it by hand.<br><a href="#visit">Start<i data-i="go"></i></a></p><img src="./hero/step-1.webp" alt="A hand drawing a floor plan" width="330" height="190"></div></div></li>
+        <li><button type="button" aria-expanded="false"><span class="name">Full drawings</span><time>week 4 to 14</time><span class="add" data-i="plus"></span></button><div class="fold"><div><p>Plans, a model, and one fixed price for all of it.<br><a href="#inside">See inside<i data-i="go"></i></a></p><img src="./hero/step-2.webp" alt="A roof frame going up against the sky" width="330" height="190"></div></div></li>
+        <li><button type="button" aria-expanded="false"><span class="name">On site</span><time>month 4 to 16</time><span class="add" data-i="plus"></span></button><div class="fold"><div><p>The architect who drew it is on site every week.<br><a href="#houses">See houses<i data-i="go"></i></a></p><img src="./hero/step-3.webp" alt="A finished front door" width="330" height="190"></div></div></li>
+      </ul>
+      <div class="chart" role="group" aria-label="Months to build by number of bedrooms"><h2><span>Months to build</span><button type="button" aria-pressed="false" aria-label="Show weeks of drawing instead" data-i="dots"></button></h2><div class="plot"><ol aria-hidden="true"></ol><ul></ul></div></div>
+      <div class="ring"><svg viewBox="0 0 208 208" aria-hidden="true"></svg><div class="disc"><img class="on" src="./hero/hands.webp" alt="" width="420" height="420"><img src="./hero/price.webp" alt="" width="420" height="420" loading="lazy"><img src="./hero/keys.webp" alt="" width="420" height="420" loading="lazy"></div><ul><li><button type="button">One architect<br>all the way</button></li><li><button type="button">A price agreed<br>before we dig</button></li><li><button type="button">Keys on the<br>day we said</button></li></ul></div>
     </div>
   </div>
-  <footer>
-    <p class="again"><a href="#home">Start the day again</a></p>
-    <p>Storey is a sample studio. Names, projects and addresses are placeholders. Photographs from Unsplash.</p>
-  </footer>
+</section>
+
+<div id="storm" class="scene storm" aria-hidden="true"><div class="stick"><div class="haze"></div><div class="ghost"><div class="plate"></div></div><p class="hello">Welcome home</p><canvas></canvas><p class="cap"></p><p class="today"><span></span><span></span></p></div></div>
+</div>
+
+<section id="houses" class="scene homes" data-name="Houses" data-land="0.5">
+  <div class="stick">
+    <div class="plate">
+      <div class="view" role="img" aria-label="White two-storey house with a deep terrace beside a pool">
+        <div class="inside"><img alt=""><div class="slats"></div></div>
+        <img class="front" src="./photos/terraceb-m.webp" alt="" width="1200" height="800">
+        <div class="slats"></div><div class="leaf a"></div><div class="leaf b"></div>
+      </div>
+      <div class="corner nw"><svg class="mark" viewBox="0 0 34 28" aria-hidden="true"><path fill="currentColor" d="M13.5 0H34l-5 7.8H8.5zM7.6 10.1h20.5l-5 7.8H2.6zM5.9 20.2h20.5l-5 7.8H.9z"/></svg>STOREY</div>
+      <div class="corner ne"><button class="find" type="button" aria-label="Search this page" data-i="search"></button><a class="btn" href="#visit">Visit us</a></div>
+      <div class="corner se"><button class="btn look" type="button" data-i="right" data-at="end"><span class="t">Walk round</span></button></div>
+      <div class="glass head"><small>House 1 of 5</small><h2>HOMES <span class="hang2">DRAWN</span><br>AROUND YOU</h2><p>Concrete, timber and glass, each one planned around the people who wake up in it.</p></div>
+      <div class="glass name" aria-live="polite"><b>Terrace House</b><span>White render over a shaded pool deck</span></div>
+      <div class="glass pager" role="group" aria-label="Change house"><button type="button" aria-label="Previous" data-i="up"></button><button type="button" aria-label="Next" data-i="down"></button><b class="n">1</b><span class="bar"><u></u></span><span class="of">5</span></div>
+      <dl class="facts"><div><dt>bedrooms</dt><dd>4</dd></div><div><dt>m²</dt><dd>310</dd></div><div><dt>months</dt><dd>14</dd></div></dl>
+    </div>
+  </div>
+</section>
+
+<section id="evening" class="scene evening" data-name="Evening" data-land="1.55">
+  <div class="stick"><div class="rise">
+    <div class="photo" role="img" aria-label="The Screen House, first in daylight, then after dark with every window lit"><img data-src="./evening/sky-day-*.webp" alt=""><img class="n" data-src="./evening/sky-night-*.webp" alt=""></div>
+    <h2 class="shout" aria-label="Be home by dark"><span class="l" aria-hidden="true"><span>Be home</span></span><span class="l" aria-hidden="true"><span>by dark</span></span></h2>
+    <div class="photo" aria-hidden="true"><img data-src="./evening/house-day-*.webp" alt=""><img class="lit-up" style="--c:polygon(42.5% 47.5%,60% 47.5%,60% 54.8%,42.5% 54.8%)" data-src="./evening/house-night-*.webp" alt=""><img class="lit-up" style="--c:polygon(48% 60.4%,66.5% 60.4%,66.5% 62.6%,48.4% 71.4%)" data-src="./evening/house-night-*.webp" alt=""><img class="lit-up" style="--c:polygon(22.6% 62.4%,48% 62.4%,48% 73%,45.6% 73.6%,45.6% 86.8%,22.6% 86.8%)" data-src="./evening/house-night-*.webp" alt=""><img class="n" data-src="./evening/house-night-*.webp" alt=""><span class="spot" style="left:39.4%;top:77%"></span><span class="spot" style="left:54.6%;top:51.6%"></span></div>
+    <div class="veil"></div><div class="above" aria-hidden="true"></div><div class="floor"></div>
+    <svg class="wires" aria-hidden="true" preserveAspectRatio="none"></svg>
+    <div class="pairing"><div class="two"><img data-src="./photos/slat-pool-day-s.webp" alt="The pool side at noon"><img data-src="./photos/slat-pool-night-s.webp" alt="The pool side at night"></div><span class="time">16:20</span><p>Same house, same day, a few hours apart</p></div>
+    <a class="note lampcard" href="#light"><b>Lamps that follow the sky</b><i></i><img data-src="./lamps/dome-on.webp" alt=""><span>Pick one <svg class="i" viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg></span></a>
+    <div class="note rooms"><b>Bedroom</b><img class="on" data-src="./photos/slat-bed-s.webp" alt="Bedroom"><img data-src="./photos/slat-stair-s.webp" alt="Stair"><img data-src="./photos/slat-pool-night-s.webp" alt="Pool side"><button type="button"><svg class="i" viewBox="0 0 24 24"><path d="M9 6v12M15 6v12"/></svg><svg class="i" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg></button></div>
+    <div class="baseline"></div><a class="glowbtn" href="#inside"><span>Open it up <svg class="i" viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg></span></a>
+    <div class="oneplan">All on one drawing<div><i data-i="lamp"></i><i data-i="heat"></i><i data-i="lock"></i><i data-i="sun"></i></div></div>
+    <p class="onceonly"><span>Every switch is drawn before the first wall goes up.</span><i data-i="plug"></i></p>
+  </div></div>
+</section>
+
+<section id="plot" class="scene yard" data-name="Plan" data-room="inside" data-land="1.5" aria-label="Walk your plan before we dig">
+  <div class="stick">
+    <div class="sky"><div class="morning"></div><img class="sea" data-src="./plot/sea.webp" alt=""><img class="cl a" data-src="./plot/puff-b.webp" alt=""><img class="cl b" data-src="./plot/puff-c.webp" alt="">
+      <div class="slate"><p>We paint your plan on the ground at <b>full size</b>. You walk it before we dig.</p><ul><li>14 m by 10.6 m</li><li>6 rooms</li></ul><div class="one"><b>1:1</b><span>the scale you<br>walk it at</span></div><div class="kits"><img class="kit can" data-src="./plot/can.webp" alt=""><img class="kit tape" data-src="./plot/tape.webp" alt=""></div></div>
+    </div>
+    <div class="isle">
+      <h2 class="sr">Ready. Set. Home.</h2>
+      <div class="wall l" aria-hidden="true"></div><div class="wall r" aria-hidden="true"></div>
+      <img class="rock" data-src="./plot/isle-*.webp" alt="A floor plan painted at full size on a floating slab of ground, with a bed, a bath, a kitchen and a stair already standing in their rooms">
+      <div class="folk"></div><p class="room-tag" aria-live="polite"><b></b><span></span></p>
+    </div>
+    <img class="cl c" data-src="./plot/puff-a.webp" alt="">
+    <button class="walk" type="button"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6v12M15 6v12"/></svg><span>Walk the plan</span></button>
+    <div class="paper" aria-hidden="true"></div>
+  </div>
+</section>
+
+<section id="inside" class="scene indoor" data-name="Inside" data-land="0.72" aria-label="The drawing keeps working after you move in">
+  <div class="stick" data-look="-1">
+    <img class="still" alt="" aria-hidden="true">
+    <canvas class="model" role="img" aria-label="A three-storey house around a round courtyard, on a turntable. Drag to turn it"></canvas>
+    <svg class="flows" aria-hidden="true"></svg>
+    <div class="kitlist" aria-hidden="true"></div>
+    <div class="pins"></div>
+
+    <div class="look plan" data-n="0">
+      <div class="tt"><h3>Building plan</h3><p class="chips"><span data-i="home">House 14</span><span data-i="calendar"><em class="wk">Week 20</em></span></p></div>
+      <div class="pn weeks">
+        <p class="cap">Built so far<small>sample house</small></p><p class="huge"><b class="pc">44</b><i class="pd">.1</i><s>%</s></p>
+        <div class="bars" role="slider" tabindex="0" aria-label="Week of the build" aria-valuemin="1" aria-valuemax="44" aria-valuenow="20"><span class="flag now"><b>Week 20</b></span><span class="flag end"><b>Keys</b></span></div>
+        <p class="hintline">Drag the weeks and the house goes up</p>
+        <ul class="trades"></ul>
+      </div>
+      <figure class="pn site"><img data-src="./hero/step-2.webp" alt="Roof beams going up on a house against a blue sky"><figcaption>On site today</figcaption></figure>
+      <div class="views" role="group" aria-label="Look at the house from"><button type="button" data-view="corner" aria-pressed="true" aria-label="The corner" data-i="cube"></button><button type="button" data-view="front" aria-pressed="false" aria-label="The front" data-i="home"></button><button type="button" data-view="top" aria-pressed="false" aria-label="Above" data-i="ruler"></button></div>
+      <div class="zoom" role="group" aria-label="Zoom"><button type="button" data-zoom="1" aria-label="Closer" data-i="plus"></button><button type="button" data-zoom="-1" aria-label="Further away" data-i="minus"></button></div>
+      <div class="pn left"><p class="cap">Weeks</p><ul><li style="--a:0;--b:100"><b>44</b> planned</li><li class="late" style="--a:45;--b:52"><b>0</b> late</li><li class="rest" style="--a:45;--b:100"><b class="togo">24</b> to go</li></ul></div>
+    </div>
+
+    <div class="look live" data-n="1">
+      <div class="tt"><h3>Live view</h3><p class="tabs" role="group" aria-label="Show in every room"><button type="button" data-kind="air" aria-pressed="true" data-i="air"><span>Air</span></button><button type="button" data-kind="heat" aria-pressed="false" data-i="heat"><span>Warmth</span></button><button type="button" data-kind="lamp" aria-pressed="false" data-i="lamp"><span>Lamps</span></button></p></div>
+      <ul class="floors" role="group" aria-label="Open the house at"><li><button type="button" data-floor="3" aria-pressed="false" data-i="roof">Roof on</button></li><li><button type="button" data-floor="2" aria-pressed="false"><b>3</b>Top</button></li><li><button type="button" data-floor="1" aria-pressed="true"><b>2</b>Middle</button></li><li><button type="button" data-floor="0" aria-pressed="false"><b>1</b>Ground</button></li></ul>
+      <div class="pn slats"><p class="cap">Slats<small>Terrace side</small></p><button class="sw" type="button" role="switch" aria-checked="true" aria-label="Slats follow the sun"></button><div class="fins" aria-hidden="true"></div><p class="row"><span>Follow the sun</span><b class="deg">35°</b></p></div>
+      <div class="pn lampy"><p class="cap">Lamps<small>Every room</small></p><button class="sw" type="button" role="switch" aria-checked="true" aria-label="Lamps"></button><div class="pend"><button type="button" aria-label="Another lamp" data-i="left"></button><span><img class="off" data-src="./lamps/dome-off.webp" alt=""><img class="lit" data-src="./lamps/dome-on.webp" alt=""></span><button type="button" aria-label="Another lamp" data-i="next"></button></div><div class="dim" role="slider" tabindex="0" aria-label="Brightness" aria-valuemin="0" aria-valuemax="100" aria-valuenow="64"><span><i data-i="lamp"></i></span><b>64%</b></div></div>
+      <div class="pn climate"><p class="cap">Warmth<small>Whole house</small></p><button class="sw" type="button" role="switch" aria-checked="true" aria-label="Heating"></button><div class="dial" role="slider" tabindex="0" aria-label="Temperature" aria-valuemin="10" aria-valuemax="30" aria-valuenow="21"><svg viewBox="0 0 200 112" aria-hidden="true"></svg><b>21°</b><span class="lo">10°</span><span class="hi">30°</span></div></div>
+      <div class="pn doors"><button type="button" class="door" aria-pressed="true"><i data-i="lock"></i><span><b>Front door</b><small>Locked</small></span></button><label><i data-i="air"></i><span><b>Fresh air</b><small>Slow</small></span><button class="sw" type="button" role="switch" aria-checked="true" aria-label="Fresh air"></button></label></div>
+    </div>
+
+    <div class="look power" data-n="2">
+      <div class="tt"><h3>Power</h3><p class="say">The roof makes it. You see where it goes.</p></div>
+      <div class="pn gauge"><p class="cap">From the roof<small class="when">14:30</small></p><div class="arc"><svg viewBox="0 0 200 118" aria-hidden="true"></svg><b class="kw">5.2</b><span>kW</span></div></div>
+      <div class="pn today"><p class="cap">Today<small>drag the hour</small></p><div class="curve" role="slider" tabindex="0" aria-label="Hour of the day" aria-valuemin="6" aria-valuemax="22" aria-valuenow="14"><svg viewBox="0 0 260 96" preserveAspectRatio="none" aria-hidden="true"></svg><i></i></div><p class="hrs"><span>6</span><span>10</span><span>14</span><span>18</span><span>22</span></p></div>
+      <ul class="pn nums"><li><small>Battery</small><b class="nb">64</b><i>%</i></li><li><small>House uses</small><b class="nu">1.4</b><i>kW</i></li><li><small>Car</small><b class="nc">80</b><i>%</i></li><li><small class="gl">Sold</small><b class="ng">2.1</b><i>kW</i></li></ul>
+      <ul class="legend"><li>Sun</li><li>Battery</li><li>Street</li></ul>
+    </div>
+
+    <div class="look watch" data-n="3">
+      <div class="tt"><h3>Night watch</h3><p class="say">It tells you, so you don’t walk round checking.</p></div>
+      <div class="pn data"><p class="cap">House data</p><dl><div><dt>Doors shut</dt><dd>5 of 5</dd></div><div><dt>Windows shut</dt><dd class="wd">17 of 18</dd></div><div><dt>Oven</dt><dd>Off</dd></div><div><dt>Heat</dt><dd>17°</dd></div></dl></div>
+      <div class="pn status"><p class="cap">Status</p><ul><li><span>Alarm</span><button class="sw" type="button" role="switch" aria-checked="true" aria-label="Alarm"></button></li><li><span>Path lights</span><button class="sw" type="button" role="switch" aria-checked="true" aria-label="Path lights"></button></li><li><span>Lamps</span><button class="sw" type="button" role="switch" aria-checked="false" aria-label="Lamps at night"></button></li></ul></div>
+      <div class="pn preset"><p class="two" role="group" aria-label="Tonight"><button type="button" aria-pressed="true">Asleep</button><button type="button" aria-pressed="false">Away</button></p><p class="cap">Night heat</p><div class="slide" role="slider" tabindex="0" aria-label="Night heat" aria-valuemin="12" aria-valuemax="21" aria-valuenow="17"><i></i><b>17°</b></div></div>
+      <div class="pn using"><p class="cap">Using now</p><div class="orb"><svg viewBox="0 0 200 122" aria-hidden="true"></svg><b>0.30</b><span>kW</span></div></div>
+      <div class="pn hexes"><p class="cap">Windows<small>18</small></p><div class="comb" aria-hidden="true"></div></div>
+      <p class="alarm" aria-live="polite"><span><i data-i="warn"></i><b>Window open,<br> top bedroom</b></span><button type="button">Close it</button></p>
+    </div>
+
+    <div class="dock"><svg aria-hidden="true"><path class="tray"/><path class="rim"/><path class="mark" d="M-7 0H7L0 9Z"/></svg><ol><li><button type="button" aria-pressed="true"><span>Plan</span><img data-src="./inside/plan-s.webp" alt=""></button></li><li><button type="button" aria-pressed="false"><span>Live</span><img data-src="./inside/live-s.webp" alt=""></button></li><li><button type="button" aria-pressed="false"><span>Power</span><img data-src="./inside/power-s.webp" alt=""></button></li><li><button type="button" aria-pressed="false"><span>Watch</span><img data-src="./inside/watch-s.webp" alt=""></button></li></ol></div>
+    <div class="blackout" aria-hidden="true"></div>
+  </div>
+</section>
+
+<section id="light" class="scene lumen" data-name="Light" data-land="1.1" aria-label="Lights on. Every lamp, and how high it hangs">
+  <div class="stick">
+    <div class="room">
+      <div class="paint noon"></div><div class="paint dusk"></div>
+      <div class="plate">
+        <div class="shade"></div>
+        <div class="teal">
+          <p class="why">Every lamp is on the drawing before the walls go up.</p>
+          <svg class="script" viewBox="-60 -300 960 440" role="img" aria-label="Lights on"><g transform="skewX(-10)"><path class="w1" pathLength="1" d="M-34 -22C2 -44 58 -128 62 -196C64 -238 28 -240 25 -194C22 -150 23 -92 24 -50C25 -10 44 3 66 -10C88 -24 100 -62 106 -96L104 -44C103 -8 120 3 142 -9C148 -12 153 -17 157 -22"/><path class="w2" pathLength="1" d="M233 -78C222 -104 180 -106 163 -66C148 -28 166 0 192 -4C216 -8 230 -44 234 -96L230 42C228 96 176 106 166 66C160 34 214 10 262 -16C300 -42 338 -128 341 -196C342 -238 308 -238 305 -194L299 -2C302 -52 322 -98 352 -98C380 -98 380 -70 378 -44C376 -10 392 3 414 -9C436 -24 450 -104 456 -178L450 -46C449 -10 466 3 490 -9C512 -24 530 -66 541 -104C544 -72 574 -60 570 -28C566 2 526 8 508 -12"/><path class="w3" pathLength="1" d="M414 -112L506 -116"/><path class="w4" pathLength="1" d="M706 -98C660 -100 648 -6 692 -2C738 0 750 -92 706 -98C716 -76 744 -74 768 -92L766 -2C768 -56 790 -98 820 -98C848 -98 846 -68 844 -44C842 -10 860 4 890 -16"/><circle class="dot" cx="112" cy="-146" r="12"/><g class="rays"><path d="M418 -214L402 -240"/><path d="M462 -222L466 -256"/><path d="M502 -206L524 -230"/></g></g></svg>
+          <div class="level" role="slider" tabindex="0" aria-label="Brightness" aria-orientation="vertical" aria-valuemin="0" aria-valuemax="100" aria-valuenow="85"><i data-i="sun"></i><span><b></b></span><i data-i="moon"></i></div>
+        </div>
+        <div class="gold">
+          <h3>Hang it over</h3>
+          <div class="over" role="group" aria-label="Hang it over"><button type="button" aria-pressed="true"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h18M5.5 9v10M18.5 9v10"/></svg>Table</button><button type="button" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18v3H3zM5 10v9h14v-9M12 10v9"/></svg>Counter</button><button type="button" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 19v-6a2 2 0 0 1 2-2h13a2 2 0 0 1 2 2v6M3.5 16h17M6 11V7a1.5 1.5 0 0 1 1.5-1.5h9A1.5 1.5 0 0 1 18 7v4"/></svg>Bed</button></div>
+          <p class="cm"><b>75</b><span>cm</span></p><p class="rule"></p>
+          <h3>Bulb</h3>
+          <div class="bulbs" role="group" aria-label="Colour of the bulb"><button type="button" aria-pressed="false" style="--c:#ff9c4a"><i></i>Candle</button><button type="button" aria-pressed="true" style="--c:#ffcf8c"><i></i>Evening</button><button type="button" aria-pressed="false" style="--c:#fff8ea"><i></i>Day</button></div>
+        </div>
+        <ul class="minis" aria-label="Other lamps"></ul>
+        <button class="turn prev" type="button" aria-label="Lamp before" data-i="left"></button><button class="turn nxt" type="button" aria-label="Next lamp" data-i="next"></button>
+      </div>
+      <div class="ground"></div>
+      <div class="gap" aria-hidden="true"><b>75 cm</b></div>
+      <div class="hangs"></div>
+      <p class="tug"><span class="mouse">Pull the lamp</span><span class="touch">Tap the lamp</span></p>
+      <div class="dark" aria-hidden="true"></div>
+    </div>
+  </div>
+</section>
+
+<section id="studio" class="scene atelier now-dark" data-name="Studio" data-land="0.95" aria-label="Who draws the houses">
+  <div class="stick">
+    <div class="hall">
+      <div class="back"><img data-src="./studio/hall-*.webp" alt=""></div>
+      <div class="world">
+        <svg class="lightways" aria-hidden="true"></svg>
+        <div class="job red" data-k="red"><p class="tab"><i data-i="cube"></i>Materials<em><span>Choosing</span><span>Chosen</span></em></p><div class="pane mats" role="group" aria-label="Pick a material"><button type="button" aria-pressed="true" data-m="Oak and white plaster" data-p="oak"><b>Oak</b></button><button type="button" aria-pressed="false" data-m="Pale cast concrete" data-p="concrete"><b>Concrete</b></button><button type="button" aria-pressed="false" data-m="Red clay brick" data-p="clay"><b>Clay</b></button><button type="button" aria-pressed="false" data-m="White lime plaster" data-p="plaster"><b>Plaster</b></button></div></div>
+        <div class="job teal" data-k="teal"><p class="tab"><i data-i="calendar"></i>Builders<em><span>Booking</span><span>Booked</span></em></p><div class="pane weeks" role="img" aria-label="Plan of the works: ground, walls, roof and rooms over fourteen months"><span style="--a:0;--b:3.3"><b>Base</b></span><span style="--a:2.4;--b:4.2"><b>Walls</b></span><span style="--a:5.8;--b:3"><b>Roof</b></span><span style="--a:8;--b:6"><b>Rooms</b></span><small>1</small><small>14 months</small></div></div>
+        <div class="job violet" data-k="violet"><p class="tab"><i data-i="eye"></i>Kitchens<em><span>Comparing</span><span>Picked</span></em></p><div class="pane two" role="group" aria-label="Pick a kitchen"><button type="button" aria-pressed="true" data-m="Kitchen with an island" aria-label="Kitchen with an island"><img data-src="./studio/kitchen-a.webp" alt="White kitchen with an island and four oak stools"></button><button type="button" aria-pressed="false" data-m="Kitchen beside the table" aria-label="Kitchen beside the table"><img data-src="./studio/kitchen-b.webp" alt="Concrete wall, black table and grey chairs beside the kitchen"></button></div></div>
+        <div class="board">
+          <p class="crumb"><i data-i="home"></i>The long house<em>Active</em></p>
+          <h3>Plan a house for four</h3>
+          <ul><li class="ok">Plan drawn</li><li data-n="1">Materials</li><li data-n="2">Builders</li><li data-n="3">Kitchen</li></ul>
+          <figure><canvas width="560" height="380" role="img" aria-label="The plan on Gable's sheet"></canvas><figcaption>Gable’s sheet</figcaption></figure>
+        </div>
+        <div class="ready"><i data-i="check"></i><p><b>House package ready</b><span>3 desks, 1 summary</span></p><button type="button">Review<i data-i="right"></i></button></div>
+        <div class="crew" aria-hidden="true"></div>
+      </div>
+      <h2 class="say">It takes <br>a <span>crew</span></h2>
+      <div class="graph">
+        <button class="gh" type="button" aria-expanded="true"><i data-i="dots"></i>Who does what<i data-i="up"></i></button>
+        <ul class="tree"><li><i data-i="home"></i><b>The long house</b><span>3 desks at work</span></li><li data-n="1"><i data-i="cube"></i>Materials</li><li data-n="2"><i data-i="calendar"></i>Builders</li><li data-n="3"><i data-i="eye"></i>Kitchen</li><li class="pack"><i data-i="check"></i><b>House package</b><span>Ready to review</span></li></ul>
+        <div class="sum"><h3>Summary</h3><ul><li class="mat">Oak and white plaster</li><li class="kit">Kitchen with an island</li><li>4 bedrooms in 14 months</li></ul><a class="btn" href="#visit">Plan yours<i data-i="right"></i></a></div>
+      </div>
+      <form class="ask" action="#studio"><p class="reply" aria-live="polite"></p><i data-i="pencil"></i><label class="sr" for="ask-gable">Ask Gable a question</label><input id="ask-gable" type="text" autocomplete="off" enterkeyhint="send" placeholder="Ask about time or price"><button type="submit" aria-label="Ask" data-i="up"></button></form>
+      <img class="plant p1" data-src="./studio/plant.webp" alt=""><img class="plant p2" data-src="./studio/plant.webp" alt="">
+      <div class="heaven" aria-hidden="true"><img data-src="./studio/sky-*.webp" alt=""></div>
+      <div class="veil"></div>
+    </div>
+    <div class="night">
+      <div class="glass-eye"><canvas class="desk" role="img" aria-label="Gable, a small white house with headphones, draws a plan with a big yellow pencil. Seen through a round lens"></canvas><span class="gloss"></span></div>
+      <svg class="barrel" viewBox="-600 -600 1200 1200" aria-hidden="true"><defs><path id="engrave" d="M0 -531A531 531 0 1 1 -.1 -531"/></defs><circle r="531" class="r1"/><circle r="484" class="r2"/><circle r="578" class="r3"/><g class="turner"><text><textPath href="#engrave" textLength="3300">STOREY 168°  ·  SCALE 1:50  ·  DRAWN BY HAND  ·  GABLE’S DESK  ·  STOREY 168°  ·  SCALE 1:50  ·  DRAWN BY HAND  ·  GABLE’S DESK  ·  </textPath></text><g class="ticks"></g></g></svg>
+      <div class="who">
+        <h2>Who holds <br>the <span>pencil</span></h2>
+        <p>Gable starts every house by hand. Press on his sheet and he draws your line.</p>
+        <div class="pens"><button class="btn light draw" type="button" aria-pressed="false" data-i="pencil"><span>Draw with him</span></button><span class="inks" role="group" aria-label="Colour of your pencil"><button type="button" aria-label="Coral" aria-pressed="true" style="--c:#ff5a34"></button><button type="button" aria-label="Blue" aria-pressed="false" style="--c:#2f6bff"></button><button type="button" aria-label="Green" aria-pressed="false" style="--c:#1f9d63"></button></span><button class="new" type="button">New sheet</button></div>
+        <p class="long" aria-live="polite"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="visit" class="scene booking" data-name="Start a house" data-land="1.02" aria-label="Start a house">
+  <div class="stick">
+    <div class="heavens" aria-hidden="true"><img data-src="./studio/sky-*.webp" alt=""></div>
+    <div class="pitch">
+      <p class="small">Your turn</p>
+      <h2><span class="big">Start a house</span><span class="keys" aria-live="polite">Keys by <b>spring</b></span></h2>
+      <p class="mail"><a href="mailto:hello@storey.example"><i data-i="mail"></i>hello@storey.example</a></p>
+    </div>
+    <div class="fold" id="form">
+      <div class="body">
+        <div class="half l"><form class="screen" action="#visit" novalidate>
+          <div class="askfor">
+            <div class="hi"><span class="mugshot"></span><p><b>What’s next?</b><span>Plan a house.</span></p></div>
+            <div class="kind" role="radiogroup" aria-label="What to build"><label><input type="radio" name="kind" id="kind-new" value="new" checked><span>New house</span></label><label><input type="radio" name="kind" id="kind-ext" value="ext"><span>Extension</span></label><i class="slide"></i></div>
+            <div class="trip"><label for="from-town"><i data-i="home"></i><input id="from-town" type="text" autocomplete="address-level2" placeholder="Your town"><em>From</em></label><label for="to-town"><i data-i="ruler"></i><input id="to-town" type="text" placeholder="Where the plot is"><em>To</em></label><button type="button" class="swap" aria-label="Swap the two places" data-i="swap"></button></div>
+            <div class="three"><label for="start-month"><em>Start</em><span class="box"><i data-i="calendar"></i><select id="start-month"></select></span></label><label for="house-type"><em>House</em><span class="box"><select id="house-type"><option value="0">Terrace</option><option value="1">Court</option><option value="2">Ribbon</option><option value="3">Screen</option></select><i data-i="down"></i></span></label><div class="bedcount" role="group" aria-label="Bedrooms"><em>Bedrooms</em><span class="box"><button type="button" aria-label="One fewer" data-i="minus"></button><output id="beds" aria-live="polite">4</output><button type="button" aria-label="One more" data-i="plus"></button></span></div></div>
+            <button class="go" type="submit">Show my dates</button>
+          </div>
+          <h3>Two ways to build it</h3>
+          <div class="ways" role="radiogroup" aria-label="Way of building"><label class="way"><input type="radio" name="way" id="way-timber" value="timber" checked><span class="top"><b>Start</b><em>Time<b class="m">14 months</b></em><b>Keys</b></span><span class="flight"><img data-src="./visit/timber.webp" alt=""></span><span class="end"><em>Timber frame</em><b class="d">Mar 2028</b></span></label><label class="way"><input type="radio" name="way" id="way-concrete" value="concrete"><span class="top"><b>Start</b><em>Time<b class="m">16 months</b></em><b>Keys</b></span><span class="flight"><img data-src="./visit/concrete.webp" alt=""></span><span class="end"><em>Cast concrete</em><b class="d">May 2028</b></span></label></div>
+        </form></div>
+        <div class="half r"><div class="screen">
+          <div class="pic"><img class="a" alt=""><img class="b" alt=""><div class="cap"><h3>Terrace House</h3><p>new house</p></div><button class="bell" type="button" aria-label="Save the first day in your calendar" data-i="calendar"></button><canvas class="mysketch" width="240" height="160" role="img" aria-label="Your line on Gable's sheet"></canvas></div>
+          <div class="arcs"><p><em class="ft">Your town</em><b class="s">Jan 2027</b></p><svg viewBox="0 0 300 74" aria-hidden="true"><path class="dash" d="M14 58Q150 -18 286 58" pathLength="100"/><path class="done" d="M14 58Q150 -18 286 58" pathLength="100"/><circle cx="14" cy="58" r="6"/><circle cx="286" cy="58" r="6"/><g class="mover"><path d="M-13 7V-3L0-14 13-3V7a2 2 0 0 1-2 2H-11a2 2 0 0 1-2-2Z"/><path class="dr" d="M-3 9V2H3V9"/></g></svg><p><em class="tt">Your plot</em><b class="k">Mar 2028</b></p><span class="mid">14 months</span></div>
+          <h4>With it</h4>
+          <div class="extras" role="group" aria-label="With it"><button type="button" aria-pressed="true">Garden plan</button><button type="button" aria-pressed="false">Solar roof</button><button type="button" aria-pressed="false">Sauna</button><button type="button" aria-pressed="false">Cellar</button></div>
+          <h4>The house</h4>
+          <dl class="specs"><div><i data-i="moon"></i><dd class="v1">4</dd><dt>Bedrooms</dt></div><div><i data-i="ruler"></i><dd class="v2">310 m²</dd><dt>Floor</dt></div><div><i data-i="cube"></i><dd class="v3">2</dd><dt>Storeys</dt></div><div><i data-i="calendar"></i><dd class="v4">14</dd><dt>Months</dt></div></dl>
+          <div class="pay"><p><em>Keys by</em><b class="k2">Mar 2028</b></p><button class="send" type="button">Send it to the studio</button></div>
+        </div></div>
+        <span class="hinge" aria-hidden="true"></span>
+        <img class="mitt ml" data-src="./visit/mitt.webp" alt=""><img class="mitt mr" data-src="./visit/mitt.webp" alt="">
+      </div>
+    </div>
+    <div class="slip" role="dialog" aria-label="Your letter to the studio" aria-hidden="true"><button class="x" type="button" aria-label="Close" data-i="close"></button><h3>Your letter</h3><p class="text"></p><div><a class="btn" href="mailto:hello@storey.example" data-i="mail"><span>Open in mail</span></a><button class="btn line copy" type="button"><span>Copy</span></button></div></div>
+  </div>
 </section>
 </main>
-
-<dialog id="sheet" aria-label="Project"></dialog>
-<script type="module" src="/src/main.js"></script>
+<footer id="foot" class="pavement" data-name="Start a house" data-room="visit" data-dark>
+  <div class="row"><svg class="houses-row" viewBox="0 0 1440 330" preserveAspectRatio="xMidYMax meet" aria-hidden="true"></svg><span class="walker" aria-hidden="true"><i></i></span></div>
+  <div class="below">
+    <nav class="doors" aria-label="Every floor of this page"></nav>
+    <div class="info">
+      <p class="line">From roof to street,<br>that was the whole house.</p>
+      <div class="acts"><a class="btn light" href="mailto:hello@storey.example" data-i="mail"><span>hello@storey.example</span></a><button class="btn up" type="button" data-i="up"><span>Back to the roof</span></button></div>
+    </div>
+    <p class="word" aria-label="Storey"><span aria-hidden="true">S</span><span aria-hidden="true">T</span><span aria-hidden="true">O</span><span aria-hidden="true">R</span><span aria-hidden="true">E</span><span aria-hidden="true">Y</span></p>
+    <p class="note-end">Storey is a demo studio: names, figures and addresses are placeholders. The photographs show real buildings by other architects, from Unsplash.</p>
+  </div>
+</footer>
+<script type="module" src="/src/page/main.js"></script>
 </body>
 </html>

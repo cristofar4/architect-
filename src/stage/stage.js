@@ -17,6 +17,11 @@ export const S = {
   // the window the stage is seen through, in css pixels
   wx: 0, wy: 0, ww: 100, wh: 100, r0: 0, r1: 0, r2: 0, r3: 0, notchR: 22, fish: 0, rim: 1, fade: 1, tilt: 0, focus: 0.5,
   notches: Array(8).fill(null), bg: [0.86, 0.85, 0.9], house: 1, expo: 1.0,
+  // a painted backdrop in place of the computed sky: how much of it, its colours, and a glow along the foot
+  skin: 0, top: [1, 1, 1], low: [1, 1, 1], foot: [1, 1, 1, 0], ink: null,
+  // a warning colour on one box of the house: centre, half size, strength
+  mark: [0, 0, 0], markSize: [1, 1, 1], markOn: 0, markCol: [1, 0.09, 0.06],
+  mono: 0, shade: null, lamps: 0,        // take the colour out of the light, colour of the shadow on the table, lamps on by day
 }
 export const lift = (part) => ({ first: S.l1, second: S.l2, roof: S.l3 })[part] || 0
 
@@ -37,6 +42,7 @@ export function createStage(canvas, { tier = 'high' } = {}) {
   const U = {
     uSunDir: v3(), uSun: v3(), uAmb: v3(), uTop: v3(), uLow: v3(), uLamp: { value: 0 }, uExpo: { value: 1 }, uTime: { value: 0 }, uNight: { value: 0 }, uRes: { value: new THREE.Vector2(1, 1) },
     uShadow: { value: null }, uSunVP: { value: new THREE.Matrix4() }, uShadowPx: { value: 1.6 / SHADOW }, uBias: { value: 0.0002 }, uLens: { value: new THREE.Vector4() }, uClay: { value: 0 },
+    uFoot: { value: new THREE.Vector4(1, 1, 1, 0) }, uMark: { value: new THREE.Vector4() }, uMarkSize: v3(), uMarkCol: v3(), uMono: { value: 0 }, uShade: { value: new THREE.Vector4() },
   }
   const mat = (vs, fs, uniforms, o = {}) => new THREE.RawShaderMaterial({ glslVersion: THREE.GLSL3, vertexShader: 'precision highp float; precision highp int; uniform mat4 modelMatrix, viewMatrix, projectionMatrix;\n' + vs, fragmentShader: 'precision highp float; precision highp int; precision highp sampler2DShadow; uniform vec3 cameraPosition;\n' + fs, uniforms: { ...U, ...uniforms }, defines: { ...defines, ...(o.defines || {}) }, ...Object.fromEntries(Object.entries(o).filter(([k]) => k !== 'defines')) })
 
@@ -200,7 +206,9 @@ export function createStage(canvas, { tier = 'high' } = {}) {
     light = sky(S.hour, S.decl)
     U.uTime.value = time
     U.uSunDir.value.set(...light.dir); U.uSun.value.set(...light.sun); U.uAmb.value.set(...light.amb); U.uTop.value.set(...light.top); U.uLow.value.set(...light.low)
-    U.uLamp.value = light.lamp; U.uNight.value = light.night; U.uExpo.value = S.expo; U.uClay.value = S.clay
+    if (S.skin > 0.001) { const k = S.skin, t = U.uTop.value, l = U.uLow.value; t.set(t.x + (S.top[0] - t.x) * k, t.y + (S.top[1] - t.y) * k, t.z + (S.top[2] - t.z) * k); l.set(l.x + (S.low[0] - l.x) * k, l.y + (S.low[1] - l.y) * k, l.z + (S.low[2] - l.z) * k) }
+    U.uFoot.value.set(S.foot[0], S.foot[1], S.foot[2], S.foot[3] * S.skin); U.uMark.value.set(...S.mark, S.markOn); U.uMarkSize.value.set(...S.markSize); U.uMarkCol.value.set(...S.markCol)
+    U.uLamp.value = Math.max(light.lamp, S.lamps); U.uMono.value = S.mono; if (S.shade) U.uShade.value.set(...S.shade, 1); else U.uShade.value.w = 0; U.uNight.value = light.night; U.uExpo.value = S.expo; U.uClay.value = S.clay
     U.uLens.value.set(S.lensX * px, (H - S.lensY) * px, S.lensR * px, S.lens)
     aim()
     for (const [name, p] of Object.entries(parts)) {
@@ -210,7 +218,7 @@ export function createStage(canvas, { tier = 'high' } = {}) {
       p.u.uBuild.value = clamp((S.build - order) / 0.36)
       if (p.lines) {
         p.lu.uDraw.value = clamp((S.draw * 1.5 - order * 0.8) / 0.75)
-        p.lu.uCol.value.set(lineCol.value.x + (0.93 - lineCol.value.x) * light.night, lineCol.value.y + (0.88 - lineCol.value.y) * light.night, lineCol.value.z + (1 - lineCol.value.z) * light.night, S.line)
+        if (S.ink) p.lu.uCol.value.set(...S.ink, S.line); else p.lu.uCol.value.set(lineCol.value.x + (0.93 - lineCol.value.x) * light.night, lineCol.value.y + (0.88 - lineCol.value.y) * light.night, lineCol.value.z + (1 - lineCol.value.z) * light.night, S.line)
         p.lu.uWide.value = 1.15 * px
         p.lines.visible = S.line > 0.004 || S.lens > 0.01
       }

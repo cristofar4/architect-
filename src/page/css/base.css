@@ -1,0 +1,48 @@
+/* Storey landing page. Colours, type and the parts every section shares. */
+@font-face{font-family:Azeret;src:url(../fonts/azeret.woff2) format('woff2');font-weight:100 900;font-display:swap}
+@font-face{font-family:Poppins;src:url(../fonts/poppins-400.woff2) format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:Poppins;src:url(../fonts/poppins-500.woff2) format('woff2');font-weight:500 600;font-display:swap}
+@font-face{font-family:Anybody;src:url(../fonts/anybody.woff2) format('woff2');font-weight:100 900;font-stretch:50% 150%;font-display:swap}
+:root{
+  --ink:#151312;--paper:#fff;--mist:#f3f2f1;--line:#dcd9d6;--grey:#726c67;--brown:#77645a;--coral:#ff5a34;--sun:#ffc24a;
+  --label:Azeret,ui-monospace,Menlo,monospace;--text:Poppins,system-ui,sans-serif;--big:Anybody,Impact,sans-serif;
+  --u:min(calc(100vw / 1440),calc(100svh / 900));--gut:calc(30 * var(--u));--ease:cubic-bezier(.2,.8,.2,1);--land:cubic-bezier(.3,1.5,.5,1);
+  --sat:env(safe-area-inset-top,0px);--sab:env(safe-area-inset-bottom,0px);--sal:env(safe-area-inset-left,0px);--sar:env(safe-area-inset-right,0px);
+  --sheet:#f1f1f4;--sky0:#232d74;--sky1:#2a49b4;
+  color-scheme:light;
+}
+*,*::before,*::after{box-sizing:border-box;min-width:0}
+html{background:var(--paper);-webkit-text-size-adjust:100%;text-size-adjust:100%;scrollbar-width:thin;scrollbar-color:#b9b3ae transparent}
+html.lenis{height:auto}.lenis.lenis-stopped{overflow:hidden}
+main,footer{overflow-x:clip}          /* things that fly in from the side must not widen the page on a phone */
+body{margin:0;font:400 16px/1.5 var(--text);color:var(--ink);overflow-x:clip;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
+img,video,canvas,svg{display:block;max-width:100%}img,video{height:auto}
+h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0;padding:0}ul,ol{list-style:none}
+a{color:inherit;text-decoration:none}button,input,select,textarea{font:inherit;color:inherit;border:0;background:none;padding:0;margin:0;border-radius:0}button{cursor:pointer;-webkit-user-select:none;user-select:none}
+:focus-visible{outline:2.5px solid var(--coral);outline-offset:3px}
+.i{width:1.15em;height:1.15em;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.skip{position:fixed;left:12px;top:-60px;z-index:99;background:var(--ink);color:#fff;padding:12px 18px;border-radius:99px;transition:top .2s}.skip:focus{top:12px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+/* the two buttons of the first screen are used all the way down */
+.btn{--b:var(--ink);--f:#fff;position:relative;display:inline-flex;align-items:center;justify-content:center;gap:.55em;min-height:46px;padding:0 24px;border-radius:99px;font:500 15px/1 var(--text);color:var(--f);background:var(--b);white-space:nowrap;overflow:hidden;isolation:isolate;transition:color .35s,box-shadow .35s}
+.btn::before{content:"";position:absolute;inset:-1px;z-index:-1;border-radius:inherit;background:var(--coral);transform:translateY(102%);transition:transform .5s var(--ease)}
+.btn .i{transition:transform .5s var(--land)}
+.btn.line{--b:transparent;--f:var(--ink);box-shadow:inset 0 0 0 1.2px currentColor}
+.btn.light{--b:#fff;--f:var(--ink)}
+@media(hover:hover){.btn:hover{color:var(--ink);box-shadow:none}.btn:hover::before{transform:none}.btn:hover .i{transform:rotate(-14deg) scale(1.15)}}
+.btn:active{transform:scale(.97)}
+
+/* a pin: a black dot held in a white ring that runs into its label, as on the model */
+.pin{position:absolute;z-index:3;display:block;width:0;height:0;font:500 13px/1 var(--label);letter-spacing:-.045em;color:var(--ink);transform:translate(var(--px,0),var(--py,0))}
+.pin .dot{position:absolute;left:-17px;top:-17px;width:34px;height:34px;border-radius:50%;background:var(--ink);color:#fff;border:3.5px solid #fff;display:grid;place-items:center;font-size:14px;transition:background .3s,transform .5s var(--land)}
+.pin .neck{position:absolute;left:0;top:0;width:36px;height:36px;fill:#fff;overflow:visible}
+.pin .tag{position:absolute;left:15px;top:14px;height:30px;padding:0 14px;border-radius:15px;background:#fff;display:flex;align-items:center;white-space:nowrap}
+.pin .more{display:inline-block;max-width:0;overflow:hidden;color:var(--grey);transition:max-width .6s var(--ease),margin .6s var(--ease)}
+.pin.flip .neck{transform:scaleX(-1);transform-origin:0 0}.pin.flip .tag{left:auto;right:15px}
+.pin::after{content:"";position:absolute;left:-26px;top:-26px;width:52px;height:52px;border-radius:50%}
+@media(hover:hover){.pin:hover .dot{background:var(--coral);transform:rotate(45deg)}.pin:hover .more{max-width:220px;margin-left:.6em}}
+.pin:focus-visible{outline:0}.pin:focus-visible .tag{box-shadow:0 0 0 2.5px var(--coral)}
+
+.scene{position:relative;pointer-events:none}.scene>*{pointer-events:auto}.stick{position:sticky;top:0;height:100svh;overflow:clip}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}

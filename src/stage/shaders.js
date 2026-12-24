@@ -42,7 +42,7 @@ void main(){
 export const houseFS = /* glsl */ `
 precision highp float;
 in vec3 vW, vL, vN; in vec2 vUv; in vec4 vLit; flat in vec4 vPal; flat in float vShell; out vec4 o;
-uniform sampler2D uDay, uOpenT, uLampT; uniform float uOpen, uBuild, uClay, uGlow; uniform vec3 uLo, uHi; uniform vec4 uLens;
+uniform sampler2D uDay, uOpenT, uLampT; uniform float uOpen, uBuild, uClay, uGlow; uniform vec3 uLo, uHi, uMarkSize, uMarkCol; uniform vec4 uLens, uMark; uniform float uMono;
 ${COMMON}${NOISE}${SHADOW}${TONE}
 void main(){
   // rising from the drawing: everything above the build line is still only a line
@@ -75,6 +75,8 @@ void main(){
   } else if (id == 13){ float fr = .04 + .6 * pow(1. - max(dot(n, V), 0.), 4.); c += toLin(uTop) * fr * sky; }
   else if (id == 9) c = mix(c, vPal.rgb * (.55 + .7 * sky), .55);
   if (uBuild < .999) c = mix(c, vec3(1., .34, .14) * 1.6, smoothstep(.035, .0, cut - edge));
+  if (uMono > .002) c = mix(c, vec3(dot(c, vec3(.3, .55, .15))) * (id == 6 ? vec3(1.5, 1.1, .7) : vec3(1., 1.02, 1.07)), uMono * (id == 6 ? .3 : 1.));
+  if (uMark.w > .002){ vec3 q = abs(vL - uMark.xyz) - uMarkSize; float m = smoothstep(.10, -.02, max(q.x, max(q.y, q.z))) * uMark.w; float l = dot(c, vec3(.3, .6, .1)); c = mix(c, uMarkCol * (.42 + 1.5 * l) , m * .93); }
   o = vec4(tone(c), 1.);
 }`
 export const depthVS = /* glsl */ `
@@ -127,27 +129,27 @@ vec3 leaf(out vec3 n){
 export const leafVS = LEAF + /* glsl */ `void main(){ vec3 n; vec4 w = modelMatrix * vec4(leaf(n), 1.); vN = n; vW = w.xyz; gl_Position = projectionMatrix * viewMatrix * w; }`
 export const leafDepthFS = `precision highp float; out vec4 o; void main(){ o = vec4(1.); }`
 export const leafFS = /* glsl */ `
-precision highp float; in float vK, vD, vH; in vec3 vN, vW; out vec4 o; uniform vec3 uLeaf[6]; uniform float uClay;
+precision highp float; in float vK, vD, vH; in vec3 vN, vW; out vec4 o; uniform vec3 uLeaf[6]; uniform float uClay, uMono;
 ${COMMON}${SHADOW}${TONE}
 void main(){
   vec3 n = normalize(vN), V = normalize(cameraPosition - vW); if (dot(n, V) < 0.) n = -n; float f = vK * vK * 6.; int i = int(min(f, 5.)); vec3 alb = mix(uLeaf[i], vec3(.86, .85, .9), uClay * .92);
   float s = dot(n, uSunDir), sh = uSun.r > .001 ? shade(vW, uSunDir, 1.6) : 0.; float inside = smoothstep(.25, 1.05, vD);
   vec3 lig = uAmb * mix(.42, 1.02, inside) * (.8 + .2 * n.y) + uSun * sh * (max(s, 0.) * .85 + max(-s, 0.) * .5 + .12);
   lig += vec3(1., .5, .2) * uLamp * mix(1.7, .28, smoothstep(0., .8, vH)) * (.55 + .45 * max(-n.y, 0.)) * mix(1.25, .7, inside);
-  o = vec4(tone(alb * lig), 1.);
+  vec3 c = alb * lig; c = mix(c, vec3(dot(c, vec3(.3, .55, .15))) * vec3(1., 1.02, 1.07), uMono); o = vec4(tone(c), 1.);
 }`
 
 /* the table the model stands on: only shadow, contact and a fine setting-out grid over the backdrop */
 export const floorVS = /* glsl */ `in vec3 position; out vec3 vW; void main(){ vec4 w = modelMatrix * vec4(position, 1.); vW = w.xyz; gl_Position = projectionMatrix * viewMatrix * w; }`
 export const floorFS = /* glsl */ `
-precision highp float; in vec3 vW; out vec4 o; uniform float uGrid, uGlow, uHalo; uniform vec4 uCol;
+precision highp float; in vec3 vW; out vec4 o; uniform float uGrid, uGlow, uHalo; uniform vec4 uCol, uShade;
 ${COMMON}${SHADOW}
 float line(float x, float w){ float f = abs(fract(x - .5) - .5) / fwidth(x); return 1. - smoothstep(w, w + 1., f); }
 void main(){
   vec2 q = vW.xz - vec2(.7, .9); float r = length(q), d = r - 14.5; float sh = uSun.r > .001 ? shade(vW, vec3(0., 1., 0.), 2.2) : 1.; float up = clamp(uSunDir.y * 3., 0., 1.);
   float ao = .42 * exp(-max(d, 0.) * .55) + .16 * exp(-max(d, 0.) * .14); ao *= uHalo; float dark = 1. - (1. - ao) * mix(1., mix(.70, 1., sh), up * uHalo);
   float g = max(line(vW.x / 4., .1), line(vW.z / 4., .1)) * .5 + max(line(vW.x / 20., .3), line(vW.z / 20., .3)) * .5; g *= uGrid * exp(-r * .026) * smoothstep(0., 5., d);
-  vec3 tint = mix(vec3(.24, .18, .46), vec3(.05, .03, .13), uNight); vec4 c = vec4(tint, dark * .86); c = mix(c, vec4(uCol.rgb, 1.), g * uCol.a);
+  vec3 tint = mix(vec3(.24, .18, .46), vec3(.05, .03, .13), uNight); tint = mix(tint, uShade.rgb, uShade.w); vec4 c = vec4(tint, dark * .86); c = mix(c, vec4(uCol.rgb, 1.), g * uCol.a);
   float warm = uLamp * uGlow * .5 * exp(-max(d, 0.) * .42); c.rgb = mix(c.rgb, vec3(1., .6, .34), warm * .7); c.a = max(c.a, warm * .4); c.a *= exp(-max(r - 42., 0.) * .05); o = c;
 }`
 
@@ -163,8 +165,8 @@ void main(){ if (vW.y < uClip) discard; vec3 n = normalize(vN); vec3 alb = mix(v
 /* backdrop and final picture */
 export const quadVS = /* glsl */ `in vec3 position; out vec2 vUv; void main(){ vUv = position.xy * .5 + .5; gl_Position = vec4(position.xy, 1., 1.); }`
 export const backFS = /* glsl */ `
-precision highp float; in vec2 vUv; out vec4 o; uniform vec3 uTop, uLow; uniform vec4 uHaze; uniform float uStars, uTime; ${NOISE}
-void main(){ float t = smoothstep(-.05, 1.05, vUv.y); vec3 c = mix(uLow, uTop, t); float d = distance(vUv * vec2(1.5, 1.), uHaze.xy * vec2(1.5, 1.)); c += uHaze.w * vec3(1., .62, .42) * exp(-d * d * 7.) * .34;
+precision highp float; in vec2 vUv; out vec4 o; uniform vec3 uTop, uLow; uniform vec4 uHaze, uFoot; uniform float uStars, uTime; ${NOISE}
+void main(){ float t = smoothstep(-.05, 1.05, vUv.y); vec3 c = mix(uLow, uTop, t); c = mix(c, uFoot.rgb, uFoot.a * smoothstep(.52, -.02, vUv.y - .10 * (vUv.x - .5))); float d = distance(vUv * vec2(1.5, 1.), uHaze.xy * vec2(1.5, 1.)); c += uHaze.w * vec3(1., .62, .42) * exp(-d * d * 7.) * .34;
   if (uStars > .01){ vec2 g = vUv * vec2(150., 90.), i = floor(g); float r = h21(i); if (r > .986){ vec2 p = fract(g) - .5 - (vec2(h21(i + 7.), h21(i + 3.)) - .5) * .5; c += uStars * smoothstep(.11, .0, length(p)) * (.35 + .4 * sin(uTime * (1. + r * 3.) + r * 90.)) * smoothstep(.35, .8, vUv.y); } }
   o = vec4(c, 1.); }`
 export const blurFS = /* glsl */ `

@@ -1,0 +1,65 @@
+/* The bar. On the first screen: logo, Menu, search, face, exactly where the reference has them.
+   Further down the Menu pill grows into a street, one little building for every section. */
+#bar{position:fixed;z-index:60;inset:0 0 auto 0;height:0;font-family:var(--label)}
+#bar>*{position:absolute}
+.brand{left:max(var(--gut),var(--sal));top:calc(27 * var(--u) + var(--sat));height:max(38px,calc(42 * var(--u)));display:flex;align-items:center;gap:9px;font:600 max(16px,calc(17.5 * var(--u)))/1 var(--label);letter-spacing:-.06em;transition:transform .7s var(--ease),opacity .4s;color:var(--ink)}
+.mark{width:1.75em;height:1.8em;fill:currentColor;overflow:visible}
+.finder{right:calc(max(var(--gut),var(--sar)) + max(44px,calc(50 * var(--u))));top:calc(27 * var(--u) + var(--sat));width:max(168px,calc(177 * var(--u)));height:max(38px,calc(42 * var(--u)));transition:transform .7s var(--ease) .05s,opacity .4s,width .5s var(--ease)}
+.finder form{height:100%;display:flex;align-items:center;gap:8px;padding:0 6px 0 12px;border-radius:99px;background:var(--mist);transition:box-shadow .3s}
+.finder form:focus-within{box-shadow:0 0 0 2px var(--ink)}
+.finder:focus-within{width:calc(290 * var(--u))}
+.finder .i{width:18px;height:18px}
+.finder input{flex:1;width:100%;height:100%;outline:0;font:400 16px/1 var(--label);letter-spacing:-.05em}.finder input::placeholder{color:#8d8681;opacity:1}
+.finder button{height:30px;padding:0 9px;border-radius:99px;font:600 13px/1 var(--label);transition:background .3s,color .3s}
+@media(hover:hover){.finder button:hover{background:var(--ink);color:#fff}}
+.hits{position:absolute;right:0;top:calc(100% + 8px);width:max(100%,260px);padding:6px;border-radius:20px;background:#fff;box-shadow:0 18px 50px -12px rgb(30 20 14/.35);display:none}
+.finder:focus-within .hits.on{display:block;animation:drop .4s var(--ease)}@keyframes drop{from{opacity:0;transform:translateY(-10px)}}
+.hits a{display:flex;justify-content:space-between;gap:10px;padding:11px 12px;border-radius:14px;font-size:14px;letter-spacing:-.05em}.hits a span{color:var(--grey)}.hits a:hover,.hits a:focus-visible,.hits a.on{background:var(--mist);outline:0}.hits p{padding:11px 12px;font-size:14px;letter-spacing:-.05em;color:var(--grey)}
+.face{right:max(var(--gut),var(--sar));top:calc(27 * var(--u) + var(--sat));width:max(38px,calc(42 * var(--u)));aspect-ratio:1;border-radius:50%;overflow:hidden;transition:transform .7s var(--ease) .1s,opacity .4s}
+.face img{width:100%;height:100%;object-fit:cover;transition:transform .6s var(--land)}@media(hover:hover){.face:hover img{transform:rotate(-12deg) scale(1.15)}}
+
+/* the pill and the street share one box: nav.js moves it and draws its outline */
+#street{left:0;top:0;width:100px;height:42px;transform-origin:0 0;color:#fff;will-change:transform}
+#street .line{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+#street .ground{fill:var(--ink)}#street .edge{fill:none;stroke:rgb(255 255 255/.16);stroke-width:1.2}
+#street .win{fill:#4a4541;transition:fill .4s}#street .lit .win{fill:var(--sun)}
+#street .cta{fill:var(--coral)}
+.menu{position:absolute;left:0;top:0;width:100%;height:100%;display:flex;align-items:center;gap:9px;padding:0 5px;font:500 max(14px,calc(15 * var(--u)))/1 var(--label);letter-spacing:-.04em;color:#fff;white-space:nowrap;border-radius:99px}
+.menu .knob{width:max(29px,calc(33 * var(--u)));aspect-ratio:1;border-radius:50%;background:#fff;color:var(--ink);display:grid;place-items:center;flex:none}
+.menu .knob .i{width:62%;height:62%;transition:transform .7s var(--land)}
+@media(hover:hover){.menu:hover .knob .i{transform:rotate(90deg)}}
+#rooms{position:absolute;inset:0;pointer-events:none;opacity:0}
+#rooms a{position:absolute;top:0;height:100%;display:grid;place-items:center;font:500 14px/1 var(--label);letter-spacing:-.05em;color:#d5cfca;white-space:nowrap;transition:color .3s}
+#rooms a[aria-current]{color:#fff}#rooms a.cta{color:var(--ink)}
+@media(hover:hover){#rooms a:hover{color:#fff}#rooms a.cta:hover{color:var(--ink)}}
+#rooms a:focus-visible{outline-offset:-6px;border-radius:10px}
+.street #rooms{pointer-events:auto}.street .menu{pointer-events:none}
+.away .brand,.away .finder,.away .face{transform:translateY(-110px);opacity:0;pointer-events:none}
+.away.seek .finder{transform:none;opacity:1;pointer-events:auto;right:max(var(--gut),40px);top:40px}
+/* after dark the street turns pale and its windows carry the light */
+#street .ground,#street .win,#street .edge{transition:fill .5s,stroke .5s}#rooms a{transition:color .5s}
+#street.night .ground{fill:#f1eae3}#street.night .win{fill:#cbbfb4}#street.night .lit .win{fill:#ff8a1f}#street.night .edge{stroke:rgb(20 18 17/.16)}
+.night #rooms a:not(.cta){color:#5d544d}.night #rooms a[aria-current],.night #rooms a:hover{color:#151312}.night .menu{color:#151312}.menu .here{color:#fff}.night .menu .here{color:#151312}.night .menu .knob{background:#151312;color:#fff}
+
+/* phones: Menu stays a pill, and opens a tower with one storey for every section */
+#tower{position:fixed;z-index:58;inset:0;display:none;background:linear-gradient(#ffd9c4,#fff3ea 46%,#fff);overflow:hidden}
+#tower.on{display:block}
+#tower .sunny{position:absolute;right:13vw;top:17svh;width:92px;height:92px;border-radius:50%;background:var(--coral);transition:transform 1.1s var(--ease)}
+#tower:not(.up) .sunny{transform:translateY(60svh)}
+#tower ol{position:absolute;left:26px;right:26px;bottom:calc(74px + var(--sab));display:flex;flex-direction:column}
+#tower li{--x:0px;transform:translate(var(--x),0);transition:transform .62s cubic-bezier(.35,1.35,.55,1) var(--d)}
+#tower:not(.up) li{transform:translate(var(--x),-110svh);transition-timing-function:cubic-bezier(.6,0,.9,.4);transition-duration:.34s}
+#tower a{display:flex;align-items:center;justify-content:space-between;height:min(66px,9.2svh);margin-bottom:3px;padding:0 18px;background:var(--ink);color:#fff;border-radius:7px;font:500 19px/1 var(--label);letter-spacing:-.06em}
+#tower a i{display:flex;gap:6px}#tower a i b{width:11px;height:20px;border-radius:2px;background:#4a4541;transition:background .3s}#tower a[aria-current] i b,#tower a:active i b{background:var(--sun)}
+#tower li:first-child a{background:var(--coral);color:var(--ink);border-radius:26px 26px 7px 7px}#tower li:first-child i b{background:var(--ink)}
+#tower .street-line{position:absolute;left:0;right:0;bottom:0;height:calc(74px + var(--sab));background:var(--ink);color:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 26px var(--sab);font:400 14px/1 var(--label);letter-spacing:-.05em}
+@media(max-width:1023px),(orientation:portrait){
+  .finder,.face{display:none}
+  .brand{left:max(18px,var(--sal));top:calc(14px + var(--sat));height:44px;font-size:19px}
+  .menu{font-size:15px;padding:0 6px}.menu .knob{width:32px}
+  .away .brand{transform:none;opacity:1;pointer-events:auto;color:var(--ink)}
+  .away .brand .word{opacity:0;transform:translateX(-8px)}.brand .word{transition:opacity .3s,transform .4s}
+  .away .brand{width:44px;justify-content:center;background:var(--ink);color:#fff;border-radius:14px;font-size:14px}.away .brand .word{position:absolute}
+  .away.dusk .brand{background:#f1eae3;color:var(--ink)}
+  .tower-open .away .brand,.tower-open .brand{background:none;color:var(--ink);width:auto;font-size:19px}.tower-open .brand .word{opacity:1;transform:none;position:static}
+}

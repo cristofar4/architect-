@@ -1,9 +1,9 @@
 {
   "name": "storey-architecture-studio",
   "private": true,
-  "version": "1.0.0",
+  "version": "2.0.0",
   "type": "module",
-  "description": "Architecture studio website where the house is the interface.",
+  "description": "Landing page for an architecture studio: one ride from the roof of a house down to the street.",
   "scripts": {
     "dev": "vite",
     "build": "vite build",
@@ -11,7 +11,6 @@
   },
   "dependencies": {
     "fflate": "^0.8.4",
-    "gsap": "^3.15.1",
     "lenis": "^1.3.32",
     "three": "^0.188.0"
   },
