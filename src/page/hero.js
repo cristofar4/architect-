@@ -139,6 +139,8 @@ export function createHero({ scrollTo }) {
   /* ---- entrance ---- */
   $$('h1 .w', home).forEach((w) => { w.innerHTML = [...w.textContent].map((c) => `<span class="ch${c === ' ' ? ' gap' : ''}">${c === ' ' ? '&nbsp;' : c}</span>`).join('') })
   const show = (el, keys, o = {}) => el && el.animate(keys, { duration: 800, easing: EASE, fill: 'backwards', ...o })
+  /* on phones much of the hero lies below the first screen: those pieces wait until someone scrolls to them */
+  const arrive = (el, keys, o = {}, late = 0) => { if (!el) return; if (el.getBoundingClientRect().top < innerHeight * 0.95) return show(el, keys, o); let came = false; el.style.opacity = 0; seen(el, (on) => { if (!on || came) return; came = true; el.style.opacity = ''; show(el, keys, { ...o, delay: late }) }, { threshold: 0.2 }) }
   let t0 = -1
   function enter() {
     document.documentElement.classList.add('in'); place(); stepped()
@@ -148,14 +150,14 @@ export function createHero({ scrollTo }) {
     show($('.hang', home), [{ transform: 'translateY(-190%) rotate(40deg)', opacity: 0 }, { transform: 'translateY(0) rotate(26deg)', opacity: 1, offset: 0.36, easing: 'ease-out' }, { transform: 'rotate(-13deg)', offset: 0.55 }, { transform: 'rotate(7deg)', offset: 0.72 }, { transform: 'rotate(-3deg)', offset: 0.87 }, { transform: 'none' }], { delay: 620, duration: 1500, easing: 'ease-in-out' })
     $$('.duo i', home).forEach((d, i) => show(d, [{ transform: 'translateX(5em) rotate(540deg)', opacity: 0 }, { opacity: 1, offset: 0.2 }, { transform: 'none' }], { delay: 760 + i * 130, duration: 1000 }))
     show($('hr', home), [{ transform: 'scaleX(0)' }, { transform: 'none' }], { delay: 500, duration: 1100 })
-    ;[$('.lead', home), ...$$('.go-row .btn', home), $('.reel', home)].forEach((e, i) => show(e, [{ transform: 'translateY(30px)', opacity: 0 }, { transform: 'none', opacity: 1 }], { delay: 700 + i * 110 }))
+    ;[$('.lead', home), ...$$('.go-row .btn', home), $('.reel', home)].forEach((e, i) => arrive(e, [{ transform: 'translateY(30px)', opacity: 0 }, { transform: 'none', opacity: 1 }], { delay: 700 + i * 110 }))
     show($('.capsule', card), [{ transform: 'translateY(-170%)', opacity: 0 }, { transform: 'none', opacity: 1 }], { delay: 700, duration: 900, easing: 'cubic-bezier(.3,1.4,.5,1)' })
     $$('.tools button', card).forEach((b, i) => show(b, [{ transform: 'scale(0) rotate(-120deg)' }, { transform: 'none' }], { delay: 1100 + i * 120, easing: 'cubic-bezier(.3,1.7,.5,1)' }))
     show(frost, [{ transform: 'translateX(-60px)', opacity: 0 }, { transform: 'none', opacity: 1 }], { delay: 1900 })
     show($('.promise p', card), [{ transform: 'translateY(20px)', opacity: 0 }, { transform: 'none', opacity: 1 }], { delay: 2200 }); $$('.promise a', card).forEach((a, i) => show(a, [{ transform: 'scaleX(0)', transformOrigin: '0 50%', opacity: 0 }, { transform: 'none', transformOrigin: '0 50%', opacity: 1 }], { delay: 2300 + i * 110, duration: 700 }))
     pins.forEach((p, i) => { const d = 1750 + i * 260, f = p.classList.contains('flip'); show($('.dot', p), [{ transform: 'scale(0)' }, { transform: 'none' }], { delay: d, duration: 620, easing: 'cubic-bezier(.3,1.9,.5,1)' }); show($('.neck', p), [{ opacity: 0, clipPath: 'inset(0 100% 100% 0)' }, { opacity: 1, clipPath: 'inset(-20px)' }], { delay: d + 260, duration: 400 }); show($('.tag', p), [{ clipPath: f ? 'inset(0 0 0 100% round 15px)' : 'inset(0 100% 0 0 round 15px)' }, { clipPath: 'inset(0 0 0 0 round 15px)' }], { delay: d + 380, duration: 640 }) })
-    show($('.strip', home), [{ transform: 'translateY(46px)', opacity: 0 }, { transform: 'none', opacity: 1 }], { delay: 1000 })
-    rows.forEach((r, i) => show(r, [{ transform: 'translateX(70px)', opacity: 0 }, { transform: 'none', opacity: 1 }], { delay: 420 + i * 120 }))
+    arrive($('.strip', home), [{ transform: 'translateY(46px)', opacity: 0 }, { transform: 'none', opacity: 1 }], { delay: 1000 })
+    rows.forEach((r, i) => arrive(r, [{ transform: 'translateX(70px)', opacity: 0 }, { transform: 'none', opacity: 1 }], { delay: 420 + i * 120 }, i * 70))
     seen(chart, (on) => { if (on && !grown) { grown = true; show(chart, [{ transform: 'translateY(40px) scale(.96)', opacity: 0 }, { transform: 'none', opacity: 1 }], {}); setTimeout(chartNow, 260) } }, { threshold: 0.25 })
     let drawn = false; seen(ring, (on) => { if (on && !drawn) { drawn = true; setTurn(0); $('.arc', art).animate([{ strokeDashoffset: 1 }, { strokeDashoffset: 0 }], { duration: 1700, delay: 200, easing: 'cubic-bezier(.4,0,.2,1)', fill: 'forwards' }); DOTS.forEach((d, i) => d.animate([{ opacity: 0 }, { opacity: 1 }], { delay: 420 + i * 190, duration: 200, fill: 'backwards' })); $$('li', ring).forEach((l, i) => show(l, [{ transform: 'translateX(-26px)', opacity: 0 }, { transform: 'none', opacity: 1 }], { delay: 460 + i * 190 })); show($('.disc', ring), [{ transform: 'scale(.4) rotate(-90deg)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 1100 }) } }, { threshold: 0.3 })
   }

@@ -6,7 +6,7 @@ const PW = 2000, PH = 1653, EXTRA = 320, BASE = 1333                    // the p
 const FX = 0.48, FY = 0.5                                               // same crop as the last house in homes.js
 
 export function createEvening() {
-  const root = $('#evening'), stick = $('.stick', root), photos = $$('.photo', root), words = $$('.shout .l>span', root), shout = $('.shout', root), nights = $$('.photo .n', root), glow = $$('.photo .lit-up', root), veil = $('.veil', root), clockEl = $('.time', root), cards = $$('.note', root), dots = $$('.spot', root), wires = $('.wires', root), rise = $('.rise', root), above = $('.above', root)
+  const root = $('#evening'), stick = $('.stick', root), photos = $$('.photo', root), words = $$('.shout .l>span', root), shout = $('.shout', root), nights = $$('.photo .n', root), glow = $$('.photo .lit-up', root), veil = $('.veil', root), clockEl = $('.time', root), cards = $$('.note', root), dots = $$('.spot', root), wires = $('.wires', root), rise = $('.rise', root), above = $('.above', root), heavens = $('.heavens', root)
   const small = matchMedia('(max-width:1023px),(orientation:portrait)')
   let VW = 0, VH = 0, w = 0, h = 0, x = 0, y0 = 0, y1 = 0, on = false, started = false, paths = [], last = -1, lastUp = 0
   const size = () => (innerWidth * Math.min(devicePixelRatio || 1, 2) > 1300 && !navigator.connection?.saveData ? 'l' : 'm')
@@ -33,7 +33,7 @@ export function createEvening() {
       const r = root.getBoundingClientRect(); if (r.top < VH * 2.5 && r.bottom > -VH) load()
       const vis = r.top < VH && r.bottom > 0; if (vis !== on) { on = vis; root.classList.toggle('seen', on) } if (!on) return
       const p = clamp(-r.top / (2.3 * VH)), up = smooth(span(-r.top, 2.36 * VH, 3 * VH))     // the last part looks up from the house into the sky
-      if (up !== lastUp) { lastUp = up; rise.style.transform = up ? `translateY(${(up * 100).toFixed(2)}%)` : ''; above.style.opacity = span(up, 0, 0.16); root.classList.toggle('late-now', up < 0.12 && p > 0.44); root.classList.toggle('gone', up > 0.999) }
+      if (up !== lastUp) { lastUp = up; rise.style.transform = up ? `translateY(${(up * 100).toFixed(2)}%)` : ''; above.style.opacity = span(up, 0, 0.16); heavens.style.transform = `translateY(${((1 - up) * VH * 0.42).toFixed(1)}px)`; root.classList.toggle('looking-up', up > 0 && up < 1); root.classList.toggle('late-now', up < 0.12 && p > 0.44); root.classList.toggle('gone', up > 0.999) }
       if (run && p > 0.5) { t += dt; if (t > 2.8) { t = 0; flip() } }
       if (p === last) return; last = p
       const tilt = smooth(span(p, 0.0, 0.32)), dusk = smooth(span(p, 0.12, 0.52)), y = mix(y0, y1, tilt), z = 1 + 0.05 * smooth(span(p, 0.3, 1))

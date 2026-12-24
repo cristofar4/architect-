@@ -14,7 +14,7 @@ const TALL = {
   board: [450, 966, 350, 232], ready: [450, 892, 350, 62], gable: { foot: [540, 1392], h: 208, pad: [560, 1388, 170] }, run: [[1010, 1180], [960, 1330], [830, 1396], [748, 1392]], runH: [160, 196], card: [104, 118],
 }
 const STOPS = [[2.4, 195, 0], [3.0, 195, 0], [3.16, 625, 0], [3.34, 625, 0], [3.5, 1055, 0], [3.68, 1055, 0], [3.9, 625, 760], [9, 625, 760]]   // phone camera: when, where
-const T = { red: 2.98, teal: 3.32, violet: 3.66, run: [3.78, 4.28], out: [4.8, 5.2] }
+const T = { red: 2.98, teal: 3.32, violet: 3.66, run: [3.78, 4.28], out: [4.86, 5.26] }
 const KNOW = [
   [/(long|time|month|when|fast|quick|finish)/i, 'A four-bedroom house takes about 14 months, from the first line to moving in. Three bedrooms, about 12.'], [/(cost|price|much|money|budget|cheap|pay|fee)/i, 'You get one fixed price for the drawings, in writing, before anybody starts.'],
   [/(permit|permission|legal|council|approval)/i, 'Nearly every house needs a permit. We prepare the papers and hand them in for you.'], [/(land|plot|site|soil|slope)/i, 'Somebody walks the plot with you before the first line is drawn.'], [/(extend|extension|add|renovat|old|small)/i, 'Extensions too. Choose Extension on the next screen.'], [/(who|name|gable|robot|real)/i, 'I am Gable, the studio’s drawing. People answer the letters.'], [/(hi|hello|hey)\b/i, 'Hello! Ask me about time, price, permits or plots.'],
@@ -31,7 +31,7 @@ export function createStudio({ scrollTo }) {
   const card = document.createElement('div'); card.className = 'parcel'; card.innerHTML = '<canvas width="240" height="170"></canvas><b>House package</b>'; crewBox.insertBefore(card, crew.yellow.e)
   function load() {
     if (loaded) return; loaded = true; const big = !small.matches && !navigator.connection?.saveData, s = big ? 'l' : 'm'; desk.load(big)
-    $$('img[data-src]', root).forEach((i) => { i.src = i.dataset.src.replace('*', small.matches ? 'm' : 'l') })
+    $$('img[data-src]', root).forEach((i) => { i.src = i.dataset.src.replace('sky-*', innerWidth > innerHeight ? 'sky-l' : 'sky-m').replace('*', small.matches ? 'm' : 'l') })
     $$('.mats button', root).forEach((b) => { b.style.backgroundImage = `url(./studio/${b.dataset.p}.webp)` })
     fetch('./studio/crew.json').then((r) => r.json()).then((m) => { meta = m; for (const k in crew) crew[k].me.style.backgroundImage = `url(./studio/${k}-${s}.webp)`; lay() })
   }
@@ -95,7 +95,7 @@ export function createStudio({ scrollTo }) {
     frame(t, dt) {
       const r = root.getBoundingClientRect(), vis = r.top <= 0.5 && r.bottom > 0; if (vis !== on) { on = vis; root.classList.toggle('on', on); if (!on) arm(false) } if (!on) return
       const y = -r.top / VH, open = span(y, 0, 0.6), dive = span(y, 1.92, 2.48), inHall = y > 2.3
-      root.classList.toggle('now-dark', y < 2.2); root.classList.toggle('in-hall', inHall); px.step(dt); py.step(dt)
+      root.classList.toggle('now-dark', y < 2.2); root.classList.toggle('in-hall', inHall); root.classList.toggle('titled', y > 2.33); px.step(dt); py.step(dt)
       if (y < 2.5) {
         night.style.visibility = 'visible'; const e = calm.matches ? smooth(open) : back(open, 1.1), R = Math.max(pinhole(VW, VH), (D / 2) * e), wide = R / (D / 2), X = mix(iris.r ? iris.x : lx, cx, smooth(open)), Y = mix(iris.r ? iris.y : ly, cy, smooth(open)), z = 1 + 9 * dive ** 2.6, at = desk.at(-0.1, -0.12), ox = (at[0] - 0.5) * D, oy = (at[1] - 0.5) * D, tx = mix(0, VW / 2 - cx - ox, smooth(span(dive, 0, 0.8))), ty = mix(0, VH / 2 - cy - oy, smooth(span(dive, 0, 0.8)))
         const mx = calm.matches ? 0 : px.v * 10, my = calm.matches ? 0 : py.v * 10

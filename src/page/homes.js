@@ -16,7 +16,7 @@ export const photo = (name) => `./photos/${name}-${big() ? 'l' : 'm'}.webp`
 const N = HOUSES.length, WIDE = 0.86
 
 export function createHomes({ scrollTo, nav }) {
-  const root = $('#houses'), stick = $('.stick', root), sheetEl = $('.plate', root), view = $('.view', root), front = $('.front', view), slats = $('.slats', view), inside = $('.inside', view), leaves = $$('.leaf', view), headline = $('.head', root), nameEl = $('.name', root), pager = $('.pager', root), facts = $('.facts', root), look = $('.look', root), step = $('small', headline)
+  const root = $('#houses'), stick = $('.stick', root), sheetEl = $('.plate', root), view = $('.view', root), front = $('.front', view), slats = $(':scope > .slats', view), inside = $('.inside', view), leaves = $$('.leaf', view), headline = $('.head', root), nameEl = $('.name', root), pager = $('.pager', root), facts = $('.facts', root), look = $('.look', root), step = $('small', headline)
   const corner = { nw: $('.nw', root), ne: $('.ne', root), se: $('.se', root) }, small = matchMedia('(max-width:1023px),(orientation:portrait)')
   let W = 0, H = 0, VW = 0, VH = 0, m = null, now = -1, open = false, room = 0, notch = 0, wide = 0, at = -1, seenIn = false, gone = false
   $('.of', pager).textContent = N
@@ -57,8 +57,8 @@ export function createHomes({ scrollTo, nav }) {
   const swing = new Spring(0, 42, 9.5)
   function setRoom(j, first) { const h = HOUSES[now]; room = (j + h.rooms.length) % h.rooms.length; const [src, label, fx] = h.rooms[room]; roll($('b', nameEl), label); roll($('span', nameEl), `${h.name}, ${room + 1} of ${h.rooms.length}`); inside.style.setProperty('--fx', fx); if (first) { inside.firstElementChild.src = photo(src); inside.firstElementChild.style.objectPosition = `${fx * 100}% 50%` } else stack($('.slats', inside), inside.firstElementChild, photo(src), { fx }) }
   function show() {
-    const h = HOUSES[now]; if (!h.rooms) return; open = true; root.classList.add('opened'); setRoom(0, true)
-    inside.firstElementChild.decode().catch(() => {}).then(() => { if (!open) return; leaves.forEach((l) => { l.style.backgroundImage = `url("${front.currentSrc || front.src}")` }); layLeaves(); front.style.visibility = 'hidden'; view.classList.add('doors'); swing.to = 1; roll($('.t', look), 'Step outside') })
+    const h = HOUSES[now]; if (!h.rooms) return; open = true; root.classList.add('opened'); stopStack(slats); front.src = photo(h.photo); front.style.objectPosition = `${h.fx * 100}% ${h.fy * 100}%`; setRoom(0, true)
+    Promise.all([inside.firstElementChild, front].map((i) => i.decode().catch(() => {}))).then(() => { if (!open) return; leaves.forEach((l) => { l.style.backgroundImage = `url("${front.currentSrc || front.src}")` }); layLeaves(); front.style.visibility = 'hidden'; view.classList.add('doors'); swing.to = 1; roll($('.t', look), 'Step outside') })
   }
   function shut(fast) { open = false; root.classList.remove('opened'); const h = HOUSES[now]; swing.to = 0; if (fast) { swing.jump(0); done() } else { roll($('.t', look), h.label); roll($('b', nameEl), h.name, -1); roll($('span', nameEl), h.line, -1) } }
   const done = () => { front.style.visibility = ''; view.classList.remove('doors') }

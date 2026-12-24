@@ -1,8 +1,13 @@
 /* Start a house: morning sky, a headline that fades into it, and a folded panel that opens like a book. --k is one unit of the panel */
+/* the plan as a paper plane, over the end of the studio and the beginning of the booking screen (plane.js) */
+.plane{position:fixed;left:0;top:0;width:0;height:0;z-index:8;visibility:hidden;pointer-events:none;--s:clamp(84px,8.4vw,150px)}
+.plane svg,.plane i{position:absolute;left:0;top:0;will-change:transform}
+.plane svg{width:var(--s);height:calc(var(--s)*.767);margin:calc(var(--s)*-.4) 0 0 calc(var(--s)*-.52);max-width:none;overflow:visible;filter:drop-shadow(0 14px 14px rgb(30 50 110/.28))}
+.plane i{width:calc(var(--s)*.12);height:calc(var(--s)*.03);margin:calc(var(--s)*-.015) 0 0 calc(var(--s)*-.06);border-radius:9px;background:#fff;opacity:0}
 @font-face{font-family:Playfair;src:url(../fonts/playfair-italic.woff2) format('woff2');font-style:italic;font-weight:400;font-display:swap}
 .booking{height:256svh;margin-top:-100svh;z-index:6;color:#15161a;--k:var(--u);--blue:#2474f5;--open:0}
 .booking .stick{visibility:hidden}.booking.on .stick{visibility:visible}
-.booking .heavens{position:absolute;inset:0;background:linear-gradient(#3f86e8,#5a9bef 22%,#8ab8f5 42%,#cad9f1 60%,#f8dcc6 74%,#fde6d3 88%,#fdf3ea)}.booking .heavens img{width:100%;height:100%;object-fit:cover}
+.booking .heavens{position:absolute;inset:0;background:linear-gradient(#3f86e8,#5a9bef 22%,#8ab8f5 42%,#cad9f1 60%,#f8dcc6 74%,#fde6d3 88%,#fdf3ea)}.booking .heavens img{width:100%;height:100%;object-fit:cover;object-position:50% 100%}
 .booking .pitch{position:absolute;left:var(--gut);top:calc(50% - 250 * var(--u));width:calc(440 * var(--u));color:#fff;z-index:1}
 .booking .pitch>*{opacity:0;transform:translateY(34px);transition:opacity .5s,transform .9s var(--ease)}.booking.hello .pitch>*{opacity:1;transform:none}.booking.hello .pitch h2{transition-delay:.08s}.booking.hello .mail{transition-delay:.25s}
 .booking .small{text-shadow:0 1px 14px rgb(22 74 170/.5);font-size:calc(24 * var(--u));line-height:1.2}

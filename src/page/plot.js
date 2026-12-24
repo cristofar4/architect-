@@ -2,6 +2,7 @@
    painted on it at full size, the words stand up on its two back edges, and small people walk the rooms. At the end the round
    table grows until it is the sheet of paper the next section is drawn on. */
 import { $, $$, clamp, mix, span, smooth, out3, back, calm } from './lib.js'
+import { ruled } from './sheet.js'
 
 // where a metre on the plan lands in the picture: shares of its width and height
 const O = [0.5, 0.47395], X = [0.04209, -0.03131], Y = [-0.0379, -0.03477], Z = -0.07205, CUT = [-0.04945, 0.11538, -0.16667, 0.07333]
@@ -11,15 +12,17 @@ const FREE = [[1.9, -4.85], [5.2, -3.9], [1.2, 3.6], [-2.95, 3.7], [-6.5, -3.4],
 const TOUR = ['door', 'living', 'kitchen', 'deck', 'hall', 'study', 'bath', 'bed'], HOME = [[-1.75, -4.85], [3.85, -1.75], [1.2, 3.6], [5.2, -3.9], [-2.95, 3.7]]
 
 export function createPlot() {
-  const root = $('#plot'), stick = $('.stick', root), sky = $('.sky', root), isle = $('.isle', root), rock = $('.rock', root), folk = $('.folk', root), slate = $('.slate', root), paper = $('.paper', root), kit = $$('.kit', root), clouds = $$('.cl', root), sea = $('.sea', root), tag = $('.room-tag', root), walkBtn = $('.walk', root)
+  const root = $('#plot'), stick = $('.stick', root), sky = $('.sky', root), isle = $('.isle', root), rock = $('.rock', root), folk = $('.folk', root), slate = $('.slate', root), paper = $('.paper', root), kit = $$('.kit', root), clouds = $$('.cl', root), sea = $('.sea', root), tag = $('.room-tag', root), walkBtn = $('.walk', root), moon = $('.moon', root), stars = $('.stars', root); let moonR = 30
   const small = matchMedia('(max-width:1023px),(orientation:portrait)')
   const walls = ['READY. SET.', 'HOME.'].map((t, i) => { const w = $(i ? '.wall.r' : '.wall.l', root); w.innerHTML = [...t].map((c) => (c === ' ' ? '<i class="s"></i>' : `<i><b>${c}</b></i>`)).join(''); return { w, ch: $$('b', w) } })
   const people = HOME.map((at, i) => { const e = document.createElement('span'); e.innerHTML = `<img class="sh" data-src="./plot/s${i}.webp" alt=""><img data-src="./plot/p${i}.webp" alt="">`; folk.append(e); return { e, sh: e.firstChild, me: e.lastChild, x: at[0], y: at[1], fx: at[0], fy: at[1], tx: at[0], ty: at[1], t: 1, z: 9, drop: 0 } })
   let VW = 0, VH = 0, w = 0, h = 0, p = 0, on = false, loaded = false, px = 0, py = 0, qx = 0, qy = 0, tour = -1, wait = 0, toured = false, hold = 0
   const place = (x, y, z = 0) => [(O[0] + X[0] * x + Y[0] * y) * w, (O[1] + X[1] * x + Y[1] * y + Z * z) * h]
   function load() { if (loaded) return; loaded = true; const s = innerWidth * Math.min(devicePixelRatio || 1, 2) > 1300 && !navigator.connection?.saveData ? 'l' : 'm'; $$('img[data-src]', root).forEach((im) => { im.src = im.dataset.src.replace('*', s) }) }
+  const sheet = ruled(paper)
   function resize() {
-    VW = stick.clientWidth; VH = stick.clientHeight; w = isle.offsetWidth; h = isle.offsetHeight
+    moonR = moon.offsetWidth / 2 || 30
+    VW = stick.clientWidth; VH = stick.clientHeight; w = isle.offsetWidth; h = isle.offsetHeight; sheet.draw(VW, VH)
     const wide = [0.5893 * w, 0.392 * w]
     walls.forEach(({ w: el }, i) => { el.style.transform = 'none'; const k = wide[i] / el.offsetWidth; el.style.transform = `skewY(${(i ? RIGHT : -LEFT) * 180 / Math.PI}deg) scaleX(${k.toFixed(4)})` })
     people.forEach(put)
@@ -47,18 +50,19 @@ export function createPlot() {
       p = clamp(-r.top / Math.max(1, r.height - VH)); qx += (px - qx) * Math.min(1, dt * 4); qy += (py - qy) * Math.min(1, dt * 4)
       // the window onto the morning
       const o = smooth(span(p, 0, 0.14)), leave = smooth(span(p, 0.86, 1)), m = small.matches ? 10 : Math.round(VW * 0.036), mt = small.matches ? 10 : Math.round(VH * 0.055)
-      const ix = mix(VW * 0.5, m, out3(o)) * (1 - leave), it = mix(VH * 0.5, mt, o) * (1 - leave), ib = mix(VH * 0.5, small.matches ? 10 : Math.round(VH * 0.022), o) * (1 - leave)
-      const st = stick.style; st.setProperty('--ix', `${ix.toFixed(1)}px`); st.setProperty('--it', `${it.toFixed(1)}px`); st.setProperty('--ib', `${ib.toFixed(1)}px`); st.setProperty('--ir', `${(mix(60, small.matches ? 22 : 26, o) * (1 - leave)).toFixed(1)}px`); st.setProperty('--ixp', `${m}px`); st.setProperty('--itp', `${mt}px`); st.setProperty('--ibp', `${small.matches ? 10 : Math.round(VH * 0.022)}px`); st.setProperty('--dawn', smooth(span(p, 0.02, 0.2)).toFixed(3))
+      const ix = mix(VW * 0.5 - moonR, m, VW < VH ? out3(o) : o) * (1 - leave), it = mix(VH * 0.5 - moonR, mt, o) * (1 - leave), ib = mix(VH * 0.5 - moonR, small.matches ? 10 : Math.round(VH * 0.022), o) * (1 - leave)
+      const melt = smooth(span(p, 0.004, 0.06)); moon.style.opacity = 1 - melt; moon.style.transform = `scale(${(1 + melt * 1.4).toFixed(3)})`; stars.style.opacity = 1 - o
+      const st = stick.style; st.setProperty('--ix', `${ix.toFixed(1)}px`); st.setProperty('--it', `${it.toFixed(1)}px`); st.setProperty('--ib', `${ib.toFixed(1)}px`); st.setProperty('--ir', `${(mix(Math.min(VW / 2 - ix, VH / 2 - it), small.matches ? 22 : 26, smooth(span(o, 0.02, 0.6))) * (1 - leave)).toFixed(1)}px`); st.setProperty('--ixp', `${m}px`); st.setProperty('--itp', `${mt}px`); st.setProperty('--ibp', `${small.matches ? 10 : Math.round(VH * 0.022)}px`); st.setProperty('--dawn', smooth(span(p, 0.02, 0.2)).toFixed(3))
       // clouds drift by themselves, and faster with the scroll
-      const t = now / 1000; clouds.forEach((c, i) => { const k = [1, -1.3, 2.2][i], rise = (1 - out3(span(p, 0.02, 0.3))) * VH * [0.5, 0.7, 0.9][i]; c.style.transform = `translate(${(Math.sin(t * 0.07 * (i + 1) + i) * 26 * k - qx * 40 * k + (p - 0.5) * 120 * k).toFixed(1)}px,${(rise - qy * 14 * k + leave * VH * 0.5).toFixed(1)}px) scale(${(1 + leave * 1.4).toFixed(3)})`; if (i === 2) c.style.opacity = span(p, 0.05, 0.2) })
-      sea.style.transform = `translate(${(Math.sin(t * 0.05) * 18 - qx * 18).toFixed(1)}px,${((1 - out3(span(p, 0.04, 0.34))) * VH * 0.4).toFixed(1)}px)`
+      const t = now / 1000; clouds.forEach((c, i) => { const k = [1, -1.3, 2.2][i], rise = (1 - out3(span(p, 0, 0.27))) * VH * [0.5, 0.7, 0.9][i]; c.style.transform = `translate(${(Math.sin(t * 0.07 * (i + 1) + i) * 26 * k - qx * 40 * k + (p - 0.5) * 120 * k).toFixed(1)}px,${(rise - qy * 14 * k + leave * VH * 0.5).toFixed(1)}px) scale(${(1 + leave * 1.4).toFixed(3)})`; if (i === 2) c.style.opacity = span(p, 0.05, 0.2) })
+      sea.style.transform = `translate(${(Math.sin(t * 0.05) * 18 - qx * 18).toFixed(1)}px,${((1 - out3(span(p, 0.02, 0.3))) * VH * 0.4).toFixed(1)}px)`
       // the slab
-      const up = out3(span(p, 0.09, 0.34)), bob = Math.sin(t * 0.9) * VH * 0.006 * (1 - leave), zoom = 1 + leave * leave * 2.6, tx = (TABLE[0] * w), ty = (TABLE[1] * h)
+      const up = out3(span(p, 0.045, 0.29)), bob = Math.sin(t * 0.9) * VH * 0.006 * (1 - leave), zoom = 1 + leave * leave * 2.6, tx = (TABLE[0] * w), ty = (TABLE[1] * h)
       isle.style.transformOrigin = `${tx}px ${ty}px`
       isle.style.transform = `translate(${(-qx * 22 + leave * (w / 2 - tx)).toFixed(1)}px,${((1 - up) * VH * 0.95 + bob - qy * 12).toFixed(1)}px) scale(${(mix(0.8, 1, up) * zoom).toFixed(4)})`
-      walls.forEach(({ ch }, i) => ch.forEach((b, k) => { const v = back(span(p, 0.24 + (i * 9 + k) * 0.0085, 0.33 + (i * 9 + k) * 0.0085), 1.1); b.style.transform = `translateY(${((1 - v) * 104).toFixed(2)}%)` }))
-      const sl = out3(span(p, 0.33, 0.46)); slate.style.transform = `translateY(${((1 - sl) * 130 + leave * 130).toFixed(1)}%)`
-      kit.forEach((k, i) => { const v = back(span(p, 0.4 + i * 0.03, 0.52 + i * 0.03), 1.3); k.style.transform = `translate(${(-qx * 30).toFixed(1)}px,${((1 - v) * 130 + leave * 160).toFixed(1)}%) rotate(${((1 - v) * (i ? 50 : -46) + Math.sin(t * 0.8 + i * 2) * 1.6).toFixed(2)}deg)` })
+      walls.forEach(({ ch }, i) => ch.forEach((b, k) => { const v = back(span(p, 0.2 + (i * 9 + k) * 0.0085, 0.29 + (i * 9 + k) * 0.0085), 1.1); b.style.transform = `translateY(${((1 - v) * 104).toFixed(2)}%)` }))
+      const sl = out3(span(p, 0.3, 0.43)); slate.style.transform = `translateY(${((1 - sl) * 130 + leave * 130).toFixed(1)}%)`
+      kit.forEach((k, i) => { const v = back(span(p, 0.37 + i * 0.03, 0.49 + i * 0.03), 1.3); k.style.transform = `translate(${(-qx * 30).toFixed(1)}px,${((1 - v) * 130 + leave * 160).toFixed(1)}%) rotate(${((1 - v) * (i ? 50 : -46) + Math.sin(t * 0.8 + i * 2) * 1.6).toFixed(2)}deg)` })
       root.classList.toggle('ready', p > 0.5 && leave < 0.05)
       // people drop in, then hop where they are sent
       people.forEach((q, i) => {

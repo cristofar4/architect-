@@ -49,11 +49,11 @@ The booking screen writes a letter and opens it in the visitor's mail app. It do
 | Storm | `storm.js` | the pictures come loose and fly past |
 | Houses | `homes.js`, `houses.css` | five houses that change storey by storey and open like a doll's house |
 | Evening | `evening.js`, `evening.css` | night falls over the last house |
-| Plan | `plot.js`, `plot.css` | a full-size plan on a floating plot with people walking the rooms |
+| Plan | `plot.js`, `plot.css`, `sheet.js` | the moon opens into a full-size plan on a floating plot with people walking the rooms; its dining table grows into the next drawing sheet |
 | Inside | `inside.js`, `inside.css`, `src/stage/` | one 3D house shown as drawing, home, power map and night watch |
 | Light | `light.js`, `light.css` | six lamps to pull, dim and hang |
 | Studio | `studio.js`, `desk.js`, `studio.css` | Gable at his desk through a round lens, then his crew at work |
-| Booking | `visit.js`, `visit.css` | a folded panel that opens and answers while you choose |
+| Booking | `visit.js`, `visit.css`, `plane.js` | the plan flies in as a paper plane; a folded panel opens and answers while you choose |
 | Street | `foot.js`, `foot.css` | the end of the ride |
 
 The files are in `src/page/` and `src/page/css/`. `main.js` starts everything and holds the single animation loop; `lib.js` has the small helpers all scenes use.

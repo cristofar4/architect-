@@ -1,6 +1,7 @@
 /* The house you can open, shown the way four of the references show a building: a drawing going up, a live home, a power map, a night watch.
    One real 3D house does all four. Scrolling moves from look to look, every dial and switch acts on the model. */
 import { $, $$, clamp, mix, span, smooth, out3, calm, svg, Spring, near, icon } from './lib.js'
+import { ruled } from './sheet.js'
 
 const LOOKS = [
   { hour: 11.2, top: [0.945, 0.945, 0.957], low: [0.955, 0.95, 0.95], foot: [1, 0.62, 0.24, 0.95], shade: [0.36, 0.2, 0.1], ink: [0.16, 0.15, 0.16], line: 0.8, build: 0.46, open: 1, grow: 0, az: 142, el: 33, sw: 33, sh: 24, ty: 3.7, clay: 0, mono: 0, expo: 1.05, lamps: 0, glow: 1, grid: 0, l1: 0, l2: 0, l3: 0 },
@@ -9,7 +10,7 @@ const LOOKS = [
   { hour: 9.2, top: [0.035, 0.045, 0.07], low: [0.1, 0.125, 0.16], foot: [0.1, 0.12, 0.16, 0], shade: [0.01, 0.012, 0.02], ink: [0.4, 0.4, 0.45], line: 0, build: 1, open: 0, grow: 1, az: 214, el: 30, sw: 32, sh: 24, ty: 4, clay: 1, mono: 1, expo: 0.54, lamps: 0.7, glow: 0.5, grid: 0.8, l1: 0, l2: 0, l3: 0 },
 ]
 const TALL = [{ sw: 29, ty: 3.6 }, { sw: 28.5, ty: 2.9 }, { sw: 47, ty: 1 }, { sw: 30, ty: 3.4 }]
-const EDGE = [0.55, 1.25, 1.65, 2.45, 2.85, 3.65, 4.05, 4.95, 5.4]          // in screens of scroll: when each look is reached and left
+const EDGE = [0.55, 1.25, 1.65, 2.45, 2.85, 3.65, 4.05, 4.94, 5.2]          // in screens of scroll: when each look is reached and left
 const ROOMS = [
   ['Living', 0, -4.75, 1.2, 3.55, 0, 480], ['Hall', 0, -4.4, 1.2, -2.75, -1, 510], ['Kitchen', 0, 2.6, 1.7, -4.4, 1, 640], ['Library', 1, -5, 4.4, 3.1, 0, 450], ['Music', 1, -4.1, 4.6, -3, 0, 520], ['Studio', 1, 3.3, 4.7, -4.75, -1, 610],
   ['Bedroom', 2, -6, 7.4, 1, -2, 430], ['Bath', 2, -6.6, 7.3, -3.2, 2, 560], ['Small bedroom', 2, 0.6, 7.4, -5, -1, 470],
@@ -147,8 +148,9 @@ export function createInside({ scrollTo }) {
   const still = q('.still'), shot = (i) => { const f = `./inside/${['plan', 'live', 'power', 'watch'][i]}-${small.matches && !low.matches ? 'p' : 'l'}.webp`; if (still.getAttribute('src') !== f) still.src = f }      // shown while the model loads, and where 3D is not possible
   near(root, start, '260% 0px')
   let laid = 0
+  const sheet = ruled(stick, $('.flows', root)); let ghost = -1
   function resize() {
-    VW = stick.clientWidth; VH = stick.clientHeight; THINGS.forEach((g) => { g.w = 0 }); flows.setAttribute('viewBox', `0 0 ${VW} ${VH}`); dockSize(); shown = -9; laid++
+    VW = stick.clientWidth; VH = stick.clientHeight; sheet.draw(VW, VH); THINGS.forEach((g) => { g.w = 0 }); flows.setAttribute('viewBox', `0 0 ${VW} ${VH}`); dockSize(); shown = -9; laid++
     if (stage) { perf.max = Math.min(devicePixelRatio || 1, perf.cap, Math.sqrt(perf.budget / (VW * VH))); perf.px = Math.min(perf.px === 1 ? perf.max : perf.px, perf.max); stage.resize(VW, VH, perf.px); S.ww = VW; S.wh = VH }
   }
 
@@ -171,6 +173,7 @@ export function createInside({ scrollTo }) {
       if (y > 0.3 && !root.classList.contains('real')) shot(near3)
       dock.classList.toggle('in', y > 0.42 && gone < 0.25); black.style.opacity = gone
       if (Math.abs(pos - shown) > 0.0004) { shown = pos; const g = (pos - 1.5) * gap, rr = +dock.dataset.rr, cx = DW / 2, cy = +dock.dataset.cy; mark.setAttribute('transform', `translate(${(cx + Math.sin(g) * rr).toFixed(1)} ${(cy + Math.cos(g) * rr).toFixed(1)}) rotate(${(-g * 57.3).toFixed(2)})`) }
+      const gh = 1 - smooth(span(y, 0.12, 0.33)); if (gh !== ghost) { ghost = gh; sheet.svg.style.opacity = gh; sheet.svg.style.visibility = gh ? '' : 'hidden' }          // the empty sheet makes room for the house
       if (!stage) return
       t0 += dt; const w = LOOKS.map((_, i) => clamp(1 - Math.abs(pos - i))), P = blend(pos), m = small.matches && !low.matches
       sp.az.to = { corner: 0, front: 38, top: 38 }[u.view]; sp.el.to = { corner: 0, front: -24, top: 53 }[u.view]; sp.zoom.to = u.zoom; sp.dusk.to = u.touched && u.lamps ? 1 : 0
@@ -179,7 +182,7 @@ export function createInside({ scrollTo }) {
       const z = mix(1, sp.zoom.v * (1 + 0.24 * clamp(sp.el.v / 53)), w[0]) * mix(1.12, 1, out3(intro)); S.sw = P.sw * z; S.sh = P.sh * z
       S.az = P.az + sp.az.v * w[0] + sp.spin.v + (calm.matches ? 0 : Math.sin(t0 * 0.22) * 2.2) + (1 - out3(intro)) * -26; S.el = clamp(P.el + sp.el.v * w[0], 4, 88)
       if (low.matches) Object.assign(S, { rx: mix(0.28, 0.188, w[2]), ry: 0.12, rw: mix(0.44, 0.42, w[2]), rh: 0.7 }); else if (m) Object.assign(S, { rx: 0.02, ry: 0.15, rw: 0.96, rh: clamp(0.85 - 392 / VH, VH < 700 ? mix(0.385, 0.34, w[2]) : 0.385, 0.5) }); else Object.assign(S, { rx: mix(0.25, 0.3, w[2]), ry: 0.085, rw: mix(0.52, 0.62, w[2]), rh: 0.72 })
-      S.draw = calm.matches ? 1 : span(y, 0.02, 0.5); S.foot = [P.foot[0], P.foot[1], P.foot[2], P.foot[3] * smooth(span(y, 0.18, 0.6))]; S.floor = smooth(span(y, 0.12, 0.5))
+      S.draw = calm.matches ? 1 : span(y, -0.012, 0.5); S.foot = [P.foot[0], P.foot[1], P.foot[2], P.foot[3] * smooth(span(y, 0.18, 0.6))]; S.floor = smooth(span(y, 0.12, 0.5))
       S.build = mix(sp.build.v * smooth(span(y, 0.2, 0.62)), 1, smooth(clamp(pos * 1.6))); S.grow = P.grow * (pos > 1 ? smooth(span(pos, 1.2, 2)) : 0)
       const off = smooth(span(pos, 0.25, 1)) * (1 - smooth(span(pos, 1, 1.8))); S.l1 = sp.l1.v * off; S.l2 = sp.l2.v * off; S.l3 = sp.l3.v * off
       S.hour = P.hour + (sp.hour.v - 14.5) * w[2] + 8.1 * sp.dusk.v * w[1]; if (w[1] > 0) S.lamps = mix(P.lamps, u.lamps ? 0.15 + u.dim / 100 * 1.1 : 0, w[1]); if (w[2] > 0) S.lamps = Math.max(S.lamps, span(at(u.hour).sun, 1.4, 0) * w[2]); S.markOn = clamp(sp.mark.v) * w[3] * (0.86 + 0.14 * Math.sin(t0 * 4)); if (w[3] > 0.01) S.glow = u.nightLamps ? 1 : P.glow

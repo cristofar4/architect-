@@ -84,14 +84,14 @@ export function createLight() {
     resize, pick, put, toggle,
     frame(t, dt) {
       const r = root.getBoundingClientRect(), vis = r.top <= 0.5 && r.bottom > 0; if (vis !== on) { on = vis; root.classList.toggle('on', on) } if (!on) return
-      const y = -r.top / VH, drop = smooth(span(y, 0.03, 0.36)), leave = span(y, 1.95, 2.52), want = y > 0.4; now += dt
+      const y = -r.top / VH, drop = 1 - (1 - span(y, -0.01, 0.31)) ** 2.4, leave = span(y, 1.95, 2.52), want = y > 0.36; now += dt
       if (want !== open) { open = want; root.classList.toggle('open', open); if (open && asked) flick = 0; if (!open) flick = -1; tug.classList.toggle('on', open) }
       // the switch: on with a flicker, as an old tube would
       if (flick >= 0 && asked) { flick += dt; const f = flick; power = calm.matches ? 1 : f < 0.07 ? 0.7 : f < 0.14 ? 0.05 : f < 0.22 ? 0.85 : f < 0.32 ? 0.12 : 1; if (f > 0.4) { power = 1; flick = -1 } } else if (!open || !asked) power = 0
       glow.to = power; if (flick >= 0) glow.jump(power); glow.step(dt); lv.step(dt); lit = clamp(glow.v) * mix(0.25, 1, lv.v)
       // dark until the first light, daylight once somebody switches the lamp off
-      const night = open ? 0 : 1 - 0.1 * smooth(span(y, 0.04, 0.2)); dark.v = (dark.v ?? 1) + (night - (dark.v ?? 1)) * (1 - Math.exp(-dt * (open ? 9 : 14))); dark.style.opacity = dark.v < 0.004 ? 0 : dark.v
-      root.classList.toggle('now-dark', y < 0.4 || leave > 0.5); const st = room.style; st.setProperty('--lit', lit.toFixed(3)); st.setProperty('--eve', clamp(glow.v).toFixed(3))
+      const night = open ? 0 : 1 - 0.5 * smooth(span(y, 0, 0.2)); dark.v = (dark.v ?? 1) + (night - (dark.v ?? 1)) * (1 - Math.exp(-dt * (open ? 9 : 14))); dark.style.opacity = dark.v < 0.004 ? 0 : dark.v
+      root.classList.toggle('now-dark', y < 0.36 || leave > 0.5); const st = room.style; st.setProperty('--lit', lit.toFixed(3)); st.setProperty('--eve', clamp(glow.v).toFixed(3))
       cord.step(dt); seat.step(dt); const shownCm = Math.round(seat.v); if (gapB.t !== shownCm) { gapB.t = shownCm; gapB.textContent = `${shownCm} cm`; cm.textContent = shownCm }
       hangs.forEach((h) => {
         if (h.gone) { if (h.shown !== 0) { h.shown = 0; h.e.style.visibility = 'hidden' } return }

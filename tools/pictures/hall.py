@@ -22,10 +22,11 @@ a = a * (1 - m) + soft * m                                   # the hard edge of 
 g = a.mean(-1, keepdims=True)
 a = g + (a - g) * .74                                        # a little less violet
 a = 1 - (1 - a) * .78                                        # and lighter
-a += np.random.default_rng(2).normal(0, .004, (h, w, 1))
-i = Image.fromarray((np.clip(a, 0, 1) * 255).round().astype(np.uint8))
-save(i.resize((1400, round(1400 * h / w)), Image.LANCZOS), 'hall-l.webp', 80)
-save(i.resize((860, round(860 * h / w)), Image.LANCZOS), 'hall-m.webp', 78)
+for W, name in ((1400, 'hall-l.webp'), (860, 'hall-m.webp')):        # grain comes after the resizing, so that the soft light does not break into blocks
+    H = round(W * h / w)
+    c = np.stack([np.asarray(Image.fromarray(a[..., i].astype(np.float32), 'F').resize((W, H), Image.LANCZOS)) for i in range(3)], -1)
+    c = c + np.random.default_rng(2).normal(0, .0065, (H, W, 1))
+    save(Image.fromarray((np.clip(c, 0, 1) * 255).round().astype(np.uint8)), name, 90)
 
 p = Image.open(B + 'plant.png').convert('RGBA')
 b = p.getchannel('A').point(lambda v: 255 if v > 6 else 0).getbbox()

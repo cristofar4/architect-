@@ -13,5 +13,6 @@ ST=[(0,hexs('#3f86e8')),(.22,hexs('#5a9bef')),(.42,hexs('#8ab8f5')),(.6,hexs('#c
 def make(W,H,name,q,flip,crop):
     g=grad(H,W,ST); h,wd=w.shape; x0,x1,y0,y1=crop; m=w[int(y0*h):int(y1*h),int(x0*wd):int(x1*wd)]; m=m[:,::-1] if flip else m; m=np.asarray(Image.fromarray((m*255).astype(np.uint8)).resize((W,H),Image.BICUBIC),np.float32)/255; m=nd.gaussian_filter(m,W/500)
     y=np.linspace(0,1,H)[:,None]; m=m*(.50*np.exp(-((y-.36)/.30)**2)+.08); tint=grad(H,W,[(0,(1,1,1)),(.35,hexs('#fff7f2')),(.6,hexs('#ffe9d8')),(1,(1,1,1))]); o=g*(1-m[...,None])+tint*m[...,None]
-    o+=np.random.default_rng(1).normal(0,.0045,o.shape[:2])[...,None]; Image.fromarray((np.clip(o,0,1)*255).round().astype(np.uint8)).save(O+name,quality=q,method=6); import os; print(name,os.path.getsize(O+name)//1024,'KB')
-make(1800,1125,'sky-l.webp',74,False,(0,1,.0,.86)); make(800,1500,'sky-m.webp',72,True,(.0,.62,0,.95))
+    # a little grain, so that the soft sky does not break into bands
+    o+=np.random.default_rng(1).normal(0,.0075,o.shape[:2])[...,None]; Image.fromarray((np.clip(o,0,1)*255).round().astype(np.uint8)).save(O+name,quality=q,method=6); import os; print(name,os.path.getsize(O+name)//1024,'KB')
+make(1800,1125,'sky-l.webp',90,False,(0,1,.0,.86)); make(800,1500,'sky-m.webp',90,True,(.0,.62,0,.95))

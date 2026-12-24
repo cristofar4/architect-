@@ -25,7 +25,7 @@ export function createVisit({ desk }) {
     if (loaded) picture(h)
   }
   function picture(h) { if (shown === h.p) return; shown = h.p; const n = pics[flip ^= 1], o = pics[flip ^ 1], s = innerWidth * Math.min(devicePixelRatio || 1, 2) > 1500 && !small.matches ? 'l' : 'm'; n.onload = () => { n.classList.add('up'); o.classList.remove('up') }; n.style.objectPosition = h.x; n.alt = h.n; n.src = `./photos/${h.p}-${s}.webp`; if (n.complete && n.naturalWidth) n.onload() }
-  let loaded = false; near(root, () => { if (loaded) return; loaded = true; $$('img[data-src]', root).forEach((i) => { i.src = i.dataset.src.replace('*', small.matches ? 'm' : 'l') }); $('.mugshot', root).style.backgroundImage = 'url(./visit/face.webp)'; update() }, '180% 0px')
+  let loaded = false; near(root, () => { if (loaded) return; loaded = true; $$('img[data-src]', root).forEach((i) => { i.src = i.dataset.src.replace('sky-*', innerWidth > innerHeight ? 'sky-l' : 'sky-m').replace('*', small.matches ? 'm' : 'l') }); $('.mugshot', root).style.backgroundImage = 'url(./visit/face.webp)'; update() }, '180% 0px')
 
   form.addEventListener('input', update); form.addEventListener('change', update)
   $$('.bedcount button', root).forEach((b, i) => b.addEventListener('click', () => { bed = clamp(bed + (i ? 1 : -1), 1, 6); update(); $$('.bedcount button', root).forEach((q, j) => { q.disabled = j ? bed >= 6 : bed <= 1 }) }))
@@ -53,7 +53,7 @@ export function createVisit({ desk }) {
     frame(t, dt) {
       const r = root.getBoundingClientRect(), vis = r.top <= 0.5 && r.bottom > 0; if (vis !== on) { on = vis; root.classList.toggle('on', on) } if (!on) return
       const y = -r.top / VH, touched = !!desk?.touched; if (touched !== sketch.classList.contains('has')) { sketch.classList.toggle('has', touched); if (touched) desk.flat(sketch, false) }
-      root.classList.toggle('hello', y > 0.02)
+      root.classList.toggle('hello', y >= 0)
       if (tall) {                                                        // on a phone the lower page swings down as it comes into view
         const f = right.getBoundingClientRect(), o = calm.matches ? 1 : smooth(span(VH - f.top, VH * 0.06, VH * 0.62)); if (o > opened) opened = o; right.style.transform = opened >= 1 ? '' : `perspective(1100px) rotateX(${((1 - opened) * -96).toFixed(2)}deg)`; right.style.willChange = opened > 0 && opened < 1 ? 'transform' : ''; right.style.opacity = opened > 0.02 ? 1 : 0; const l = left.getBoundingClientRect(), a = calm.matches ? 1 : smooth(span(VH - l.top, 0, VH * 0.4)); body.style.transform = a >= 1 ? '' : `translateY(${((1 - a) * 90).toFixed(1)}px) rotate(${((1 - a) * 4).toFixed(2)}deg)`; if (opened > 0.7 && run.to === 0) run.to = 1
       } else {

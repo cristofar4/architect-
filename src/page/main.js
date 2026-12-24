@@ -10,6 +10,7 @@ import { createInside } from './inside.js'
 import { createLight } from './light.js'
 import { createStudio } from './studio.js'
 import { createVisit } from './visit.js'
+import { createPlane } from './plane.js'
 import { createFoot } from './foot.js'
 
 fillIcons()
@@ -26,7 +27,7 @@ const nav = createNav({ scrollTo, data: { places, lock: (on) => (on ? lenis.stop
 const hero = createHero({ scrollTo })
 const homes = createHomes({ scrollTo, nav: () => nav }), storm = createStorm({ hero, homes })
 const studio = createStudio({ scrollTo })
-const parts = [homes, storm, createEvening(), createPlot(), createInside({ scrollTo }), createLight(), studio, createVisit({ desk: studio.desk }), createFoot({ scrollTo })]                                            // sections that need a frame: { frame(now, dt), resize() }
+const parts = [homes, storm, createEvening(), createPlot(), createInside({ scrollTo }), createLight(), studio, createVisit({ desk: studio.desk }), createPlane(), createFoot({ scrollTo })]                                            // sections that need a frame: { frame(now, dt), resize() }
 
 let last = performance.now()
 function tick(now) {
