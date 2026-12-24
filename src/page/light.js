@@ -90,7 +90,7 @@ export function createLight() {
       if (flick >= 0 && asked) { flick += dt; const f = flick; power = calm.matches ? 1 : f < 0.07 ? 0.7 : f < 0.14 ? 0.05 : f < 0.22 ? 0.85 : f < 0.32 ? 0.12 : 1; if (f > 0.4) { power = 1; flick = -1 } } else if (!open || !asked) power = 0
       glow.to = power; if (flick >= 0) glow.jump(power); glow.step(dt); lv.step(dt); lit = clamp(glow.v) * mix(0.25, 1, lv.v)
       // dark until the first light, daylight once somebody switches the lamp off
-      const night = open ? 0 : 1 - 0.5 * smooth(span(y, 0, 0.2)); dark.v = (dark.v ?? 1) + (night - (dark.v ?? 1)) * (1 - Math.exp(-dt * (open ? 9 : 14))); dark.style.opacity = dark.v < 0.004 ? 0 : dark.v
+      const night = open ? 0 : 1 - 0.5 * (1 - (1 - span(y, -0.01, 0.15)) ** 3); dark.v = (dark.v ?? 1) + (night - (dark.v ?? 1)) * (1 - Math.exp(-dt * (open ? 9 : 14))); dark.style.opacity = dark.v < 0.004 ? 0 : dark.v
       root.classList.toggle('now-dark', y < 0.36 || leave > 0.5); const st = room.style; st.setProperty('--lit', lit.toFixed(3)); st.setProperty('--eve', clamp(glow.v).toFixed(3))
       cord.step(dt); seat.step(dt); const shownCm = Math.round(seat.v); if (gapB.t !== shownCm) { gapB.t = shownCm; gapB.textContent = `${shownCm} cm`; cm.textContent = shownCm }
       hangs.forEach((h) => {

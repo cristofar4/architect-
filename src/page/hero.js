@@ -23,7 +23,12 @@ export function createHero({ scrollTo }) {
     u = parseFloat(getComputedStyle(frame).borderTopLeftRadius) / 28 || 1; W = card.clientWidth; H = card.clientHeight
     shape(notch)
     const ch = Math.max(H, W / IMG), cw = ch * IMG
-    pins.forEach((p) => { p.style.left = `${clamp((W - cw) / 2 + p.dataset.x * cw, 24, W - 24)}px`; p.style.top = `${clamp((H - ch) / 2 + p.dataset.y * ch, 24, H - 54)}px` })
+    const pr = $('.promise', card), from = pr.offsetParent ? pr.offsetTop : Infinity
+    pins.forEach((p) => {
+      const x = clamp((W - cw) / 2 + p.dataset.x * cw, 24, W - 24); let y = clamp((H - ch) / 2 + p.dataset.y * ch, 24, H - 54)
+      if (x > pr.offsetLeft && y + 52 > from) y = Math.max(24, from - 60)          // on tablets the card of promises is large: the pin stays above it
+      p.style.left = `${x}px`; p.style.top = `${y}px`
+    })
   }
 
   /* ---- the day: 30 pictures from morning to night, drawn between two at a time ---- */

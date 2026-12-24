@@ -129,9 +129,12 @@
   .indoor .dock{width:min(100vw,430px);min-width:0;height:calc(104px + var(--sab))}.indoor .dock .rim{display:none}.indoor .dock button{left:-24px;top:-24px;width:48px;height:48px}.indoor .dock button span{bottom:calc(100% + 11px);font-size:13px}.indoor .dock img{border-width:2.5px}
 }
 @media(max-width:370px),(orientation:portrait) and (max-height:700px){.indoor .live .lampy,.indoor .live .climate{height:176px}.indoor .pend{height:calc(100% - 30px)}.indoor .tt .say,.indoor .hintline{display:none}.indoor .watch .status,.indoor .watch .preset{height:192px}.indoor .gauge,.indoor .today{height:142px}.indoor .curve{height:58px}}
-@media(max-width:374px){.indoor .alarm>span{font-size:13px;gap:7px;padding:10px 4px 10px 8px}.indoor .alarm>button{padding:0 13px}}
-/* short phones: fewer words on the house, the three tabs stand on the right */
-@media(orientation:portrait) and (max-height:700px){.indoor .chips{display:none}.indoor .live .tt{right:max(12px,var(--sar))}.indoor .tabs{position:absolute;right:0;top:0;margin:0;flex-direction:column}.indoor .tabs button{width:44px;padding:0;justify-content:center}.indoor .tabs span,.indoor .tabs [aria-pressed=true] span{max-width:0;margin-left:-8px}.indoor .floors{top:calc(122px + var(--sat));gap:4px}}
+@media(max-width:374px){.indoor .p3.drop i{left:-15px;top:-38px;width:30px;height:30px}.indoor .p3.drop i .i{width:16px;height:16px}.indoor .p3.drop p{top:-38px;padding:2px 6px 3px 16px;font-size:12px;line-height:1.1}.indoor .p3.drop b{font-size:12px}.indoor .alarm>span{font-size:13px;gap:7px;padding:10px 4px 10px 8px}.indoor .alarm>button{padding:0 13px}}
+/* phones: the three tabs stand beside the title, free of the house and its labels */
+@media(orientation:portrait) and (max-width:600px){.indoor .live .tt{right:max(12px,var(--sar))}.indoor .tabs{position:absolute;right:0;top:50%;margin:0;transform:translateY(-50%)}.indoor .tabs button{width:44px;padding:0;justify-content:center}.indoor .tabs span,.indoor .tabs [aria-pressed=true] span{max-width:0;margin-left:-8px}}
+@media(max-width:345px){.indoor .live .tt h3{font-size:24px}}
+/* short phones: fewer words on the house */
+@media(orientation:portrait) and (max-height:700px){.indoor .chips{display:none}.indoor .floors{top:calc(122px + var(--sat));gap:4px}}
 /* phone held sideways: a card on each side, the house between */
 @media(max-height:500px) and (orientation:landscape){
   .indoor{--pb:14px}.indoor .look h3{font-size:24px}.indoor .look .tt,.indoor .live .tt{left:max(18px,var(--sal));top:70px}.indoor .tt .say{font-size:13px;max-width:15em!important}.indoor .chips{flex-direction:column;align-items:flex-start}
@@ -139,7 +142,7 @@
   .indoor .floors{left:max(18px,var(--sal));top:auto;bottom:14px;grid-auto-flow:column}.indoor .live .lampy{left:auto;right:max(14px,var(--sar));width:210px;top:64px;bottom:auto;height:112px}.indoor .live .pend{display:none}.indoor .live .climate{right:max(14px,var(--sar));width:210px;top:184px;height:auto;bottom:14px}.indoor .live .dial{width:128px;margin:-2px auto 0}.indoor .live .dial>b{font-size:26px}.indoor .live .dial>span{bottom:-12px}.indoor .tabs{margin-top:8px}
   .indoor .gauge{display:none}.indoor .today{right:max(14px,var(--sar));width:250px;bottom:auto;top:64px;height:calc(100svh - 210px)}.indoor .curve{height:calc(100svh - 284px);min-height:40px}.indoor .power .say,.indoor .watch .say{display:none}.indoor .nums{left:auto;right:max(14px,var(--sar));width:250px;grid-template-columns:1fr 1fr;height:124px}
   .indoor .watch .status{left:max(18px,var(--sal));width:210px;height:184px}.indoor .watch .preset{right:max(14px,var(--sar));width:220px;height:184px}.indoor .watch .alarm{left:calc(50% - 170px);right:auto;width:340px;bottom:auto;top:12px;height:54px}.indoor .alarm>span{font-size:13.5px;gap:8px;padding:10px 6px 10px 12px}
-  .indoor .dock{width:300px;height:78px}.indoor .dock button{left:-20px;top:-20px;width:40px;height:40px}.indoor .dock button span{display:none}
+  .indoor .dock{width:300px;height:78px}.indoor .dock .mark{display:none}.indoor .dock button{left:-20px;top:-20px;width:40px;height:40px}.indoor .dock button span{display:none}
 }
 /* while the model loads, or where 3D is not possible: the alarm hangs over the red room of the still picture */
 @media(min-width:1024px) and (orientation:landscape) and (min-height:501px){.indoor:not(.real) .watch .alarm{left:41.5%;top:37%}}

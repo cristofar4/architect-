@@ -145,7 +145,7 @@
   .sheet{display:grid;grid-template-columns:1fr 1fr;gap:0 30px;align-items:start}
   #home h1{grid-column:1/-1;font-size:min(11.6vw,8.6svh)}.card{grid-column:1/-1;height:min(56svh,calc(100vw * 1.05))}
   .go-row{grid-column:1;margin-top:26px}.lead{grid-column:2;grid-row:3;margin-top:24px}.strip{grid-column:1/-1}.strip span:last-child{display:block}
-  .steps,.chart,.ring,.reel{margin-top:34px}.promise{display:block}.frame .shade{display:block}
+  .steps,.chart,.ring,.reel{margin-top:34px}.promise{display:block}.frame .shade{display:block}.ring{--u:calc(100vw / 720)}
 }
 @media(max-width:480px){.plot li em{display:none}.plot ol::after{content:"beds";position:absolute;left:0;top:calc(100% + 9 * var(--u))}}
 @media(max-width:380px){.strip{gap:8px;padding:0 14px;font-size:13px}.strip b{font-size:17px}.strip .mark{width:32px;height:28px}}
