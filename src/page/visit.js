@@ -2,8 +2,10 @@
    the right page answers while you type. The headline's second line is the answer too: the month you get the keys. */
 import { $, $$, clamp, mix, span, smooth, Spring, calm, near } from './lib.js'
 
-const HOUSES = [{ n: 'Terrace House', p: 'terraceb', x: '42% 40%', s: 2 }, { n: 'Court House', p: 'court-pool', x: '50% 50%', s: 1 }, { n: 'Ribbon House', p: 'hill', x: '60% 50%', s: 2 }, { n: 'Screen House', p: 'slat-day', x: '50% 45%', s: 2 }]
-const TIME = [0, 9, 10, 12, 14, 18, 20], EXT = [0, 4, 5, 6, 8, 9, 10]            // months by bedrooms: the same figures as the chart on the first screen
+// name, photo, its best part, storeys, bedrooms and square metres: the same figures as in the houses above (homes.js)
+const HOUSES = [{ n: 'Terrace House', p: 'terraceb', x: '42% 40%', s: 2, b: 4, a: 310 }, { n: 'Gum Tree House', p: 'euc-day', x: '55% 50%', s: 2, b: 5, a: 340 }, { n: 'Court House', p: 'court-pool', x: '50% 50%', s: 1, b: 3, a: 210 },
+  { n: 'Ribbon House', p: 'hill', x: '60% 50%', s: 2, b: 4, a: 290 }, { n: 'Screen House', p: 'slat-day', x: '50% 45%', s: 2, b: 3, a: 240 }]
+const TIME = [0, 7, 9, 12, 14, 18, 20], EXT = [0, 4, 5, 6, 8, 9, 10]            // months by bedrooms: the same figures as the chart on the first screen
 const SHORT = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'], LONG = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']
 
 export function createVisit({ desk }) {
@@ -18,7 +20,7 @@ export function createVisit({ desk }) {
   function roll(e, t) { if (e.textContent === t) return; e.textContent = t; if (!calm.matches && on) e.animate([{ transform: 'translateY(.5em)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 420, easing: 'cubic-bezier(.2,.8,.2,1)' }) }
 
   function update() {
-    const ext = $('#kind-ext').checked, stone = $('#way-concrete').checked, cellar = extras[3].getAttribute('aria-pressed') === 'true', base = (ext ? EXT : TIME)[bed] + (cellar ? 2 : 0), slow = base + (ext ? 1 : 2), m = stone ? slow : base, h = HOUSES[+type.value], area = ext ? 18 + bed * 22 : 62 + bed * 62
+    const ext = $('#kind-ext').checked, stone = $('#way-concrete').checked, cellar = extras[3].getAttribute('aria-pressed') === 'true', base = (ext ? EXT : TIME)[bed] + (cellar ? 2 : 0), slow = base + (ext ? 1 : 2), m = stone ? slow : base, h = HOUSES[+type.value], area = ext ? 18 + bed * 22 : h.a + (bed - h.b) * 50
     S = { ext, stone, m, h, area, bed, start: plus(months.value, 0), end: plus(months.value, m), from: $('#from-town').value.trim(), to: $('#to-town').value.trim(), extras: extras.filter((b) => b.getAttribute('aria-pressed') === 'true').map((b) => b.textContent.toLowerCase()) }
     beds.textContent = bed; const ways = $$('.way', root);[base, slow].forEach((n, i) => { roll($('.m', ways[i]), `${n} months`); roll($('.d', ways[i]), say(plus(months.value, n))) })
     roll($('.cap h3', root), ext ? 'Your extension' : h.n); $('.cap p', root).textContent = stone ? 'cast concrete' : 'timber frame'; roll($('.ft', root), S.from || 'Your town'); roll($('.tt', root), S.to || 'Your plot'); roll($('.s', root), say(S.start)); roll($('.k', root), say(S.end)); roll($('.k2', root), say(S.end)); roll($('.mid', root), `${m} months`); roll(keys, say(S.end, LONG)); roll($('.v1', root), `${bed}`); roll($('.v2', root), `${area} m²`); roll($('.v3', root), `${ext ? 1 : h.s + (cellar ? 1 : 0)}`); roll($('.v4', root), `${m}`); $('.bedcount em', root).textContent = ext ? 'New rooms' : 'Bedrooms'
@@ -27,8 +29,11 @@ export function createVisit({ desk }) {
   function picture(h) { if (shown === h.p) return; shown = h.p; const n = pics[flip ^= 1], o = pics[flip ^ 1], s = innerWidth * Math.min(devicePixelRatio || 1, 2) > 1500 && !small.matches ? 'l' : 'm'; n.onload = () => { n.classList.add('up'); o.classList.remove('up') }; n.style.objectPosition = h.x; n.alt = h.n; n.src = `./photos/${h.p}-${s}.webp`; if (n.complete && n.naturalWidth) n.onload() }
   let loaded = false; near(root, () => { if (loaded) return; loaded = true; $$('img[data-src]', root).forEach((i) => { i.src = i.dataset.src.replace('sky-*', innerWidth > innerHeight ? 'sky-l' : 'sky-m').replace('*', small.matches ? 'm' : 'l') }); $('.mugshot', root).style.backgroundImage = 'url(./visit/face.webp)'; update() }, '180% 0px')
 
+  // a house brings its own number of bedrooms, until the visitor counts them; the house opened last further up is already chosen here
+  let picked = false, counted = false; const steps = $$('.bedcount button', root), count = (n) => { bed = clamp(n, 1, 6); steps.forEach((q, j) => { q.disabled = j ? bed >= 6 : bed <= 1 }) }, own = () => { if (!counted) count(HOUSES[+type.value].b) }
+  type.addEventListener('input', () => { picked = true; own() }); document.addEventListener('house-opened', (e) => { const i = HOUSES.findIndex((h) => h.n === e.detail); if (picked || i < 0) return; type.value = i; own(); update() })
   form.addEventListener('input', update); form.addEventListener('change', update)
-  $$('.bedcount button', root).forEach((b, i) => b.addEventListener('click', () => { bed = clamp(bed + (i ? 1 : -1), 1, 6); update(); $$('.bedcount button', root).forEach((q, j) => { q.disabled = j ? bed >= 6 : bed <= 1 }) }))
+  steps.forEach((b, i) => b.addEventListener('click', () => { counted = true; count(bed + (i ? 1 : -1)); update() }))
   extras.forEach((b) => b.addEventListener('click', () => { b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') !== 'true'); update() }))
   $('.swap', root).addEventListener('click', (e) => { const a = $('#from-town'), b = $('#to-town');[a.value, b.value] = [b.value, a.value]; e.currentTarget.animate([{ rotate: '0deg' }, { rotate: '180deg' }], { duration: 500, easing: 'cubic-bezier(.3,1.5,.5,1)' }); update() })
   form.addEventListener('submit', (e) => { e.preventDefault(); update(); run.jump(0); run.to = 1; if (tall) right.scrollIntoView({ behavior: calm.matches ? 'auto' : 'smooth', block: 'start' }); right.animate([{ filter: 'brightness(1)' }, { filter: 'brightness(1.08)' }, { filter: 'brightness(1)' }], { duration: 700 }) })

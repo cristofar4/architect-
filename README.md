@@ -23,7 +23,7 @@ Everything below is made up and needs your own details.
 | Logo | the `mark` drawing in `index.html`, `public/icon.svg` and `public/icon-180.png` |
 | Email | `hello@storey.example` in `index.html` and in `src/page/visit.js` |
 | Houses: names, words, figures, photographs | the list at the top of `src/page/homes.js`, and the short list at the top of `src/page/visit.js` |
-| Months it takes, by number of bedrooms | first screen in `index.html`, and `TIME` and `EXT` in `src/page/visit.js` |
+| Months it takes, by number of bedrooms | keep these in step: the chart (`DATA` in `src/page/hero.js`), the three steps in `index.html`, the houses in `src/page/homes.js`, `TIME` and `EXT` in `src/page/visit.js`, Gable's answer in `KNOW` in `src/page/studio.js` |
 | What Gable answers about time, price and permits | `KNOW` in `src/page/studio.js` |
 | Steps, promises and all other text | `index.html` |
 | Page title and preview picture | `index.html` and `public/social.jpg`. Put your full web address in front of `social.jpg` in `index.html`: WhatsApp and others only show the picture then |
@@ -53,7 +53,7 @@ The booking screen writes a letter and opens it in the visitor's mail app. It do
 | Inside | `inside.js`, `inside.css`, `src/stage/` | one 3D house shown as drawing, home, power map and night watch |
 | Light | `light.js`, `light.css` | six lamps to pull, dim and hang |
 | Studio | `studio.js`, `desk.js`, `studio.css` | Gable at his desk through a round lens, then his crew at work |
-| Booking | `visit.js`, `visit.css`, `plane.js` | the plan flies in as a paper plane; a folded panel opens and answers while you choose |
+| Booking | `visit.js`, `visit.css`, `plane.js` | the plan flies in as a paper plane; a folded panel opens and answers while you choose; the house you opened last is already picked |
 | Street | `foot.js`, `foot.css` | the end of the ride |
 
 The files are in `src/page/` and `src/page/css/`. `main.js` starts everything and holds the single animation loop; `lib.js` has the small helpers all scenes use.

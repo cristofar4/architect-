@@ -16,7 +16,7 @@ const TALL = {
 const STOPS = [[2.4, 195, 0], [3.0, 195, 0], [3.16, 625, 0], [3.34, 625, 0], [3.5, 1055, 0], [3.68, 1055, 0], [3.9, 625, 760], [9, 625, 760]]   // phone camera: when, where
 const T = { red: 2.98, teal: 3.32, violet: 3.66, run: [3.78, 4.28], out: [4.86, 5.26] }
 const KNOW = [
-  [/(long|time|month|when|fast|quick|finish)/i, 'A four-bedroom house takes about 14 months, from the first line to moving in. Three bedrooms, about 12.'], [/(cost|price|much|money|budget|cheap|pay|fee)/i, 'You get one fixed price for the drawings, in writing, before anybody starts.'],
+  [/(long|time|month|when|fast|quick|finish)/i, 'A four-bedroom house takes about 14 months, from the first line to moving in. Three bedrooms, about 12.'], [/(cost|price|much|money|budget|cheap|pay|fee)/i, 'You get one price for the whole house, in writing, before we dig.'],
   [/(permit|permission|legal|council|approval)/i, 'Nearly every house needs a permit. We prepare the papers and hand them in for you.'], [/(land|plot|site|soil|slope)/i, 'Somebody walks the plot with you before the first line is drawn.'], [/(extend|extension|add|renovat|old|small)/i, 'Extensions too. Choose Extension on the next screen.'], [/(who|name|gable|robot|real)/i, 'I am Gable, the studio’s drawing. People answer the letters.'], [/(hi|hello|hey)\b/i, 'Hello! Ask me about time, price, permits or plots.'],
 ]
 

@@ -4,7 +4,7 @@ import { $, $$, Spring, clamp, mix, span, smooth, out3, back, calm, outline, svg
 
 const EASE = 'cubic-bezier(.2,.8,.2,1)', FRAMES = 30
 const HOURS = [[0, 8], [0.35, 13], [0.66, 18.2], [0.82, 20.2], [1, 22.5]]
-const SKY = [[0.16, 'Morning. Sun on the planted wall.'], [0.5, 'Noon. Shade under the stair.'], [0.74, 'Evening. Low sun through every room.'], [0.9, 'Dusk. The walls give their heat back.'], [2, 'Night. The lamps are on.']]
+const SKY = [[0.23, 'Morning. Sun on the planted wall.'], [0.41, 'Noon. Shade under the stair.'], [0.585, 'Afternoon. The stone turns warm.'], [0.735, 'Evening. Low sun through every room.'], [0.9, 'Dusk. The walls give their heat back.'], [2, 'Night. The lamps are on.']]
 const clock = (t) => { let i = 1; while (i < HOURS.length - 1 && HOURS[i][0] < t) i++; const [a, x] = HOURS[i - 1], [b, y] = HOURS[i], h = mix(x, y, span(t, a, b)), m = Math.floor((h % 1) * 6) * 10; return `${String(Math.floor(h)).padStart(2, '0')}:${String(m).padStart(2, '0')}` }
 
 export function createHero({ scrollTo }) {

@@ -57,7 +57,7 @@ export function createHomes({ scrollTo, nav }) {
   const swing = new Spring(0, 42, 9.5)
   function setRoom(j, first) { const h = HOUSES[now]; room = (j + h.rooms.length) % h.rooms.length; const [src, label, fx] = h.rooms[room]; roll($('b', nameEl), label); roll($('span', nameEl), `${h.name}, ${room + 1} of ${h.rooms.length}`); inside.style.setProperty('--fx', fx); if (first) { inside.firstElementChild.src = photo(src); inside.firstElementChild.style.objectPosition = `${fx * 100}% 50%` } else stack($('.slats', inside), inside.firstElementChild, photo(src), { fx }) }
   function show() {
-    const h = HOUSES[now]; if (!h.rooms) return; open = true; root.classList.add('opened'); stopStack(slats); front.src = photo(h.photo); front.style.objectPosition = `${h.fx * 100}% ${h.fy * 100}%`; setRoom(0, true)
+    const h = HOUSES[now]; if (!h.rooms) return; open = true; document.dispatchEvent(new CustomEvent('house-opened', { detail: h.name })); root.classList.add('opened'); stopStack(slats); front.src = photo(h.photo); front.style.objectPosition = `${h.fx * 100}% ${h.fy * 100}%`; setRoom(0, true)
     Promise.all([inside.firstElementChild, front].map((i) => i.decode().catch(() => {}))).then(() => { if (!open) return; leaves.forEach((l) => { l.style.backgroundImage = `url("${front.currentSrc || front.src}")` }); layLeaves(); front.style.visibility = 'hidden'; view.classList.add('doors'); swing.to = 1; roll($('.t', look), 'Step outside') })
   }
   function shut(fast) { open = false; root.classList.remove('opened'); const h = HOUSES[now]; swing.to = 0; if (fast) { swing.jump(0); done() } else { roll($('.t', look), h.label); roll($('b', nameEl), h.name, -1); roll($('span', nameEl), h.line, -1) } }
